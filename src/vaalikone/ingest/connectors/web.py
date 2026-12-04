@@ -1,19 +1,20 @@
-import httpx
 import trafilatura
 
-from vaalikone.ingest.connectors.http import HARVESTER_HEADERS
+from vaalikone.ingest.connectors.http import decode_body, read_capped, safe_async_client
 from vaalikone.ingest.url_validation import validate_public_url
+
+# HTML-sivun maksimikoko (tavua); suuremmat hylätään ValueErrorilla.
+MAX_HTML_BYTES = 10 * 1024 * 1024
 
 
 async def fetch_and_extract(url: str) -> dict | None:
     """Fetch a URL and extract clean text content using trafilatura."""
     validate_public_url(url)
-    async with httpx.AsyncClient(
-        timeout=30, follow_redirects=True, headers=HARVESTER_HEADERS
-    ) as client:
-        resp = await client.get(url)
-        resp.raise_for_status()
-        html = resp.text
+    # safe_async_client validoi myös jokaisen uudelleenohjauksen (SSRF)
+    async with safe_async_client(timeout=30) as client:
+        async with client.stream("GET", url) as resp:
+            resp.raise_for_status()
+            html = decode_body(resp, await read_capped(resp, MAX_HTML_BYTES))
 
     result = trafilatura.extract(
         html,

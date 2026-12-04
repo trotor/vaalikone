@@ -15,8 +15,12 @@ class UnsafeURLError(ValueError):
 
 
 def _is_blocked_ip(ip: ipaddress.IPv4Address | ipaddress.IPv6Address) -> bool:
+    # IPv4-mapped IPv6 (::ffff:127.0.0.1) tarkistetaan IPv4-osoitteena
+    if isinstance(ip, ipaddress.IPv6Address) and ip.ipv4_mapped is not None:
+        ip = ip.ipv4_mapped
     return (
-        ip.is_private
+        not ip.is_global  # mm. CGNAT 100.64.0.0/10, dokumentaatio- ja benchmark-verkot
+        or ip.is_private
         or ip.is_loopback
         or ip.is_link_local
         or ip.is_multicast

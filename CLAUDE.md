@@ -39,13 +39,13 @@ ollama pull llama3.2:3b         # LLM (2 GB) — lightweight, fast
 ollama pull deepseek-r1:14b     # LLM (9 GB) — reasoning, needs 16+ GB RAM
 
 # 8. Start server
-uvicorn vaalikone.api.app:app --host 0.0.0.0 --port 8003
+uvicorn vaalikone.api.app:app --host 127.0.0.1 --port 8003   # 0.0.0.0 vain VAALIKONE_API_KEY:n kanssa
 ```
 
 ## Common Commands
 
 ```bash
-# Tests (requires running PostgreSQL on port 5435)
+# Tests (SQLite by default; CI runs them against PostgreSQL on 5435 via DATABASE_URL)
 python -m pytest tests/ -v
 python -m pytest tests/test_api.py::test_health -v
 
@@ -57,7 +57,7 @@ alembic upgrade head
 alembic revision --autogenerate -m "description"
 
 # Server (must run from project root for .env)
-uvicorn vaalikone.api.app:app --host 0.0.0.0 --port 8003
+uvicorn vaalikone.api.app:app --host 127.0.0.1 --port 8003   # 0.0.0.0 vain VAALIKONE_API_KEY:n kanssa
 
 # Data ingestion
 vaalikone ingest url <URL> --party SDP
@@ -113,6 +113,8 @@ Query:  Question -> hybrid search (FTS + ILIKE + vector) -> context assembly -> 
 
 ### Configuration
 
+Privacy/cost settings (`core/config.py`): `QUERY_LOG_RETENTION_DAYS` (default 30, purged on startup and on every logged query; 0 = no log), `LLM_MAX_TOKENS` (1500), `OLLAMA_NUM_CTX` (16384 — Ollama's default 2048 silently truncates the RAG context), `MCP_ALLOW_INGEST` (false). Shared dump: `scripts/make_dump.sh` (empties `query_log`).
+
 `.env` loaded by pydantic-settings in `core/config.py`. `OPENAI_API_KEY` is explicitly propagated to `os.environ` in `embedder.py` and `response.py` because LiteLLM doesn't read `.env`.
 
 ### Database
@@ -147,4 +149,6 @@ Multiple models coexist via `model_name` column. `semantic_search()` filters by 
 
 - Keycloak for real user auth (dev profile in docker-compose).
 - Rate limiting on the API.
-- Rotate the OpenAI key that was committed in a local `.env` earlier if it was ever pushed anywhere.
+- **Rotate the OpenAI key**: it WAS pushed — `.env.bak` in commit `bc617db` is in the public GitHub history and holds the same key as the current `.env` (verified 2026-12-04). `.gitignore` now ignores `.env.*`.
+- PostgreSQL text search (`plainto_tsquery`) still ANDs every word; SQLite has term-based min-should-match (`hybrid_search.search_terms`).
+- SSRF: DNS rebinding (httpx re-resolves after validation) is not closed.

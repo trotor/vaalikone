@@ -1,8 +1,14 @@
+import logging
+
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from vaalikone.ingest.embedder import get_embedding
 from vaalikone.query.hybrid_search import semantic_search, text_search
 from vaalikone.query.response import generate_response
+
+logger = logging.getLogger(__name__)
+
+CHUNKS_PER_DOCUMENT = 1  # LLM-kontekstiin palaa per dokumentti (2 = tuplakustannus)
 
 
 async def retrieve(
@@ -24,27 +30,52 @@ async def retrieve(
     if use_semantic:
         try:
             query_vec = await get_embedding(question, model=embed_model)
+            # Haetaan paloja reilusti yli tarpeen: samasta dokumentista tulee usein
+            # monta palaa, ja ne karsitaan alla dokumenttitasolle.
             semantic_results = await semantic_search(
-                session, query_vec, limit=limit, party_filter=party_filter,
+                session, query_vec, limit=limit * 5, party_filter=party_filter,
                 embed_model=embed_model,
             )
         except Exception:
-            pass  # Fall back to text-only if embedding fails
+            logger.warning("Semanttinen haku epäonnistui, jatketaan tekstihaulla", exc_info=True)
 
-    # Merge: text results first (exact matches), then semantic (conceptual matches)
+    # Tekstiosuman snippet on lyhyt ote ensimmäisen osuman ympäriltä (usein sisällysluettelo):
+    # jos samasta dokumentista löytyi semanttinen pala, käytetään sitä kontekstina.
+    # Dokumentin parhaat palat (CHUNKS_PER_DOCUMENT) yhdessä.
+    chunks_by_doc: dict[str, list[str]] = {}
+    for r in semantic_results:
+        doc_chunks = chunks_by_doc.setdefault(r.get("document_id"), [])
+        if len(doc_chunks) < CHUNKS_PER_DOCUMENT and r.get("chunk_text"):
+            doc_chunks.append(r["chunk_text"])
+    best_chunk = {doc: "\n…\n".join(c) for doc, c in chunks_by_doc.items()}
+    semantic_results = [
+        {**r, "chunk_text": best_chunk.get(r.get("document_id")) or r.get("chunk_text")}
+        for r in semantic_results
+    ]
+    text_results = [
+        {**r, "snippet": best_chunk[r.get("document_id")]}
+        if best_chunk.get(r.get("document_id")) else r
+        for r in text_results
+    ]
+
+    # Lomitetaan: tekstiosuma, semanttinen osuma, tekstiosuma... (dokumentti kerran)
     seen_docs = set()
     results = []
-    for r in text_results:
-        key = r.get("document_id")
-        if key not in seen_docs:
-            seen_docs.add(key)
-            results.append(r)
-    for r in semantic_results:
-        key = r.get("document_id")
-        if key not in seen_docs:
-            seen_docs.add(key)
-            results.append(r)
-    return results[:limit]
+    text_iter, sem_iter = iter(text_results), iter(semantic_results)
+    sources = [text_iter, sem_iter]
+    while sources and len(results) < limit:
+        for it in list(sources):
+            for r in it:
+                key = r.get("document_id")
+                if key not in seen_docs:
+                    seen_docs.add(key)
+                    results.append(r)
+                    break
+            else:
+                sources.remove(it)
+            if len(results) >= limit:
+                break
+    return results
 
 
 def build_sources(results: list[dict]) -> list[dict]:

@@ -38,6 +38,15 @@ class Settings(BaseSettings):
     # "__text_only__" (search results without an LLM) is always allowed.
     CHAT_ALLOWED_MODELS: str = ""
 
+    # Kyselyloki (query_log): rivit poistetaan tämän jälkeen. 0 = ei lokia lainkaan.
+    QUERY_LOG_RETENTION_DAYS: int = 30
+    # LLM-vastauksen enimmäispituus (kustannusraja)
+    LLM_MAX_TOKENS: int = 1500
+    # Ollaman kontekstiikkuna lokaaleille LLM:ille (oletus 2048 katkaisee RAG-kontekstin)
+    OLLAMA_NUM_CTX: int = 16384
+    # MCP:n ingest_url kirjoittaa suoraan jaettuun kantaan: oletuksena pois päältä
+    MCP_ALLOW_INGEST: bool = False
+
     # Eduskunnan avoimen datan osoitteet (vanha avoindata.eduskunta.fi siirtyy
     # uuteen palveluun vuoden 2027 alusta — vaihda tänne uusi osoite)
     EDUSKUNTA_API_URL: str = "https://avoindata.eduskunta.fi"

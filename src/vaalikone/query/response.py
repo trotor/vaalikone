@@ -1,8 +1,20 @@
 import litellm
 
-from vaalikone.core.config import ensure_llm_env, llm_api_base
+from vaalikone.core.config import ensure_llm_env, get_settings, llm_api_base
 
 ensure_llm_env()
+
+
+def _llm_kwargs(model: str) -> dict:
+    """Yhteiset LLM-parametrit: vastauksen pituusraja ja Ollaman kontekstiikkuna.
+
+    Ilman num_ctx:ää Ollama katkaisee kehotteen 2048 tokeniin hiljaa, jolloin
+    malli ei näe kärkilähteitä (konteksti alkaa niistä)."""
+    settings = get_settings()
+    kwargs = {"api_base": llm_api_base(), "max_tokens": settings.LLM_MAX_TOKENS}
+    if model.startswith("ollama/"):
+        kwargs["num_ctx"] = settings.OLLAMA_NUM_CTX
+    return kwargs
 
 
 async def generate_response(
@@ -34,9 +46,7 @@ async def generate_response(
         },
     ]
 
-    response = await litellm.acompletion(
-        model=model, messages=messages, api_base=llm_api_base()
-    )
+    response = await litellm.acompletion(model=model, messages=messages, **_llm_kwargs(model))
 
     # Extract cost info
     usage = response.usage
@@ -92,7 +102,7 @@ async def stream_response(question: str, context: list[dict], model: str = "gpt-
     messages = _build_messages(question, context)
     full_text = ""
     stream = await litellm.acompletion(
-        model=model, messages=messages, stream=True, api_base=llm_api_base()
+        model=model, messages=messages, stream=True, **_llm_kwargs(model)
     )
     async for chunk in stream:
         delta = chunk.choices[0].delta.content if chunk.choices else None

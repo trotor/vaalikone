@@ -11,7 +11,9 @@ from urllib.parse import urljoin, urlparse
 import httpx
 import trafilatura
 
-from vaalikone.ingest.connectors.http import HARVESTER_HEADERS
+from vaalikone.core.config import get_settings
+from vaalikone.ingest.connectors.http import decode_body, read_capped, safe_async_client
+from vaalikone.ingest.connectors.web import MAX_HTML_BYTES
 from vaalikone.ingest.url_validation import UnsafeURLError, validate_public_url
 
 # Keywords that indicate political content (Finnish)
@@ -111,9 +113,8 @@ async def crawl_site(
     results = []
     queue = [(seed_url, 0)]  # (url, depth)
 
-    async with httpx.AsyncClient(
-        timeout=30, follow_redirects=True, headers=HARVESTER_HEADERS
-    ) as client:
+    # safe_async_client validoi myös jokaisen uudelleenohjauksen (SSRF)
+    async with safe_async_client(timeout=30) as client:
         while queue and len(results) < max_pages:
             url, depth = queue.pop(0)
 
@@ -131,9 +132,9 @@ async def crawl_site(
                 continue
 
             try:
-                resp = await client.get(url)
-                resp.raise_for_status()
-                html = resp.text
+                async with client.stream("GET", url) as resp:
+                    resp.raise_for_status()
+                    html = decode_body(resp, await read_capped(resp, MAX_HTML_BYTES))
             except Exception:
                 continue
 
@@ -176,9 +177,11 @@ async def crawl_site(
 async def _llm_relevance_check(text: str) -> bool:
     """Use local Ollama model to check if text is politically relevant."""
     try:
+        # Ollama on paikallinen palvelu: tavallinen client, ei SSRF-validointia
+        base_url = get_settings().OLLAMA_BASE_URL.rstrip("/")
         async with httpx.AsyncClient(timeout=30) as client:
             resp = await client.post(
-                "http://localhost:11434/api/generate",
+                f"{base_url}/api/generate",
                 json={
                     "model": "llama3.2:3b",
                     "prompt": (

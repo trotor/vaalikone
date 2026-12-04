@@ -1,7 +1,7 @@
 import httpx
 import litellm
 
-from vaalikone.core.config import ensure_llm_env, llm_api_base
+from vaalikone.core.config import ensure_llm_env, get_settings, llm_api_base
 
 ensure_llm_env()
 
@@ -54,11 +54,12 @@ async def _ollama_embed(text: str, model_name: str) -> list[float]:
 async def _ollama_embed_once(text: str, model_name: str) -> list[float]:
     import asyncio
 
+    base_url = get_settings().OLLAMA_BASE_URL.rstrip("/")
     async with httpx.AsyncClient(timeout=120) as client:
         for attempt in range(3):
             try:
                 resp = await client.post(
-                    "http://localhost:11434/api/embeddings",
+                    f"{base_url}/api/embeddings",
                     json={"model": model_name, "prompt": text},
                 )
                 if resp.status_code == 500 and "context length" in resp.text:

@@ -144,6 +144,15 @@ Ilman API-avainta järjestelmä toimii automaattisesti **read-only -tilassa** (t
 
 Lokaalilla Ollama-mallilla (`ollama/...`) LLM toimii myös ilman API-avainta — read-only ei mene päälle.
 
+### Tietosuoja ja tietoturva
+
+- **Kyselyloki** (`query_log`): kysymys ja vastaus tallennetaan, säilytys `QUERY_LOG_RETENTION_DAYS` (oletus 30 pv, vanhemmat poistetaan automaattisesti; `0` = ei lokia). IP-osoitteita tai API-avaimia ei tallenneta. Toisten käyttäjien kysymyksiä ei näytetä ehdotuksina. Jaettavasta dumpista loki tyhjennetään.
+- **Ulkoinen LLM**: kun käytetään muuta kuin `__text_only__`- tai `ollama/`-mallia, kysymys ja haetut lähdeotteet lähetetään mallin tarjoajalle. Käyttöliittymä kertoo tästä kysymyskentän alla.
+- **Selain**: API-avain säilyy vain välilehden ajan (`sessionStorage`), keskusteluhistoria `localStorage`:ssa (tyhjennettävissä).
+- **Palvelin**: käynnistä `--host 127.0.0.1`; jos sidot `0.0.0.0`:aan, aseta `VAALIKONE_API_KEY`. Syötteiden pituus on rajattu, LLM-vastaukset `LLM_MAX_TOKENS` (oletus 1500).
+- **MCP**: `query` noudattaa `CHAT_ALLOWED_MODELS`-listaa; `ingest_url` vaatii `MCP_ALLOW_INGEST=true`.
+- **Ingest**: SSRF-suoja tarkistaa myös jokaisen uudelleenohjauksen, estää ei-julkiset osoitteet (myös CGNAT) ja rajaa ladattavan koon.
+
 
 ## Asennus
 
@@ -270,7 +279,7 @@ vaalikone ingest embed --model ollama/bge-m3
 ### 6. Käynnistä palvelin
 
 ```bash
-uvicorn vaalikone.api.app:app --host 0.0.0.0 --port 8003
+uvicorn vaalikone.api.app:app --host 127.0.0.1 --port 8003   # 0.0.0.0 vain VAALIKONE_API_KEY:n kanssa
 ```
 
 Avaa selaimessa: **http://localhost:8003**

@@ -35,6 +35,36 @@
 - [x] Puolueiden värikoodit lähdetageissa
 - [x] API-avain -kenttä (X-API-Key, localStorage)
 
+## Tehty (2026-12-04)
+
+### Data
+- [x] SDP:n talousohjelma 2028–2031 "Reilumpi vaihtoehto" (4.12.2026) ja vaihtoehtobudjetin 2027 vaikutuslaskelmat
+- [x] Sopeutusohjelmat: Vihreät 2027–2031 (2.12.), Keskusta (26.11.), KD (11/2026)
+- [x] Keskustan vaihtoehtobudjetti 2027, PS:n koulutus- (27.11.) ja maahanmuuttopoliittinen ohjelma (12/2026), Vihreiden eläinpoliittinen ohjelma (12/2026)
+- [x] Löytöajo: puolueiden sivukartat lastmod ≥ 26.11.2026
+- [x] Äänestykset 2026 (+26), äänestysdokumentit (+12), ryhmäpuheenvuorot (+8); kaikki 88 lähdelinkkiä tarkistettu (200)
+
+### Haku
+- [x] SQLite-tekstihaku termeittäin: kokonainen kysymys ei enää vaadi täsmälleen samaa fraasia (aiemmin text-only/read-only palautti lähes aina "Ei hakutuloksia"); otsikko mukana
+- [x] Hybridihaku täyttää `limit`in eri dokumenteilla ja lomittaa teksti- ja semanttiset osumat
+
+### Tietoturva ja tietosuoja
+- [x] `/suggestions` ei enää näytä muiden käyttäjien kysymyksiä; LLM-ehdotus välimuistissa (10 min)
+- [x] `query_log`-säilytysaika (`QUERY_LOG_RETENTION_DAYS`, oletus 30), tietosuojahuomautus UI:ssa
+- [x] Syötteiden pituusrajat, `LLM_MAX_TOKENS`, `/suggest` read-only-suoja, virheviestit eivät vuoda sisäisiä tietoja
+- [x] SSRF: uudelleenohjaukset validoidaan, CGNAT estetty, kokoraja; MCP `query` allowlist, `ingest_url` vain `MCP_ALLOW_INGEST`:lla
+- [x] UI: read-only-tila toimii, striimausvirheet näytetään, vain http(s)-lähdelinkit, API-avain sessionStorageen
+- [x] Embedding: `exists`-tarkistus mallikohtainen, `--force` ei tee duplikaatteja; `OLLAMA_BASE_URL` käytössä
+- [x] Engine/yhteyspooli kerran per prosessi (ei per pyyntö)
+- [x] Ollama-LLM: `num_ctx` (oletus 2048 katkaisi kontekstin → malli ei nähnyt kärkilähteitä)
+- [ ] **OpenAI-avain on julkisen repon historiassa (`.env.bak`, commit bc617db) — mitätöi ja vaihda avain**
+- [ ] Vaalirahoitusdatan yksityishenkilölahjoittajat julkisessa dumpissa — päätä anonymisoidaanko
+- [ ] PostgreSQL: `query_log.created_at` DEFAULT on jäätynyt vakioksi (vanha migraatio) — korjaava migraatio
+- [ ] PostgreSQL-tekstihaku (`plainto_tsquery`) vaatii kaikki sanat — sama termihaku kuin SQLitessä?
+- [ ] SSRF: DNS rebinding (httpx resolvoi nimen uudelleen validoinnin jälkeen)
+- [ ] Vanha `data/vaalikone-dump.sql.gz` (Postgres-dumppi) sisältää yhä `query_log`-rivejä ja on vanhentunut — poista tai tee uudelleen
+- [ ] RKP:n ja Vasemmistoliiton sopeutusohjelmat (odotetaan tammikuussa 2027)
+
 ## Seuraavat vaiheet
 
 ### Eurooppalaiset AI-mallit (kokeiltava)
