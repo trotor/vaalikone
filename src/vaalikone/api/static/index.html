@@ -145,6 +145,10 @@
         }
         .input-row button:hover { background: var(--accent-hover); }
         .input-row button:disabled { opacity: 0.5; cursor: not-allowed; }
+        .privacy-note {
+            max-width: 800px; margin: 8px auto 0;
+            font-size: 11px; line-height: 1.4; color: var(--text-dim);
+        }
         .welcome { max-width: 600px; margin: auto; text-align: center; color: var(--text-dim); }
         .welcome h2 { margin-bottom: 12px; font-size: 24px; color: var(--text); }
         .welcome p { margin-bottom: 16px; line-height: 1.5; }
@@ -240,6 +244,7 @@
             <input type="text" id="questionInput" placeholder="Kysy jotain suomalaisesta politiikasta..." autofocus>
             <button id="sendBtn">Kysy</button>
         </div>
+        <p class="privacy-note" id="privacyNote">Tietosuoja: Kysymyksesi ja vastaus tallennetaan palvelimen lokiin enintään 30 päiväksi palvelun kehittämistä varten. Kun käytät kielimallia, kysymys ja haetut lähdeotteet lähetetään valitun mallin tarjoajalle (esim. OpenAI). Keskusteluhistoria säilyy vain tässä selaimessa. Älä kirjoita kysymykseen henkilötietoja.</p>
     </div>
 
     <script>
@@ -282,14 +287,34 @@
         });
 
         // --- API key (sent as X-API-Key when set) ---
+        // Stored in sessionStorage (cleared when the tab closes), not localStorage.
+        const API_KEY_STORAGE = 'vaalikone-api-key';
+        try {
+            // Migrate a key saved by older versions from localStorage
+            const oldKey = localStorage.getItem(API_KEY_STORAGE);
+            if (oldKey !== null) {
+                if (oldKey && !sessionStorage.getItem(API_KEY_STORAGE)) {
+                    sessionStorage.setItem(API_KEY_STORAGE, oldKey);
+                }
+                localStorage.removeItem(API_KEY_STORAGE);
+            }
+        } catch (e) { /* storage unavailable */ }
+        function getApiKey() {
+            try { return sessionStorage.getItem(API_KEY_STORAGE) || ''; }
+            catch (e) { return ''; }
+        }
         const apiKeyInput = document.getElementById('apiKeyInput');
-        apiKeyInput.value = localStorage.getItem('vaalikone-api-key') || '';
+        apiKeyInput.value = getApiKey();
         apiKeyInput.addEventListener('change', () => {
-            localStorage.setItem('vaalikone-api-key', apiKeyInput.value.trim());
+            const key = apiKeyInput.value.trim();
+            try {
+                if (key) sessionStorage.setItem(API_KEY_STORAGE, key);
+                else sessionStorage.removeItem(API_KEY_STORAGE);
+            } catch (e) { /* storage unavailable */ }
         });
         function apiHeaders(extra) {
             const h = Object.assign({}, extra || {});
-            const key = localStorage.getItem('vaalikone-api-key');
+            const key = getApiKey();
             if (key) h['X-API-Key'] = key;
             return h;
         }
@@ -349,23 +374,21 @@
             saveHistory([]); renderHistory();
         });
 
-        // Load suggestions from API (mix of recent queries + defaults)
+        const DEFAULT_EXAMPLES = ['Vertaa puolueiden veropolitiikkaa', 'Mitä puolueet sanovat ilmastonmuutoksesta?'];
+        function addExample(q) {
+            const div = document.createElement('div');
+            div.className = 'example';
+            div.textContent = q;
+            div.addEventListener('click', () => { input.value = q; send(); });
+            examplesEl.appendChild(div);
+        }
+        // Load suggestions from API (example questions; only data.suggestions is used)
         fetch('/api/v1/suggestions', { headers: apiHeaders() }).then(r => r.json()).then(data => {
-            (data.suggestions || []).forEach(q => {
-                const div = document.createElement('div');
-                div.className = 'example';
-                div.textContent = q;
-                div.addEventListener('click', () => { input.value = q; send(); });
-                examplesEl.appendChild(div);
-            });
+            const list = (data && Array.isArray(data.suggestions)) ? data.suggestions : [];
+            const valid = list.filter(q => typeof q === 'string' && q);
+            (valid.length ? valid : DEFAULT_EXAMPLES).forEach(addExample);
         }).catch(() => {
-            ['Vertaa puolueiden veropolitiikkaa', 'Mitä puolueet sanovat ilmastonmuutoksesta?'].forEach(q => {
-                const div = document.createElement('div');
-                div.className = 'example';
-                div.textContent = q;
-                div.addEventListener('click', () => { input.value = q; send(); });
-                examplesEl.appendChild(div);
-            });
+            DEFAULT_EXAMPLES.forEach(addExample);
         });
 
         let connectivity = { openai: false, ollama: false, internet: false, ollama_models: [] };
@@ -379,45 +402,49 @@
             el.appendChild(document.createTextNode(label));
         }
 
+        const TEXT_ONLY = '__text_only__';
+        const TEXT_ONLY_LABEL = 'Vain tekstihaku (ei LLM:aa)';
+
         function populateModels() {
             const sel = document.getElementById('modelSelect');
             sel.textContent = '';
-
-            if (connectivity.llm || (connectivity.allowed_models && connectivity.allowed_models.length)) {
-                // Mallit tulevat palvelimen allowlististä (CHAT_ALLOWED_MODELS)
-                const models = (connectivity.allowed_models || []).filter(m => m !== '__text_only__');
-                models.forEach(m => {
-                    const opt = document.createElement('option');
-                    opt.value = m;
-                    opt.textContent = m;
-                    sel.appendChild(opt);
-                });
-                // Jos konfiguroitu malli ei ole listassa, lisää se silti
-                if (connectivity.default_model && !models.includes(connectivity.default_model)) {
-                    const opt = document.createElement('option');
-                    opt.value = connectivity.default_model;
-                    opt.textContent = connectivity.default_model + ' (oletus)';
-                    sel.appendChild(opt);
-                }
-            }
-
-            if (connectivity.ollama && connectivity.ollama_models.length > 0) {
-                connectivity.ollama_models.forEach(m => {
-                    const opt = document.createElement('option');
-                    opt.value = 'ollama/' + m;
-                    opt.textContent = m + ' (lokaali)';
-                    sel.appendChild(opt);
-                });
-            }
-
-            if (sel.options.length === 0) {
+            function addOption(value, label) {
                 const opt = document.createElement('option');
-                opt.value = '__text_only__';
-                opt.textContent = 'Vain tekstihaku (ei LLM:aa)';
+                opt.value = value;
+                opt.textContent = label;
                 sel.appendChild(opt);
             }
 
-            if (!connectivity.llm) {
+            // Read-only: palvelin sallii vain __text_only__ (muut mallit -> 403)
+            if (connectivity.read_only) {
+                addOption(TEXT_ONLY, TEXT_ONLY_LABEL);
+                // Semanttinen haku tarvitsee Ollaman (bge-m3), ei LLM:ää
+                if (!connectivity.ollama) document.getElementById('useSemantic').checked = false;
+                return;
+            }
+
+            const allowed = Array.isArray(connectivity.allowed_models) ? connectivity.allowed_models : [];
+            if (connectivity.llm || allowed.length) {
+                // Mallit tulevat palvelimen allowlististä (CHAT_ALLOWED_MODELS)
+                const models = allowed.filter(m => m !== TEXT_ONLY);
+                models.forEach(m => addOption(m, m));
+                // Jos konfiguroitu malli ei ole listassa, lisää se silti
+                if (connectivity.default_model && !models.includes(connectivity.default_model)) {
+                    addOption(connectivity.default_model, connectivity.default_model + ' (oletus)');
+                }
+            }
+
+            if (connectivity.ollama && (connectivity.ollama_models || []).length > 0) {
+                connectivity.ollama_models.forEach(m => addOption('ollama/' + m, m + ' (lokaali)'));
+            }
+
+            // __text_only__ pidetään vaihtoehtona (viimeisenä, ettei se ole oletus),
+            // ja se on ainoa vaihtoehto jos mitään mallia ei ole tarjolla.
+            if (allowed.includes(TEXT_ONLY) || sel.options.length === 0) {
+                addOption(TEXT_ONLY, TEXT_ONLY_LABEL);
+            }
+
+            if (!connectivity.ollama) {
                 document.getElementById('useSemantic').checked = false;
             }
         }
@@ -592,7 +619,7 @@
                     tag.style.color = partyTextColor(s.party);
                 }
                 row.appendChild(tag);
-                if (s.url) {
+                if (typeof s.url === 'string' && /^https?:\/\//i.test(s.url)) {
                     const link = document.createElement('a');
                     link.href = s.url;
                     link.target = '_blank';
@@ -604,7 +631,7 @@
                     row.appendChild(link);
                 } else {
                     const titleSpan = document.createElement('span');
-                    titleSpan.textContent = ' ' + (s.title || '');
+                    titleSpan.textContent = ' ' + (s.title || s.url || '');
                     row.appendChild(titleSpan);
                 }
                 sourcesDiv.appendChild(row);
@@ -744,10 +771,17 @@
                                 chatArea.scrollTop = chatArea.scrollHeight;
                             } else if (event.type === 'done') {
                                 finalData = event;
+                            } else if (event.type === 'error') {
+                                // Palvelin keskeytti streamin: näytä virhe, älä tallenna historiaan
+                                reader.cancel().catch(() => {});
+                                throw new Error(event.detail || 'Vastauksen muodostaminen epäonnistui');
                             }
                         }
                     }
                     cursor.remove();
+                    if (!finalData && !fullAnswer) {
+                        throw new Error('Yhteys katkesi ennen vastausta');
+                    }
                     const data = finalData || { answer: fullAnswer, model };
                     data._question = question;
                     // Re-render final message with meta + sources

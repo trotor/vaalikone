@@ -135,3 +135,82 @@ async def test_read_only_mode_blocks_llm_and_allows_text_only(monkeypatch):
     finally:
         monkeypatch.delenv("READ_ONLY_MODE")
         get_settings.cache_clear()
+
+
+# --- Regressiot 2026-12 (katselmointi) ---
+
+async def test_non_ascii_api_key_is_401_not_500(monkeypatch):
+    from vaalikone.core.config import get_settings
+
+    monkeypatch.setenv("VAALIKONE_API_KEY", "testiavain")
+    get_settings.cache_clear()
+    try:
+        from vaalikone.api.app import app
+
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as ac:
+            r = await ac.get("/api/v1/stats", headers={"X-API-Key": "äöå".encode()})
+            assert r.status_code == 401
+    finally:
+        monkeypatch.delenv("VAALIKONE_API_KEY")
+        get_settings.cache_clear()
+
+
+async def test_chat_rejects_overlong_question():
+    from vaalikone.api.app import app
+
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as ac:
+        r = await ac.post("/api/v1/chat", json={"question": "x" * 5000, "model": "__text_only__"})
+        assert r.status_code == 422
+        r = await ac.get("/api/v1/search", params={"q": "y" * 1000})
+        assert r.status_code == 422
+
+
+async def test_suggestions_do_not_leak_other_users_questions(db_session, monkeypatch):
+    """Toisten käyttäjien kysymykset (mahdollisia poliittisia mielipiteitä) eivät näy."""
+    from vaalikone.api.app import app
+    from vaalikone.api.deps import get_db
+    from vaalikone.core.config import get_settings
+    from vaalikone.models.query_log import QueryLog
+
+    db_session.add(QueryLog(query_text="Salainen kysymys äänestän X:ää?", model_used="m"))
+    await db_session.commit()
+
+    async def override_get_db():
+        yield db_session
+
+    monkeypatch.setenv("READ_ONLY_MODE", "true")
+    get_settings.cache_clear()
+    app.dependency_overrides[get_db] = override_get_db
+    try:
+        async with AsyncClient(transport=ASGITransport(app=app), base_url="http://test") as ac:
+            r = await ac.get("/api/v1/suggestions")
+            assert r.status_code == 200
+            assert "Salainen kysymys äänestän X:ää?" not in r.json()["suggestions"]
+    finally:
+        app.dependency_overrides.clear()
+        get_settings.cache_clear()
+
+
+async def test_query_log_retention_purges_old_rows(db_session, monkeypatch):
+    from datetime import UTC, datetime, timedelta
+
+    from sqlalchemy import select
+
+    from vaalikone.api.routes.query import _log_query
+    from vaalikone.core.config import get_settings
+    from vaalikone.models.query_log import QueryLog
+
+    monkeypatch.setenv("READ_ONLY_MODE", "false")
+    monkeypatch.setenv("LLM_API_KEY", "test-dummy-key")
+    monkeypatch.setenv("QUERY_LOG_RETENTION_DAYS", "30")
+    get_settings.cache_clear()
+    try:
+        db_session.add(QueryLog(query_text="vanha kysymys", model_used="m",
+                                created_at=datetime.now(UTC) - timedelta(days=31)))
+        await db_session.commit()
+        await _log_query(db_session, "uusi kysymys", "vastaus", "m")
+        texts = {t for (t,) in (await db_session.execute(select(QueryLog.query_text))).all()}
+        assert "uusi kysymys" in texts
+        assert "vanha kysymys" not in texts
+    finally:
+        get_settings.cache_clear()

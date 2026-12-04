@@ -56,8 +56,8 @@ mcp = FastMCP(
 async def _hybrid_search(
     session: AsyncSession, text: str, limit: int, party: str | None = None
 ) -> list[dict]:
-    """Sama hybridihaku kuin query-työkalussa: tekstiosumat ensin, sitten semanttiset
-    (bge-m3). Kokonaiset kysymykset löytyvät vain semanttisella haulla."""
+    """Sama hybridihaku kuin query-työkalussa: teksti- ja semanttiset (bge-m3) osumat
+    lomitettuina, kukin dokumentti kerran."""
     from vaalikone.query.pipeline import retrieve
 
     results = await retrieve(
@@ -72,7 +72,7 @@ async def _hybrid_search(
 async def query(
     question: str,
     party: str | None = None,
-    model: str = "gpt-5.4-nano",
+    model: str = "",
 ) -> str:
     """Kysele suomalaisesta politiikasta tekoälyllä.
 
@@ -81,12 +81,18 @@ async def query(
     Args:
         question: Kysymys suomeksi (esim. "Mitä puolueet sanovat metsäkeskuksesta?")
         party: Rajaa yhteen puolueeseen (esim. "SDP", "KOK", "VIHR")
-        model: LLM-malli (oletus: gpt-5.4-nano); "__text_only__" = pelkät hakuosumat
+        model: LLM-malli (oletus: palvelimen DEFAULT_LLM_MODEL, sallitut: CHAT_ALLOWED_MODELS);
+            "__text_only__" = pelkät hakuosumat
     """
+    from vaalikone.core.config import is_read_only
     from vaalikone.query.pipeline import query as run_query
 
-    if model == "__text_only__":  # ei LLM:ää: palauta osumat lähteineen
+    model = (model or "").strip() or settings.DEFAULT_LLM_MODEL
+    if model == "__text_only__" or is_read_only():  # ei LLM:ää: palauta osumat lähteineen
         return await search(question, party=party, limit=10)
+    if model not in settings.allowed_chat_models:
+        return (f"Malli {model!r} ei ole sallittu. Sallitut: "
+                f"{', '.join(settings.allowed_chat_models)}")
 
     async with async_session() as session:
         result = await run_query(
@@ -132,7 +138,7 @@ async def search(
         limit: Tulosten maksimimäärä (1-20)
     """
     async with async_session() as session:
-        results = await _hybrid_search(session, query_text, min(limit, 20), party)
+        results = await _hybrid_search(session, query_text, max(1, min(limit, 20)), party)
 
     if not results:
         return "Ei hakutuloksia."
@@ -257,6 +263,10 @@ async def ingest_url(
 
     if is_read_only():
         return "Read-only mode: ingest ei ole käytössä ilman API-avainta."
+    if not settings.MCP_ALLOW_INGEST:
+        # Kehoteinjektoitu agentti voisi muuten syöttää puolueen nimiin sisältöä jaettuun kantaan
+        return ("ingest_url on pois käytöstä. Salli asettamalla MCP_ALLOW_INGEST=true, "
+                "tai käytä CLI:tä: vaalikone ingest url <URL> --party <PUOLUE>")
 
     # Detect PDF
     if url.lower().endswith(".pdf"):
@@ -371,7 +381,7 @@ async def search_votes(
                 | Voting.document_ref.ilike(pattern, escape="\\")
                 | Vote.subject_title.ilike(pattern, escape="\\")
             )
-        stmt = stmt.order_by(Vote.voted_at.desc().nullslast()).limit(min(limit, 100))
+        stmt = stmt.order_by(Vote.voted_at.desc().nullslast()).limit(max(1, min(limit, 100)))
         rows = (await session.execute(stmt)).all()
 
     if not rows:
@@ -405,7 +415,7 @@ async def party_votes(subject_contains: str, limit: int = 10) -> str:
     from vaalikone.query.votes import find_votings
 
     async with async_session() as session:
-        hits = await find_votings(session, subject_contains, limit=min(limit, 50))
+        hits = await find_votings(session, subject_contains, limit=max(1, min(limit, 50)))
 
     if not hits:
         return "Ei äänestyksiä hakuehdoilla."
@@ -489,7 +499,7 @@ async def list_candidates(
                     f"%{escape_ilike(q)}%", escape="\\"
                 )
             )
-        stmt = stmt.order_by(Candidate.votes.desc().nullslast()).limit(min(limit, 200))
+        stmt = stmt.order_by(Candidate.votes.desc().nullslast()).limit(max(1, min(limit, 200)))
         result = await session.execute(stmt)
         rows = result.all()
 
@@ -518,7 +528,7 @@ async def compare(q: str, limit_per_party: int = 3) -> str:
         limit_per_party: Montako otetta per puolue (max 10)
     """
     async with async_session() as session:
-        results = await _hybrid_search(session, q, min(limit_per_party, 10) * 20)
+        results = await _hybrid_search(session, q, max(1, min(limit_per_party, 10)) * 20)
 
     by_party: dict[str, list[dict]] = {}
     for r in results:

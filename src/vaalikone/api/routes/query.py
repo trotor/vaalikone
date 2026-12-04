@@ -1,10 +1,13 @@
 import json
+import logging
+import time
+from datetime import UTC, datetime, timedelta
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Query
 from fastapi.responses import StreamingResponse
-from pydantic import BaseModel
-from sqlalchemy import func, select
+from pydantic import BaseModel, Field
+from sqlalchemy import delete, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from vaalikone.api.deps import get_db
@@ -15,9 +18,61 @@ from vaalikone.query.pipeline import query as run_query
 from vaalikone.query.pipeline import retrieve
 from vaalikone.query.response import stream_response
 
+logger = logging.getLogger(__name__)
+
 router = APIRouter(prefix="/api/v1", tags=["query"])
 
 TEXT_ONLY_MODEL = "__text_only__"
+MAX_QUESTION_CHARS = 1000
+MAX_QUERY_CHARS = 300
+
+
+async def purge_query_log(db: AsyncSession) -> int:
+    """Poista säilytysajan (QUERY_LOG_RETENTION_DAYS) ylittäneet lokirivit.
+
+    0 = lokia ei pidetä: kaikki rivit poistetaan."""
+    days = get_settings().QUERY_LOG_RETENTION_DAYS
+    stmt = delete(QueryLog)
+    if days > 0:
+        stmt = stmt.where(QueryLog.created_at < datetime.now(UTC) - timedelta(days=days))
+    result = await db.execute(stmt)
+    await db.commit()
+    return result.rowcount or 0
+
+
+async def _log_query(
+    db: AsyncSession, question: str, answer: str, model: str, tokens: int | None = None
+) -> None:
+    """Tallenna kysely lokiin ja poista säilytysajan ylittäneet rivit (tietosuoja).
+
+    Ei mitään, jos loki on pois päältä (QUERY_LOG_RETENTION_DAYS=0) tai read-only."""
+    days = get_settings().QUERY_LOG_RETENTION_DAYS
+    if days <= 0 or is_read_only():
+        return
+    try:
+        db.add(QueryLog(query_text=question, response_text=(answer or "")[:2000],
+                        model_used=model, tokens_used=tokens))
+        await purge_query_log(db)
+    except Exception:
+        logger.warning("Kyselylokin kirjoitus epäonnistui", exc_info=True)
+        await db.rollback()
+
+
+async def _text_only(db: AsyncSession, request: "ChatRequest") -> tuple[str, list[dict]]:
+    """Hakuosumat ilman LLM:ää (sama hybridihaku kuin chatissa)."""
+    results = await retrieve(
+        db, request.question, party_filter=request.party, use_semantic=request.use_semantic,
+    )
+    answer = "\n\n".join(
+        f"[{r.get('party') or '?'}] {r.get('title') or ''}\n"
+        f"{(r.get('snippet') or r.get('chunk_text') or '')[:300]}"
+        for r in results
+    ) if results else "Ei hakutuloksia."
+    sources = [
+        {"party": r.get("party"), "title": r.get("title"), "url": r.get("source_url")}
+        for r in results
+    ]
+    return answer, sources
 
 
 def _check_model_allowed(model: str) -> str:
@@ -49,7 +104,7 @@ def _check_model_allowed(model: str) -> str:
 
 @router.get("/search")
 async def search_documents(
-    q: str = Query(..., description="Search query"),
+    q: str = Query(..., min_length=1, max_length=MAX_QUERY_CHARS, description="Search query"),
     party: str | None = Query(None, description="Filter by party abbreviation"),
     limit: int = Query(10, ge=1, le=50),
     db: AsyncSession = Depends(get_db),
@@ -60,7 +115,8 @@ async def search_documents(
 
 @router.get("/compare")
 async def compare_parties(
-    q: str = Query(..., description="Topic to compare (e.g. 'metsäpolitiikka')"),
+    q: str = Query(..., min_length=1, max_length=MAX_QUERY_CHARS,
+                   description="Topic to compare (e.g. 'metsäpolitiikka')"),
     limit_per_party: int = Query(3, ge=1, le=10),
     db: AsyncSession = Depends(get_db),
 ):
@@ -89,9 +145,9 @@ async def compare_parties(
 
 
 class ChatRequest(BaseModel):
-    question: str
-    party: str | None = None
-    model: str = ""
+    question: str = Field(..., min_length=1, max_length=MAX_QUESTION_CHARS)
+    party: str | None = Field(None, max_length=20)
+    model: str = Field("", max_length=100)
     use_semantic: bool = True
 
 
@@ -100,18 +156,8 @@ async def chat(request: ChatRequest, db: AsyncSession = Depends(get_db)):
     model = _check_model_allowed(request.model)
     if model == TEXT_ONLY_MODEL:
         # Text-only mode — return search results without LLM
-        results = await text_search(db, request.question, limit=10, party_filter=request.party)
-        return {
-            "answer": "\n\n".join(
-                f"[{r.get('party', '?')}] {r.get('title', '')}\n{(r.get('snippet') or '')[:300]}"
-                for r in results
-            ) if results else "Ei hakutuloksia.",
-            "sources": [
-                {"party": r.get("party"), "title": r.get("title"), "url": r.get("source_url")}
-                for r in results
-            ],
-            "model": "text-only",
-        }
+        answer, sources = await _text_only(db, request)
+        return {"answer": answer, "sources": sources, "model": "text-only"}
     try:
         result = await run_query(
             db,
@@ -123,31 +169,18 @@ async def chat(request: ChatRequest, db: AsyncSession = Depends(get_db)):
     except HTTPException:
         raise
     except Exception as e:
+        # Yksityiskohdat vain palvelimen lokiin (voivat sisältää osoitteita/avaimen osia)
+        logger.exception("LLM-kutsu epäonnistui (malli %r)", model)
         raise HTTPException(
             status_code=502,
             detail=(
-                f"LLM-kutsu epäonnistui (malli {model!r}): "
-                f"{type(e).__name__}: {str(e)[:200]}. "
-                "Tarkista LLM_API_KEY / LLM_API_KEY_ENV tai käytä __text_only__."
+                f"LLM-kutsu epäonnistui (malli {model!r}, {type(e).__name__}). "
+                "Tarkista palvelimen loki tai käytä __text_only__."
             ),
         ) from e
 
-    # Log the query (skip in read-only mode — no writes)
-    from vaalikone.core.config import is_read_only
-
-    if not is_read_only():
-        try:
-            log = QueryLog(
-                query_text=request.question,
-                response_text=(result.get("answer") or "")[:2000],
-                model_used=model,
-                tokens_used=result.get("tokens", {}).get("total"),
-            )
-            db.add(log)
-            await db.commit()
-        except Exception:
-            await db.rollback()
-
+    await _log_query(db, request.question, result.get("answer") or "", model,
+                     (result.get("tokens") or {}).get("total"))
     return result
 
 
@@ -158,19 +191,9 @@ async def chat_stream(request: ChatRequest, db: AsyncSession = Depends(get_db)):
 
     async def event_generator():
         if model == TEXT_ONLY_MODEL:
-            results = await text_search(db, request.question, limit=10, party_filter=request.party)
-            answer = "\n\n".join(
-                f"[{r.get('party', '?')}] {r.get('title', '')}\n{(r.get('snippet') or '')[:300]}"
-                for r in results
-            ) if results else "Ei hakutuloksia."
+            answer, sources = await _text_only(db, request)
             yield f"data: {json.dumps({'type': 'chunk', 'text': answer}, ensure_ascii=False)}\n\n"
-            done = {
-                "type": "done", "answer": answer, "model": "text-only",
-                "sources": [
-                    {"party": r.get("party"), "title": r.get("title"), "url": r.get("source_url")}
-                    for r in results
-                ],
-            }
+            done = {"type": "done", "answer": answer, "model": "text-only", "sources": sources}
             yield f"data: {json.dumps(done, ensure_ascii=False)}\n\n"
             return
 
@@ -200,36 +223,28 @@ async def chat_stream(request: ChatRequest, db: AsyncSession = Depends(get_db)):
                     event["sources"] = build_sources(results)
                 yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
         except Exception as e:
+            logger.exception("LLM-striimaus epäonnistui (malli %r)", model)
             err = {
                 "type": "error",
-                "detail": f"LLM-kutsu epäonnistui ({model!r}): "
-                f"{type(e).__name__}: {str(e)[:200]}",
+                "detail": f"LLM-kutsu epäonnistui ({model!r}, {type(e).__name__}).",
             }
             yield f"data: {json.dumps(err, ensure_ascii=False)}\n\n"
             return
 
-        # Log the query
-        try:
-            log = QueryLog(
-                query_text=request.question,
-                response_text=full_answer[:2000],
-                model_used=model,
-            )
-            db.add(log)
-            await db.commit()
-        except Exception:
-            await db.rollback()
+        await _log_query(db, request.question, full_answer, model)
 
     return StreamingResponse(event_generator(), media_type="text/event-stream")
 
 
 class SuggestRequest(BaseModel):
-    question: str
-    answer: str
+    question: str = Field(..., max_length=MAX_QUESTION_CHARS)
+    answer: str = Field(..., max_length=20000)
 
 
 # Pre-generated random question pool (filled lazily)
 _random_question_pool: list[str] = []
+_POOL_RETRY_SECONDS = 600
+_pool_last_fill = 0.0  # epäonnistunutta täyttöä ei yritetä joka pyynnöllä uudelleen
 
 
 async def _fill_random_pool(db: AsyncSession, count: int = 10):
@@ -284,10 +299,14 @@ async def suggest_followups(request: SuggestRequest, db: AsyncSession = Depends(
 
     from vaalikone.core.config import ensure_llm_env
 
+    global _pool_last_fill
+    if is_read_only():
+        return {"suggestions": []}  # ei LLM-kutsuja read-only-tilassa
     ensure_llm_env()
 
-    # Fill pool if empty (lazy init, runs once)
-    if len(_random_question_pool) < 3:
+    # Fill pool if low (lazy; at most every _POOL_RETRY_SECONDS)
+    if len(_random_question_pool) < 3 and time.monotonic() - _pool_last_fill > _POOL_RETRY_SECONDS:
+        _pool_last_fill = time.monotonic()
         await _fill_random_pool(db, count=10)
 
     # Generate 2 contextual follow-ups
@@ -346,26 +365,28 @@ DEFAULT_SUGGESTIONS = [
 ]
 
 
+_SUGGESTION_TTL_SECONDS = 600
+_suggestion_cache: dict = {"question": None, "at": 0.0}
+
+
 @router.get("/suggestions")
 async def get_suggestions(db: AsyncSession = Depends(get_db)):
-    """Question suggestions: recent queries, random chunk inspiration, and defaults."""
+    """Question suggestions: one LLM-generated question (cached) plus defaults.
+
+    Toisten käyttäjien kysymyksiä ei näytetä (tietosuoja: kysymykset voivat paljastaa
+    poliittisia mielipiteitä)."""
     import random
 
     from vaalikone.models.document import Document
     from vaalikone.models.embedding import Embedding
     from vaalikone.models.party import Party
 
-    # Get recent unique questions
-    result = await db.execute(
-        select(QueryLog.query_text)
-        .order_by(QueryLog.created_at.desc())
-        .limit(50)
-    )
-    recent = list({row[0] for row in result.all()})
-
-    # Pick a random chunk and generate a question from it using a cheap model
-    random_question = None
-    if not is_read_only():
+    # Pick a random chunk and generate a question from it using a cheap model.
+    # Cached: a GET on every page load must not trigger a paid LLM call each time.
+    random_question = _suggestion_cache["question"]
+    cache_stale = time.monotonic() - _suggestion_cache["at"] > _SUGGESTION_TTL_SECONDS
+    if not is_read_only() and cache_stale:
+        _suggestion_cache["at"] = time.monotonic()
         try:
             result = await db.execute(
                 select(Embedding.chunk_text, Document.title, Party.abbreviation)
@@ -395,15 +416,14 @@ async def get_suggestions(db: AsyncSession = Depends(get_db)):
                     max_tokens=60,
                 )
                 q = (resp.choices[0].message.content or "").strip().strip('"')
-                if q and len(q) > 10:
+                if q and 10 < len(q) < 200:
                     random_question = q
+                    _suggestion_cache["question"] = q
         except Exception:
-            pass
+            logger.info("Kysymysehdotuksen generointi epäonnistui", exc_info=True)
 
     # Build suggestion pool
-    pool = recent[:3]
-    if random_question and random_question not in pool:
-        pool.insert(0, random_question)
+    pool = [random_question] if random_question else []
 
     defaults_shuffled = DEFAULT_SUGGESTIONS.copy()
     random.shuffle(defaults_shuffled)
@@ -412,9 +432,6 @@ async def get_suggestions(db: AsyncSession = Depends(get_db)):
             pool.append(d)
         if len(pool) >= 6:
             break
-
-    if len(recent) < 3:
-        random.shuffle(pool)
 
     return {"suggestions": pool[:5]}
 
@@ -460,7 +477,7 @@ async def check_connectivity():
     # Check Ollama
     try:
         async with httpx.AsyncClient(timeout=3) as client:
-            resp = await client.get("http://localhost:11434/api/tags")
+            resp = await client.get(f"{settings.OLLAMA_BASE_URL.rstrip('/')}/api/tags")
             if resp.status_code == 200:
                 status["ollama"] = True
                 data = resp.json()

@@ -1,5 +1,5 @@
 import click
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import sessionmaker
 
@@ -19,13 +19,19 @@ async def process_document(
     chunk_size: int = 500,
     overlap: int = 50,
     batch_size: int = 10,
+    replace_existing: bool = False,
 ) -> int:
-    """Chunk a document, generate embeddings, and store them."""
+    """Chunk a document, generate embeddings, and store them.
+
+    replace_existing=True poistaa dokumentin aiemmat saman mallin upotukset
+    samassa transaktiossa ennen uusien lisäämistä (force-ajo ei tee duplikaatteja;
+    jos upotus epäonnistuu, mitään ei poisteta).
+    """
     chunks = chunk_text(content_text, chunk_size=chunk_size, overlap=overlap)
     if not chunks:
         return 0
 
-    total_stored = 0
+    new_rows: list[Embedding] = []
     for i in range(0, len(chunks), batch_size):
         batch = chunks[i : i + batch_size]
         texts = [c["text"] for c in batch]
@@ -33,19 +39,27 @@ async def process_document(
         vectors = await get_embeddings_batch(texts, model=embed_model)
 
         for chunk, vector in zip(batch, vectors):
-            embedding = Embedding(
-                document_id=document_id,
-                chunk_index=chunk["index"],
-                chunk_text=chunk["text"],
-                embedding=vector,
-                model_name=embed_model,
+            new_rows.append(
+                Embedding(
+                    document_id=document_id,
+                    chunk_index=chunk["index"],
+                    chunk_text=chunk["text"],
+                    embedding=vector,
+                    model_name=embed_model,
+                )
             )
-            session.add(embedding)
 
-        total_stored += len(batch)
+    if replace_existing:
+        await session.execute(
+            delete(Embedding).where(
+                Embedding.document_id == document_id,
+                Embedding.model_name == embed_model,
+            )
+        )
+    session.add_all(new_rows)
 
     await session.commit()
-    return total_stored
+    return len(new_rows)
 
 
 async def process_all_documents(
@@ -64,8 +78,12 @@ async def process_all_documents(
             Document.content_text.isnot(None)
         )
     else:
+        # Vain tämän mallin upotukset: toinen malli upottaa samat dokumentit erikseen
         has_embeddings = exists(
-            select(Embedding.id).where(Embedding.document_id == Document.id)
+            select(Embedding.id).where(
+                Embedding.document_id == Document.id,
+                Embedding.model_name == embed_model,
+            )
         )
         query = select(Document.id, Document.title, Document.content_text).where(
             Document.content_text.isnot(None),
@@ -92,6 +110,7 @@ async def process_all_documents(
                     embed_model=embed_model,
                     chunk_size=chunk_size,
                     overlap=overlap,
+                    replace_existing=force,
                 )
                 total_chunks += n
                 processed += 1

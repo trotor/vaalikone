@@ -1,3 +1,5 @@
+import logging
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import Depends, FastAPI
@@ -13,7 +15,28 @@ from vaalikone.api.routes.representatives import router as representatives_route
 from vaalikone.api.routes.sources import router as sources_router
 from vaalikone.api.routes.stats import router as stats_router
 
-app = FastAPI(title="Vaalikone API", version="0.2.0")
+logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    # Tietosuoja: säilytysajan ylittäneet kyselylokit pois myös joutokäynnillä
+    from vaalikone.api.routes.query import purge_query_log
+    from vaalikone.core.config import is_read_only
+    from vaalikone.core.database import get_session_factory
+
+    if not is_read_only():
+        try:
+            async with get_session_factory()() as session:
+                n = await purge_query_log(session)
+                if n:
+                    logger.info("Kyselylokista poistettu %d vanhaa riviä", n)
+        except Exception:
+            logger.warning("Kyselylokin siivous epäonnistui", exc_info=True)
+    yield
+
+
+app = FastAPI(title="Vaalikone API", version="0.2.0", lifespan=lifespan)
 
 # API key auth (active only when VAALIKONE_API_KEY is set; / and /health stay open)
 api_dependencies = [Depends(verify_api_key)]

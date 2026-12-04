@@ -1,4 +1,7 @@
-from sqlalchemy import func, or_, select, text
+import math
+import re
+
+from sqlalchemy import case, func, literal_column, or_, select, text
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from vaalikone.db.types import VectorType
@@ -11,6 +14,46 @@ from vaalikone.models.source import Source
 def escape_ilike(value: str) -> str:
     """Escape ILIKE/LIKE wildcards (%, _, \\) so user input is matched literally."""
     return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
+# Kysymyssanat ja muut hakua häiritsevät yleissanat (SQLite-termihaku)
+_FI_STOPWORDS = frozenset("""
+mitä mikä mitkä miten millä missä mistä mihin milloin miksi kuka ketkä kenen kuinka
+onko ovatko oliko olisiko voiko pitäisikö onks ole ovat oli olla olisi on ei eivät
+ja tai sekä että kun jos niin kuin myös vain sen se ne nämä tämä tuo siitä siihen sitä
+mutta eli joka jotka jota jonka mitään kaikki eri esim noin paljon hyvin voi voisi
+pitäisi tulee tulisi sanoo sanovat sanotaan sanoneet kertoo kerro vertaa vertaile
+kanta kantaa kannat suhtautuu suhtautuvat ajattelee ajattelevat haluaa haluavat
+asiasta asiaan osalta liittyen mukaan koskien suhteen kohtaan
+puolue puolueet puolueen puolueiden puolueita puolueilla
+""".split())
+
+_MAX_TERMS = 8
+
+
+def _stem(word: str) -> str:
+    """Karkea suomen katkaisu LIKE-hakuun: pitkistä sanoista pois taivutuspääte
+    (vaihtoehtobudjetissa -> vaihtoehtobudjet, suojaosasta -> suojaos)."""
+    if word.isdigit() or len(word) <= 5:
+        return word
+    return word[: max(5, len(word) - 4)]
+
+
+def search_terms(query: str) -> list[str]:
+    """Hakusanat kysymyksestä: pienaakkoset, ilman yleissanoja, katkaistuina.
+
+    Kaksikirjaimiset lyhenteet (EU, PS, KD) pidetään, jos ne on kirjoitettu isolla."""
+    terms: list[str] = []
+    for raw in re.findall(r"\w+", query):
+        word = raw.lower()
+        if len(word) < 3 and not (len(word) == 2 and raw.isupper()):
+            continue
+        if word in _FI_STOPWORDS:
+            continue
+        stem = _stem(word)
+        if stem not in terms:
+            terms.append(stem)
+    return terms[:_MAX_TERMS]
 
 
 def _dialect_name(session: AsyncSession) -> str:
@@ -67,6 +110,56 @@ async def _text_search_sql(
     if party_filter:
         stmt = stmt.where(Party.abbreviation == party_filter.upper())
     stmt = stmt.order_by(func.coalesce(occurrences, 0.0).desc()).limit(limit)
+    return await _rows_to_results((await session.execute(stmt)).all())
+
+
+async def _term_search_sql(
+    session: AsyncSession, terms: list[str], limit: int, party_filter: str | None
+) -> list[dict]:
+    """SQLite: monisanainen kysymys termeittäin (LIKE per katkaistu sana, myös otsikosta).
+
+    Vähintään ~2/3 termeistä on osuttava. Järjestys: osuneiden termien määrä,
+    otsikko-osumat, sitten pituudella normalisoitu esiintymätiheys (pitkä dokumentti
+    tai yleinen sana ei hukuta harvinaista termiä)."""
+    title_l = func.lower(func.coalesce(Document.title, ""))
+    content_l = func.lower(func.coalesce(Document.content_text, ""))
+    hits, title_hits, density = [], [], []
+    for t in terms:
+        pattern = f"%{escape_ilike(t)}%"
+        in_content = content_l.like(pattern, escape="\\")
+        in_title = title_l.like(pattern, escape="\\")
+        hits.append(case((or_(in_content, in_title), 1), else_=0))
+        title_hits.append(case((in_title, 1), else_=0))
+        occ = (func.length(content_l) - func.length(func.replace(content_l, t, ""))) / len(t)
+        density.append(func.min(occ, 30))  # yksi sana ei saa dominoida
+    match_count = sum(hits[1:], hits[0])
+    title_count = sum(title_hits[1:], title_hits[0])
+    # Esiintymät per ~10 000 merkkiä, puristettu välille [0, 1)
+    dens = sum(density[1:], density[0]) * 10000.0 / (func.length(content_l) + 2000.0)
+    relevance = match_count + 0.5 * title_count + dens / (dens + 10.0)
+
+    required = len(terms) if len(terms) <= 2 else math.ceil(len(terms) * 2 / 3)
+    anchor = max(terms, key=len)  # pisin termi snippetin kohdaksi
+    pos = func.instr(content_l, anchor)
+    snippet = func.concat(
+        text("'...'"),
+        func.substr(Document.content_text, func.max(1, pos - 100), 300),
+        text("'...'"),
+    )
+    stmt = (
+        select(
+            Document.id, Document.title, Document.content_type,
+            Party.abbreviation.label("party"), Source.url.label("source_url"),
+            relevance.label("relevance"), snippet.label("snippet"),
+            literal_column("1").label("ilike_hit"),
+        )
+        .outerjoin(Party, Document.party_id == Party.id)
+        .outerjoin(Source, Document.source_id == Source.id)
+        .where(match_count >= required)
+    )
+    if party_filter:
+        stmt = stmt.where(Party.abbreviation == party_filter.upper())
+    stmt = stmt.order_by(relevance.desc()).limit(limit)
     return await _rows_to_results((await session.execute(stmt)).all())
 
 
@@ -136,6 +229,15 @@ async def text_search(
                     results.append(r)
             results.sort(key=lambda r: r["relevance"], reverse=True)
             results = results[:limit]
+        # Monisanainen kysymys: koko lause fraasina osuu harvoin, joten haetaan
+        # myös termeittäin. Fraasiosumat pysyvät kärjessä.
+        terms = search_terms(query)
+        if len(query.split()) > 1 and terms and len(results) < limit:
+            seen = {r["document_id"] for r in results}
+            for r in await _term_search_sql(session, terms, limit, party_filter):
+                if r["document_id"] not in seen and len(results) < limit:
+                    seen.add(r["document_id"])
+                    results.append(r)
         return results
     return await _text_search_pg(session, query, limit, party_filter)
 

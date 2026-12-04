@@ -1,3 +1,5 @@
+import pytest
+
 from vaalikone.ingest.chunker import chunk_text
 
 
@@ -23,3 +25,17 @@ def test_chunk_short_text():
 def test_chunk_empty():
     chunks = chunk_text("", chunk_size=500, overlap=50)
     assert len(chunks) == 0
+
+
+@pytest.mark.parametrize("chunk_size,overlap", [(50, 50), (50, 60), (0, 0), (10, -1)])
+def test_chunk_invalid_overlap_raises(chunk_size, overlap):
+    # overlap >= chunk_size jäi aiemmin ikuiseen silmukkaan
+    with pytest.raises(ValueError):
+        chunk_text("yksi kaksi kolme", chunk_size=chunk_size, overlap=overlap)
+
+
+def test_chunk_max_valid_overlap_terminates():
+    text = " ".join(f"w{i}" for i in range(10))
+    chunks = chunk_text(text, chunk_size=3, overlap=2)
+    assert len(chunks) == 10
+    assert chunks[1]["text"] == "w1 w2 w3"

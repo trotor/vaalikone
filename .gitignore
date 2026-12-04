@@ -23,4 +23,5 @@ node_modules/
 models/*.gguf
 /vaalikone.db*
 /vaalikone_test.db*
-.env.bak
+.env.*
+!.env.example
