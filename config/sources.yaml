@@ -173,6 +173,19 @@ sources:
     url: "https://www.sdp.fi/app/uploads/sites/2/2026/11/sdp-vaihtoehtobudjetti-2027.pdf"
     title: "SDP:n vaihtoehtobudjetti 2027"
     year: 2026
+  - party: SDP
+    kind: varjobudjetti
+    type: pdf
+    url: "https://www.sdp.fi/app/uploads/sites/2/2026/11/laskelmia-sdp-n-vaihtoehtobudjetin-reformien-vaikutuksista.pdf"
+    title: "Laskelmia SDP:n vaihtoehtobudjetin 2027 reformien vaikutuksista"
+    year: 2026
+    min_chars: 500
+  - party: KESK
+    kind: varjobudjetti
+    type: pdf
+    url: "https://keskusta.fi/wp-content/uploads/2026/11/Keskustan-vaihtoehtobudjetti-2027.pdf"
+    title: "Keskustan vaihtoehtobudjetti 2027"
+    year: 2026
   - party: KOK
     kind: puolueohjelma
     type: web
@@ -242,6 +255,52 @@ sources:
     url: "https://www.perussuomalaiset.fi/wp-content/uploads/2026/10/Saastolista2027-FIN.pdf"
     title: "Perussuomalaisten sopeutusohjelma 2028–2031 (säästölista)"
     year: 2026
+  # Päivitysajo 2026-12-04
+  - party: VIHR
+    kind: puolueohjelma
+    type: pdf
+    url: "https://www.vihreat.fi/wp-content/uploads/2026/12/Vihreat_Sopeutuspaketti_2027%E2%80%932031_WEB.pdf"
+    title: "Vihreiden sopeutuspaketti 2027–2031"
+    year: 2026
+  - party: VIHR
+    kind: puolueohjelma
+    type: pdf
+    url: "https://www.vihreat.fi/wp-content/uploads/2026/12/Elainpoliittinen_ohjelma2026_tasattu.pdf"
+    title: "Vihreiden eläinpoliittinen ohjelma 2026"
+    year: 2026
+  - party: SDP
+    kind: puolueohjelma
+    type: pdf
+    url: "https://www.sdp.fi/app/uploads/sites/2/2026/12/sdpn_reilumpi_vaihtoehto-1.pdf"
+    title: "Reilumpi vaihtoehto – SDP:n talousohjelma: esitys julkisen talouden vahvistamiseksi 2028–2031"
+    year: 2026
+  - party: PS
+    kind: puolueohjelma
+    type: pdf
+    url: "https://www.perussuomalaiset.fi/wp-content/uploads/2026/11/Koulutuspolitiikka2027B.pdf"
+    title: "Kotimaa kutsuu oppimaan – Perussuomalaisten koulutuspoliittinen ohjelma 2026"
+    year: 2026
+  - party: PS
+    kind: puolueohjelma
+    type: pdf
+    url: "https://www.perussuomalaiset.fi/wp-content/uploads/2026/12/Maahanmuuttopolitiikka2027web_final.pdf"
+    title: "Kotimaa kutsuu kantamaan vastuuta – Perussuomalaisten maahanmuuttopoliittinen ohjelma 2027"
+    year: 2026
+  # KESK: keskusta.fi:n HTML-sivut palauttavat harvesterille 403, uploads-PDF:t toimivat
+  - party: KESK
+    kind: puolueohjelma
+    type: pdf
+    url: "https://keskusta.fi/wp-content/uploads/2026/11/Keskustan-talousohjelma-2026-26112026.pdf"
+    title: "Emme jätä laskua lapsille – Keskustan talouspoliittinen ohjelma 2026 (sopeutusohjelma)"
+    year: 2026
+  - party: KD
+    kind: puolueohjelma
+    type: pdf
+    url: "https://www.kd.fi/app/uploads/2026/11/KD_tarkeimmista-tinkimatta_10112026_sopeutusinfo.pdf"
+    title: "Tärkeimmistä tinkimättä – KD:n sopeutusesitys ensi vaalikaudelle"
+    year: 2026
+    min_chars: 1000
+  # Tulossa: RKP:n ja Vasemmistoliiton sopeutusohjelmat (tammikuu 2027).
   - party: VIHR
     kind: varjobudjetti
     type: pdf
