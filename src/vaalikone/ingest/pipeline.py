@@ -15,7 +15,7 @@ async def process_document(
     session: AsyncSession,
     document_id,
     content_text: str,
-    embed_model: str = "text-embedding-3-small",
+    embed_model: str = "ollama/bge-m3",
     chunk_size: int = 500,
     overlap: int = 50,
     batch_size: int = 10,
@@ -64,7 +64,7 @@ async def process_document(
 
 async def process_all_documents(
     session: AsyncSession,
-    embed_model: str = "text-embedding-3-small",
+    embed_model: str = "ollama/bge-m3",
     chunk_size: int = 500,
     overlap: int = 50,
     force: bool = False,

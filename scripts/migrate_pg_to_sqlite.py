@@ -24,7 +24,6 @@ from vaalikone.models import (
     Election,
     Embedding,
     Party,
-    QueryLog,
     Representative,
     Source,
     Vote,
@@ -32,7 +31,7 @@ from vaalikone.models import (
 
 PG_URL = os.environ.get("PG_URL")
 MODELS = [Party, Representative, Source, Document, Embedding,
-          Election, Candidate, CampaignFinance, Vote, QueryLog]
+          Election, Candidate, CampaignFinance, Vote]
 
 
 async def main() -> None:

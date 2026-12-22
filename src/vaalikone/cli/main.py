@@ -1,6 +1,5 @@
 import click
 
-from vaalikone.cli.chat import chat
 from vaalikone.cli.compare_embeddings import compare_embeddings
 from vaalikone.cli.documents import documents
 from vaalikone.cli.ingest import ingest
@@ -21,7 +20,6 @@ cli.add_command(ingest)
 cli.add_command(sources)
 cli.add_command(stats)
 cli.add_command(search)
-cli.add_command(chat)
 cli.add_command(documents)
 cli.add_command(compare_embeddings)
 

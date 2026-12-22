@@ -57,22 +57,15 @@
 - [x] Embedding: `exists`-tarkistus mallikohtainen, `--force` ei tee duplikaatteja; `OLLAMA_BASE_URL` käytössä
 - [x] Engine/yhteyspooli kerran per prosessi (ei per pyyntö)
 - [x] Ollama-LLM: `num_ctx` (oletus 2048 katkaisi kontekstin → malli ei nähnyt kärkilähteitä)
-- [ ] **OpenAI-avain on julkisen repon historiassa (`.env.bak`, commit bc617db) — mitätöi ja vaihda avain**
+- [x] Selainchatti, LLM-kutsut ja kyselyloki poistettu: agentti vastaa MCP:n kautta (2026-12-22)
+- [ ] **Vuotanut OpenAI-avain: mitätöi, ja pyydä GitHubin tukea poistamaan orpo commit bc617db** (historia siivottu 7.12.)
 - [ ] Vaalirahoitusdatan yksityishenkilölahjoittajat julkisessa dumpissa — päätä anonymisoidaanko
-- [ ] PostgreSQL: `query_log.created_at` DEFAULT on jäätynyt vakioksi (vanha migraatio) — korjaava migraatio
 - [ ] PostgreSQL-tekstihaku (`plainto_tsquery`) vaatii kaikki sanat — sama termihaku kuin SQLitessä?
 - [ ] SSRF: DNS rebinding (httpx resolvoi nimen uudelleen validoinnin jälkeen)
 - [ ] Vanha `data/vaalikone-dump.sql.gz` (Postgres-dumppi) sisältää yhä `query_log`-rivejä ja on vanhentunut — poista tai tee uudelleen
 - [ ] RKP:n ja Vasemmistoliiton sopeutusohjelmat (odotetaan tammikuussa 2027)
 
 ## Seuraavat vaiheet
-
-### Eurooppalaiset AI-mallit (kokeiltava)
-- [ ] **Mistral** — `mistral-small`, `mistral-medium` LiteLLM:n kautta
-- [ ] **Mistral Embed** — embedding-malli, vertaa bge-m3:een
-- [ ] **Grok** (xAI) — `xai/grok-2` (vaatii XAI_API_KEY)
-- [ ] **Cohere** — `command-r`, Embed v3 suomeksi
-- [ ] **Mistral lokaalit** — `mistral-nemo:12b` Ollamassa
 
 ### Lisädata
 - [x] Puoluerekisteri-harvesteri: 20 rekisteröityä puoluetta + yleisohjelmat (`ingest party-register`) (2026-11-26)

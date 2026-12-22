@@ -17,7 +17,7 @@ sleep 5  # wait for healthy
 
 # 3. Configure
 cp .env.example .env
-# Edit .env: add OPENAI_API_KEY if available
+# No API key or LLM needed: the coding agent answers via MCP
 
 # 4. Run migrations
 alembic upgrade head
@@ -35,8 +35,6 @@ vaalikone ingest embed --model ollama/bge-m3
 # 7. Install Ollama models (macOS)
 # brew install ollama  # or download from https://ollama.com/download
 ollama pull bge-m3              # embedding (1.2 GB) — required for semantic search
-ollama pull llama3.2:3b         # LLM (2 GB) — lightweight, fast
-ollama pull deepseek-r1:14b     # LLM (9 GB) — reasoning, needs 16+ GB RAM
 
 # 8. Start server
 uvicorn vaalikone.api.app:app --host 127.0.0.1 --port 8003   # 0.0.0.0 vain VAALIKONE_API_KEY:n kanssa
@@ -82,7 +80,6 @@ celery -A vaalikone.workers.tasks worker --loglevel=info
 
 # Queries
 vaalikone search "verotus"
-vaalikone chat "Vertaa puolueiden ilmastopolitiikkaa"
 vaalikone stats
 vaalikone documents
 vaalikone compare-embeddings
@@ -90,32 +87,32 @@ vaalikone compare-embeddings
 
 ## Architecture
 
-RAG system for Finnish political data. Ingests party programs, shadow budgets, parliamentary votes, and MP data, then answers questions via hybrid search backed by LLM.
+Finnish political data for coding agents. Ingests party programs, shadow budgets, parliamentary votes, and MP data; the agent retrieves sources over MCP and writes the answer itself. **No LLM, API key or chat UI in this project** (removed 2026-12-22 on purpose; do not add back).
 
 ### Data flow
 
 ```
 Ingest: URL/PDF/API/crawl -> connectors -> chunking -> embedding -> PostgreSQL+pgvector
-Query:  Question -> hybrid search (FTS + ILIKE + vector) -> context assembly -> LLM -> answer with sources
+Query:  Question -> hybrid search (FTS + ILIKE + vector) -> excerpts with URL + document_id -> agent (read_document) -> answer
 ```
 
 ### Key layers
 
 - **`models/`** — SQLAlchemy 2.0 async. All use `UUIDMixin` from `base.py`. `Embedding` uses `pgvector` with flexible dimensions (`Vector()`) to support multiple embedding models simultaneously.
 
-- **`ingest/`** — Ingestion pipeline. `connectors/` has eduskunta API, web/trafilatura, PDF/PyMuPDF, recursive crawler. `pipeline.py` orchestrates chunk->embed->store with per-document commits and isolated sessions. `embedder.py` routes to OpenAI (via LiteLLM) or Ollama (direct httpx — LiteLLM's Ollama embedding is broken).
+- **`ingest/`** — Ingestion pipeline. `connectors/` has eduskunta API, web/trafilatura, PDF/PyMuPDF, recursive crawler. `pipeline.py` orchestrates chunk->embed->store with per-document commits and isolated sessions. `embedder.py` calls Ollama directly; other providers are not supported.
 
-- **`query/`** — `hybrid_search.py` combines PostgreSQL FTS (`plainto_tsquery('finnish', ...)`) with ILIKE fallback for compound words, plus pgvector cosine similarity filtered by `model_name`. `pipeline.py` merges text + semantic results, deduplicates, passes to `response.py` for LLM generation. Response includes cost/token tracking.
+- **`query/`** — `hybrid_search.py` combines PostgreSQL FTS (`plainto_tsquery('finnish', ...)`) with ILIKE fallback for compound words, plus pgvector cosine similarity filtered by `model_name`. `pipeline.py` merges text + semantic results, deduplicates.
 
-- **`api/`** — FastAPI app. `routes/query.py` has search, chat, suggest, suggestions, connectivity endpoints. `static/index.html` is self-contained chat UI with auto model detection. All queries logged to `query_log` table.
+- **`api/`** — FastAPI app. `routes/query.py` has search and compare. `/` redirects to `/docs`. Queries are not logged.
+
+- **`mcp/`** — `server.py` tools, `main.py` the `vaalikone-mcp` launcher (runs from any folder, overrides a foreign `.env`), `data.py` downloads the published DB (Git LFS) with sha256 check. Base dependencies are only what MCP needs; ingest/API need the `kaikki` extra.
 
 - **`cli/`** — Click CLI as `vaalikone` entrypoint. Each file is a command registered in `main.py`.
 
 ### Configuration
 
-Privacy/cost settings (`core/config.py`): `QUERY_LOG_RETENTION_DAYS` (default 30, purged on startup and on every logged query; 0 = no log), `LLM_MAX_TOKENS` (1500), `OLLAMA_NUM_CTX` (16384 — Ollama's default 2048 silently truncates the RAG context), `MCP_ALLOW_INGEST` (false). Shared dump: `scripts/make_dump.sh` (empties `query_log`).
-
-`.env` loaded by pydantic-settings in `core/config.py`. `OPENAI_API_KEY` is explicitly propagated to `os.environ` in `embedder.py` and `response.py` because LiteLLM doesn't read `.env`.
+`.env` is loaded by pydantic-settings in `core/config.py`. `MCP_ALLOW_INGEST` (false) guards the only writing MCP tool. Shared dump: `scripts/make_dump.sh`.
 
 ### Database
 
@@ -124,7 +121,7 @@ PostgreSQL 16 + pgvector + pg_trgm on port **5435** (all ports +3: Redis 6382, K
 ### New data sources (2026-11)
 
 - `api.eduskunta.fi` (new search API): `ingest speeches` (category puheenvuoro, full text), `ingest questions` (KK via expression `eduskuntatunnus:KK`, XML body via `/valtiopaivaasiat/{tunnus}/xml`). Old `avoindata.eduskunta.fi` table API moves to the new service in 2027 — override with `EDUSKUNTA_API_URL` / `EDUSKUNTA_SEARCH_URL`.
-- Votes: `ingest/votes.py`, category `aanestys` filtered by `istuntovpvuosi` (max 100 per page, unstable order → passes until all ids seen). `votings` table holds title/asia/document + `group_results` computed from per-MP events (group at vote time); `votes.subject` = `votings.voting_id`. SQLite: harvester creates `votings` itself; Postgres: Alembic `b7e1c2d3f4a5`. `representatives.party_id` = group in the newest voting, sitting MPs only (former MPs and the non-voting Speaker → NULL; needs a run that reaches the current year). MCP: `search_votes`, `party_votes` (`query/votes.py:find_votings`: text hits capped 3/matter; if none, semantic over AANESTYS docs using chunk_index 0 only — later chunks are numeric group lines that match everything — within 0.04 of the best, mapped back via `metadata.voting_ids`). MCP `search`/`compare` use the same hybrid retrieval as `query`. RAG: `ingest vote-documents` builds one AANESTYS document per (document_ref, item_title) — budget HEs split per pääluokka — replaced when the voting count changes.
+- Votes: `ingest/votes.py`, category `aanestys` filtered by `istuntovpvuosi` (max 100 per page, unstable order → passes until all ids seen). `votings` table holds title/asia/document + `group_results` computed from per-MP events (group at vote time); `votes.subject` = `votings.voting_id`. SQLite: harvester creates `votings` itself; Postgres: Alembic `b7e1c2d3f4a5`. `representatives.party_id` = group in the newest voting, sitting MPs only (former MPs and the non-voting Speaker → NULL; needs a run that reaches the current year). MCP: `search_votes`, `party_votes` (`query/votes.py:find_votings`: text hits capped 3/matter; if none, semantic over AANESTYS docs using chunk_index 0 only — later chunks are numeric group lines that match everything — within 0.04 of the best, mapped back via `metadata.voting_ids`). MCP `search`/`compare` share one hybrid retrieval. RAG: `ingest vote-documents` builds one AANESTYS document per (document_ref, item_title) — budget HEs split per pääluokka — replaced when the voting count changes.
 - Tilastokeskus PxWeb `StatFin/evaa/13t3.px`: candidate votes 2023 (`ingest connectors/tilastokeskus.py`).
 
 ### Multi-model embeddings
@@ -140,7 +137,6 @@ Multiple models coexist via `model_name` column. `semantic_search()` filters by 
 ### Security (implemented)
 
 - API key auth: set `VAALIKONE_API_KEY`, then all `/api/v1/*` require `X-API-Key` header (`api/deps.py:verify_api_key`). `/` and `/health` stay open.
-- Chat model allowlist: `CHAT_ALLOWED_MODELS` env (comma-separated); `__text_only__` always allowed (`routes/query.py:_check_model_allowed`).
 - SSRF guard: `ingest/url_validation.py:validate_public_url` blocks non-http(s), localhost, private/loopback/link-local IPs (incl. DNS resolution); wired into web/pdf/crawler connectors.
 - ILIKE wildcards escaped in `query/hybrid_search.py:escape_ilike`.
 - Docker ports bound to 127.0.0.1, passwords via env vars, Dockerfile runs as non-root `app` user.
@@ -149,6 +145,6 @@ Multiple models coexist via `model_name` column. `semantic_search()` filters by 
 
 - Keycloak for real user auth (dev profile in docker-compose).
 - Rate limiting on the API.
-- **Rotate the OpenAI key**: it WAS pushed — `.env.bak` in commit `bc617db` is in the public GitHub history and holds the same key as the current `.env` (verified 2026-12-04). `.gitignore` now ignores `.env.*`.
+- **Revoke the leaked OpenAI key** (old `.env.bak`, commit `bc617db`). History was rewritten 2026-12-07, but GitHub still serves the unreachable commit by SHA until Support removes it. The project no longer uses any key.
 - PostgreSQL text search (`plainto_tsquery`) still ANDs every word; SQLite has term-based min-should-match (`hybrid_search.search_terms`).
 - SSRF: DNS rebinding (httpx re-resolves after validation) is not closed.

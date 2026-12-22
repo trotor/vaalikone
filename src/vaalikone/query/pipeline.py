@@ -4,11 +4,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from vaalikone.ingest.embedder import get_embedding
 from vaalikone.query.hybrid_search import semantic_search, text_search
-from vaalikone.query.response import generate_response
 
 logger = logging.getLogger(__name__)
 
-CHUNKS_PER_DOCUMENT = 1  # LLM-kontekstiin palaa per dokumentti (2 = tuplakustannus)
+CHUNKS_PER_DOCUMENT = 1  # tulokseen otettavia paloja dokumenttia kohden
 
 
 async def retrieve(
@@ -76,58 +75,3 @@ async def retrieve(
             if len(results) >= limit:
                 break
     return results
-
-
-def build_sources(results: list[dict]) -> list[dict]:
-    """Deduplicated source list (party, title, url) from search results."""
-    seen = set()
-    sources = []
-    for r in results:
-        key = (r.get("party"), r.get("title"))
-        if key not in seen:
-            seen.add(key)
-            sources.append({
-                "party": r.get("party"),
-                "title": r.get("title"),
-                "url": r.get("source_url"),
-            })
-    return sources
-
-
-async def query(
-    session: AsyncSession,
-    question: str,
-    model: str = "gpt-4o",
-    embed_model: str = "ollama/bge-m3",
-    party_filter: str | None = None,
-    use_semantic: bool = False,
-    limit: int = 10,
-) -> dict:
-    """Run a query through the pipeline: search -> generate response."""
-
-    results = await retrieve(
-        session,
-        question,
-        embed_model=embed_model,
-        party_filter=party_filter,
-        use_semantic=use_semantic,
-        limit=limit,
-    )
-
-    if not results:
-        return {
-            "answer": "Valitettavasti en löytänyt tietokannasta vastausta kysymykseesi.",
-            "sources": [],
-            "model": model,
-        }
-
-    # Generate response
-    llm_result = await generate_response(question, results, model=model)
-
-    return {
-        "answer": llm_result["text"],
-        "sources": build_sources(results),
-        "model": model,
-        "cost": llm_result["cost"],
-        "tokens": llm_result["tokens"],
-    }

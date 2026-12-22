@@ -102,7 +102,7 @@ async def _compare(models: list[str]):
 
 
 @click.command(name="compare-embeddings")
-@click.option("--models", default="text-embedding-3-small,ollama/bge-m3",
+@click.option("--models", default="ollama/bge-m3,ollama/qwen3-embedding:0.6b",
               help="Comma-separated list of embedding models to compare")
 def compare_embeddings(models: str):
     """Compare embedding model quality on Finnish political queries."""

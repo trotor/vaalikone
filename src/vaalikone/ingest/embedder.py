@@ -1,28 +1,23 @@
 import httpx
-import litellm
 
-from vaalikone.core.config import ensure_llm_env, get_settings, llm_api_base
-
-ensure_llm_env()
+from vaalikone.core.config import get_settings
 
 
-async def get_embedding(text: str, model: str = "text-embedding-3-small") -> list[float]:
+def _ollama_model(model: str) -> str:
+    if not model.startswith("ollama/"):
+        raise ValueError(f"Tuntematon upotusmalli {model!r}: vain ollama/-mallit ovat tuettuja.")
+    return model.removeprefix("ollama/")
+
+
+async def get_embedding(text: str, model: str = "ollama/bge-m3") -> list[float]:
     """Get embedding vector for a single text."""
-    if model.startswith("ollama/"):
-        return await _ollama_embed(text, model.removeprefix("ollama/"))
-    response = await litellm.aembedding(model=model, input=[text], api_base=llm_api_base())
-    return response.data[0]["embedding"]
+    return await _ollama_embed(text, _ollama_model(model))
 
 
-async def get_embeddings_batch(
-    texts: list[str], model: str = "text-embedding-3-small"
-) -> list[list[float]]:
-    """Get embeddings for a batch of texts."""
-    if model.startswith("ollama/"):
-        # Ollama doesn't support true batching well via LiteLLM, call one by one
-        return [await _ollama_embed(t, model.removeprefix("ollama/")) for t in texts]
-    response = await litellm.aembedding(model=model, input=texts, api_base=llm_api_base())
-    return [item["embedding"] for item in response.data]
+async def get_embeddings_batch(texts: list[str], model: str = "ollama/bge-m3") -> list[list[float]]:
+    """Get embeddings for a batch of texts, one Ollama call per text."""
+    name = _ollama_model(model)
+    return [await _ollama_embed(t, name) for t in texts]
 
 
 class _ContextTooLongError(Exception):

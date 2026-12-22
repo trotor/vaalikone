@@ -1,0 +1,21 @@
+# Vaalikone
+
+> Suomen politiikan aineisto koodausagentille: 22 puolueen ohjelmat, eduskuntaryhmien puheenvuorot, täysistuntojen äänestykset vuodesta 2019 ja vaalien ehdokkaat. Paikallinen MCP-palvelin (stdio), ei API-avainta, ei omaa kielimallia. Aineisto päivitetty 4.12.2026.
+
+Vaalikone ei ole ehdokastesti eikä suosittele puoluetta. Agentti hakee lähteet ja kirjoittaa vastauksen itse lähdeviitteineen.
+
+- [Käyttöönotto](https://trotor.github.io/vaalikone/asenna.md): vaiheet agentille, komennot Claude Codelle, Codexille, Gemini CLI:lle ja Cursorille
+
+## Työkalut suositellussa järjestyksessä
+
+- `search`: haku ohjelmista, puheenvuoroista ja äänestysdokumenteista
+- `compare`: sama aihe puolueittain
+- `read_document`: dokumentin teksti `document_id`:llä, tarkista aina kohta ennen kuin kerrot puolueen kannan
+- `party_votes`: miten eduskuntaryhmät äänestivät asiasta
+- `search_votes`: yksittäisen kansanedustajan äänet
+- `list_candidates`: ehdokkaat ja äänimäärät (2023, 2024, 2025)
+- `list_parties`, `get_party`, `list_documents`, `stats`: mitä aineistossa on
+
+## Optional
+
+- [Lähdekoodi](https://github.com/trotor/vaalikone)
