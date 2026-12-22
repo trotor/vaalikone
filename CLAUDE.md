@@ -145,6 +145,6 @@ Multiple models coexist via `model_name` column. `semantic_search()` filters by 
 
 - Keycloak for real user auth (dev profile in docker-compose).
 - Rate limiting on the API.
-- **Revoke the leaked OpenAI key** (old `.env.bak`, commit `bc617db`). History was rewritten 2026-12-07, but GitHub still serves the unreachable commit by SHA until Support removes it. The project no longer uses any key.
+- Leaked OpenAI key (old `.env.bak`, commit `bc617db`): revoked, confirmed 2026-12-22. GitHub may still serve the unreachable commit by SHA; harmless. The project uses no API keys.
 - PostgreSQL text search (`plainto_tsquery`) still ANDs every word; SQLite has term-based min-should-match (`hybrid_search.search_terms`).
 - SSRF: DNS rebinding (httpx re-resolves after validation) is not closed.
