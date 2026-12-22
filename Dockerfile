@@ -13,7 +13,7 @@ COPY config/ config/
 COPY alembic/ alembic/
 COPY alembic.ini .
 
-RUN pip install --no-cache-dir . && chown -R app:app /app
+RUN pip install --no-cache-dir ".[kaikki]" && chown -R app:app /app
 
 USER app
 

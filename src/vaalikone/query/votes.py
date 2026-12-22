@@ -32,6 +32,17 @@ class VotingHit:
     similarity: float | None = None
 
 
+def is_final_vote(voting: Voting) -> bool:
+    """Äänestys koko esityksen hyväksymisestä (ei lausuma- tai muutosehdotuksesta)."""
+    title = (voting.title or "").lower()
+    return "hyväksymi" in title and "hylkäämi" in title
+
+
+def pick_votings(votings: list[Voting], per_matter: int) -> list[Voting]:
+    """Asian tärkeimmät äänestykset: ensin hyväksyminen/hylkääminen, sitten uusimmat."""
+    return sorted(votings, key=lambda v: not is_final_vote(v))[:per_matter]
+
+
 async def find_votings(
     session: AsyncSession,
     text: str,
@@ -40,7 +51,8 @@ async def find_votings(
     embed_model: str = DEFAULT_EMBED_MODEL,
 ) -> list[VotingHit]:
     """Tekstiosumat, tai jos niitä ei ole, semanttisesti lähimmät asiat. Kustakin asiasta
-    uusimmat ``per_matter`` äänestystä. Ilman embedding-palvelua vain tekstiosumat."""
+    ``per_matter`` äänestystä, hyväksymisäänestykset ensin.
+    Ilman embedding-palvelua vain tekstiosumat."""
     from vaalikone.query.hybrid_search import escape_ilike
 
     pattern = f"%{escape_ilike(text)}%"
@@ -55,12 +67,10 @@ async def find_votings(
         .order_by(Voting.voted_at.desc().nullslast(), Voting.number.desc())
         .limit(500)
     )).scalars().all()
-    hits, per = [], {}
-    for v in exact:  # enintään per_matter uusinta äänestystä asiaa kohden
-        key = (v.document_ref, v.item_title)
-        if per.get(key, 0) < per_matter:
-            per[key] = per.get(key, 0) + 1
-            hits.append(VotingHit(v, "teksti"))
+    matters: dict[tuple, list[Voting]] = {}
+    for v in exact:
+        matters.setdefault((v.document_ref, v.item_title), []).append(v)
+    hits = [VotingHit(v, "teksti") for vs in matters.values() for v in pick_votings(vs, per_matter)]
     if hits:  # tarkat osumat riittävät; semanttinen täyttö toisi vain sivuosumia
         return hits[:limit]
 
@@ -89,19 +99,16 @@ async def find_votings(
         select(Document.id, Document.metadata_)
         .where(Document.id.in_([uuid.UUID(d) for d in best]))
     )).all())
-    wanted: list[tuple[str, float]] = []
-    for doc_id, sim in best.items():
-        ids = ((metas.get(uuid.UUID(doc_id)) or {}).get("voting_ids") or [])
-        wanted.extend((vid, sim) for vid in list(reversed(ids))[:per_matter])
-
-    seen = {h.voting.voting_id for h in hits}
-    wanted = [(vid, sim) for vid, sim in wanted if vid not in seen]
+    matter_ids = [
+        (list(reversed((metas.get(uuid.UUID(d)) or {}).get("voting_ids") or [])), sim)
+        for d, sim in best.items()
+    ]
     rows = {v.voting_id: v for v in (await session.execute(
-        select(Voting).where(Voting.voting_id.in_([vid for vid, _ in wanted]))
+        select(Voting)
+        .where(Voting.voting_id.in_([vid for ids, _ in matter_ids for vid in ids]))
+        .where(Voting.cancelled.is_(False))
     )).scalars()}
-    for vid, sim in wanted:
-        if len(hits) >= limit:
-            break
-        if vid in rows and not rows[vid].cancelled:
-            hits.append(VotingHit(rows[vid], "semanttinen", sim))
-    return hits
+    for ids, sim in matter_ids:
+        votings = [rows[vid] for vid in ids if vid in rows]
+        hits += [VotingHit(v, "semanttinen", sim) for v in pick_votings(votings, per_matter)]
+    return hits[:limit]

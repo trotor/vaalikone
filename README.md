@@ -1,6 +1,6 @@
 # Vaalikone
 
-Suomen poliittisen datan tietokanta ja AI-kyselypalvelu. Kerää puolueiden vaaliohjelmat, varjobudjetit, hallitusohjelmat, kansanedustajien tiedot, äänestyshistorian ja vaalien ehdokkaat yhteen paikkaan. Dataa voi kysellä tekoälyllä CLI:n, REST API:n, web-chatin tai MCP-serverin kautta.
+Suomen politiikan data koodausagentille. Kerää puolueiden vaaliohjelmat, varjobudjetit, hallitusohjelmat, kansanedustajien tiedot, äänestyshistorian ja vaalien ehdokkaat yhteen paikkaan. Claude Code, Codex tai muu agentti hakee lähteet MCP:n kautta ja vastaa itse, joten omaa kielimallia tai API-avainta ei tarvita. Sama data on käytettävissä myös komentoriviltä ja REST-rajapinnasta.
 
 Rakennettu kevään 2027 eduskuntavaaleja varten.
 
@@ -23,67 +23,34 @@ Rakennettu kevään 2027 eduskuntavaaleja varten.
 - **3 249 vaalirahoitusriviä** — eduskuntavaalit 2023, eurovaalit 2024, presidentinvaali 2024, kuntavaalit 2025: tukija, summa, ehdokas, puolue (vaalirahoitusvalvonta.fi; lopullinen ilmoitus korvaa ennakkoilmoituksen)
 - **Hallitusohjelmat 2015, 2019 (Rinne), 2019 (Marin), 2023 (Orpo)** — PDF:t valtioneuvostosta (ei puoluesidonnaisia)
 - **Hybrid-haku** — SQLite full-text/LIKE + semanttinen vektorihaku (sqlite-vec); PostgreSQL+pgvector valinnainen
-- **AI-chat** — kysele politiikasta luonnollisella kielellä (mikä tahansa LiteLLM-provider / lokaali Ollama), SSE-streaming
-- **Web UI** — chat tummalla/vaalealla teemalla, historia, puoluevärit, streaming
-- **MCP-serveri** — 11 työkalua Claude Codelle / Vibe: haku, vertailu, chat, äänestykset, ehdokkaat, tilastot
+- **MCP-serveri** — 11 työkalua agentille: haku, dokumentin lukeminen, vertailu, äänestykset, ehdokkaat, tilastot
 - **Tietokanta** — SQLite + sqlite-vec oletuksena (`./vaalikone.db`, ei Dockeria); PostgreSQL+pgvector valinnainen (`--profile pg`)
 - **Taustatyöt** — Celery + Redis (`--queue`, profiili `queue`)
-- **API-avainauth** — `VAALIKONE_API_KEY` + `X-API-Key` -header, malli-allowlist, SSRF-suoja
-- **Read-only -tila** — toimii ilman API-avainta pelkällä haulla (`__text_only__`)
-- **Offline-tuki** — toimii ilman nettiä lokaalien mallien kanssa
+- **API-avainauth** — `VAALIKONE_API_KEY` + `X-API-Key` -header, SSRF-suoja
+- **Offline-tuki** — haku toimii ilman nettiä
 
 
-## Käyttöönotto 5 minuutissa (valmis data mukana)
+## Käyttöönotto agentilla
 
-Vaatimukset: Python 3.12+ ja git (Git LFS). Dockeria ei tarvita.
+Helpoin tapa: avaa **[trotor.github.io/vaalikone](https://trotor.github.io/vaalikone/)** tai anna osoite suoraan agentillesi: *"Asenna minulle Vaalikone-MCP tämän sivun ohjeella: https://trotor.github.io/vaalikone/"*. Samat vaiheet käsin:
 
-```bash
-# 1. Kloonaa (LFS tuo valmiin tietokannan ~164 MB)
-git clone https://github.com/trotor/vaalikone.git
-cd vaalikone
-git lfs pull
-
-# 2. Pura valmis tietokanta (2 639 dokumenttia, 22 puoluetta, 6 521 äänestystä + 1,3 milj. edustajan ääntä, 32 000+ ehdokasta, 3 249 vaalirahoitusriviä)
-gunzip -k data/vaalikone.db.gz        # → ./vaalikone.db
-
-# 3. Asenna riippuvuudet
-python -m venv .venv && source .venv/bin/activate
-pip install -e .
-
-# 4. Käynnistä palvelin
-.venv/bin/uvicorn vaalikone.api.app:app --port 8003
-# → Web UI: http://localhost:8003
-```
-
-**Valmis tietokanta riittää sellaisenaan** — mitään lisädataa ei tarvitse syöttää. Alla oleva `vaalikone ingest ...` -osio on vain niille, jotka haluavat hakea itse lisää lähteitä tai rakentaa oman kannan alusta asti.
-
-Ilman LLM API-avainta järjestelmä toimii **read-only -tilassa**: haku, puoluevertailu (`/api/v1/compare`), äänestys- ja ehdokashaku toimivat heti, chat palauttaa lähdeotteet ilman LLM:ää (`__text_only__`).
+Tarvitset [uv:n](https://docs.astral.sh/uv/getting-started/installation/). Python ja riippuvuudet asentuvat sen kautta.
 
 ```bash
-# CLI ilman palvelinta:
-.venv/bin/vaalikone search "metsäkeskus"
-.venv/bin/vaalikone search "verotus" --party KOK
-.venv/bin/vaalikone stats
+# 1. Lataa tietokanta (lataus 165 Mt, levyllä 430 Mt)
+uvx --from git+https://github.com/trotor/vaalikone vaalikone-mcp --lataa
 
-# LLM-chat päälle: lisää .env:ään oma avain, esim.
-#   LLM_API_KEY=oma-avain
-#   LLM_API_KEY_ENV=MISTRAL_API_KEY
-#   DEFAULT_LLM_MODEL=mistral/mistral-small-latest
-# tai lokaali Ollama: DEFAULT_LLM_MODEL=ollama/llama3.2:3b (ollama pull ensin)
+# 2. Kytke agenttiin
+claude mcp add --scope user vaalikone -- uvx --from git+https://github.com/trotor/vaalikone vaalikone-mcp
+codex mcp add vaalikone -- uvx --from git+https://github.com/trotor/vaalikone vaalikone-mcp
+gemini mcp add -s user vaalikone uvx --from git+https://github.com/trotor/vaalikone vaalikone-mcp
 ```
 
-**MCP-serveri Claude Codelle / Vibelle** (valmiin tietokannan kanssa):
+Käynnistä agentti uudelleen ja kysy esimerkiksi: *Miten eduskuntaryhmät äänestivät Nato-jäsenyydestä?*
 
-```bash
-# Vibe:
-vibe mcp add vaalikone --transport stdio \
-  --command "$(pwd)/.venv/bin/python" --arg=-m --arg=vaalikone.mcp.server
+Kohta 1 uudelleen ajettuna hakee uuden version, jos sellainen on julkaistu. Kanta on kansiossa `~/Library/Application Support/vaalikone` (macOS), `~/.local/share/vaalikone` (Linux) tai `%LOCALAPPDATA%\vaalikone` (Windows); paikan voi vaihtaa muuttujalla `VAALIKONE_DATA_DIR`. Oman kannan saa käyttöön muuttujalla `VAALIKONE_DB`.
 
-# Claude Code: lisää projektin juureen .mcp.json
-# {"mcpServers": {"vaalikone": {"command": ".venv/bin/python", "args": ["-m", "vaalikone.mcp.server"]}}}
-```
-
-MCP:n haut (`search`, `query`, `compare`) ovat hybridihakuja: kysymyksen voi antaa kokonaisena lauseena. Vektorihakua varten aja `ollama pull bge-m3` ja pidä Ollama käynnissä — kannan embeddingit on tehty sillä. Ilman Ollamaa haku toimii pelkkänä tekstihakuna, jolloin kannattaa käyttää hakusanoja ("työttömyysturva", "Nato"). Äänestyksille on omat työkalut `party_votes` (eduskuntaryhmien kannat, toimii myös aiheella kuten "Nato") ja `search_votes` (edustajien äänet).
+**Tarkempi haku (valinnainen):** `ollama pull bge-m3` ja Ollama käyntiin. Silloin haku ymmärtää myös kokonaiset kysymykset. Ilman sitä agentti hakee hakusanoilla.
 
 **Vain itsepuuhaajille:** oma data alusta asti (tyhjä kanta, hae lähteistä): ks. [Asennus](#asennus) alla — `alembic upgrade head` luo skeeman, `vaalikone ingest ...` täyttää datan. Ei pakollista valmiilla dumpilla.
 
@@ -93,64 +60,32 @@ MCP:n haut (`search`, `query`, `compare`) ovat hybridihakuja: kysymyksen voi ant
 
 - Tietokanta: `sqlite+aiosqlite:///./vaalikone.db` (projektin juuressa, git-ignoroitu)
 - Vektorihaku: `sqlite-vec`-laajennus (ladataan automaattisesti yhteydessä)
-- Taulut: `parties`, `representatives`, `votings` (täysistuntoäänestykset + eduskuntaryhmien jakaumat), `votes` (edustajakohtaiset äänet, `subject` = `votings.voting_id`), `documents`, `embeddings` (float32-BLOB), `sources`, `elections`, `candidates`, `campaign_finances` (vaalirahoitus), `query_log`
+- Taulut: `parties`, `representatives`, `votings` (täysistuntoäänestykset + eduskuntaryhmien jakaumat), `votes` (edustajakohtaiset äänet, `subject` = `votings.voting_id`), `documents`, `embeddings` (float32-BLOB), `sources`, `elections`, `candidates`, `campaign_finances` (vaalirahoitus)
 - Valinnainen PostgreSQL+pgvector: `docker compose --profile pg up -d postgres` + `DATABASE_URL=postgresql+...` (ks. `.env.example`); datan siirto: `scripts/migrate_pg_to_sqlite.py`
 - Valmis data jaettavaksi: `data/vaalikone.db.gz` (Git LFS, ~164 MB)
-- GitHub-repo ei ole julkinen — dataa ei ole pushattu mihinkään
+- GitHub-repo on julkinen: `data/`-kansion dumpit ovat kaikkien ladattavissa
 
 **Mitä lähtee ulos koneelta?**
 - Datan haku lähteistä (eduskunta.fi, stat.fi, puolueiden sivut) — vain HTTP GET
-- **Vain LLM-chat** lähettää kysymyksen + lähdeotteet valitulle LLM-palvelulle (esim. OpenAI/Mistral API tai lokaali Ollama). Ilman API-avainta järjestelmä toimii read-only -tilassa eikä lähetä mitään ulos.
+- Agentti näkee hakutulokset ja lähettää ne omalle kielimallilleen, kuten muunkin lukemansa. Vaalikone itse ei lähetä kysymyksiä mihinkään eikä tallenna niitä.
 - Embeddingit voi generoida täysin lokaalisti Ollamalla (`ollama/bge-m3`) — silloin mikään teksti ei lähde koneelta.
 
 ## Järjestelmävaatimukset
 
 - **Python** 3.12+ — **ei Dockeria tarvita oletuksena** (data on SQLite-tiedostossa)
 - **Docker** valinnainen: PostgreSQL/pgvector (`--profile pg`) tai Celery-jono (`--profile queue`)
-- **Levytila**: ~2 GB (tietokanta + mallit)
+- **Levytila**: ~0,6 GB (Ollaman kanssa ~2 GB)
 - **RAM**: vähintään 4 GB, suositus 8+ GB
 - **GPU/Apple Silicon**: valinnainen, nopeuttaa lokaaleja malleja
 
 ### Valinnaiset
 
-- **LLM: mikä tahansa LiteLLM-provideri** (Mistral, OpenAI, Groq, oma gateway...) — ks. alla
-- **Ollama**: lokaalit mallit offline-käyttöön (ilmainen)
-
-### LLM-providerin valinta (ei kovakoodattu OpenAI)
-
-`.env`:
-
-```env
-# Esimerkki Mistral:
-LLM_API_KEY=oma-mistral-avain
-LLM_API_KEY_ENV=MISTRAL_API_KEY
-DEFAULT_LLM_MODEL=mistral/mistral-small-latest
-CHAT_ALLOWED_MODELS=mistral/mistral-small-latest,mistral/mistral-medium-latest,__text_only__
-
-# Tai oma gateway / proxy:
-# LLM_API_BASE=https://oma-gateway.example.com/v1
-```
-
-Tuetut provider-etuliitteet reititetään automaattisesti (mistral/, gpt-…, groq/, anthropic/, deepseek/, gemini/, ollama/…). Vanha `OPENAI_API_KEY` toimii yhä fallbackina. Ilman LLM:ää koko järjestelmä toimii pelkällä haulla (`__text_only__`, `/api/v1/compare`).
-
-### Read-only -tila (ilman API-avainta)
-
-Ilman API-avainta järjestelmä toimii automaattisesti **read-only -tilassa** (tai pakota: `READ_ONLY_MODE=true`):
-- chat vain `__text_only__` -mallilla (pelkkä haku lähteineen, LLM-mallit → 403)
-- suggestiot oletuksista ilman LLM-kutsuja
-- ei kirjoituksia tietokantaan (query_log ohitetaan), MCP:n `ingest_url` estetty
-- `/api/v1/stats` ja `/api/v1/connectivity` raportoivat `read_only: true`
-- haku, `/api/v1/compare`, äänestys- ja ehdokashaut toimivat normaalisti
-
-Lokaalilla Ollama-mallilla (`ollama/...`) LLM toimii myös ilman API-avainta — read-only ei mene päälle.
+- **Ollama**: semanttinen haku (`bge-m3`)
 
 ### Tietosuoja ja tietoturva
 
-- **Kyselyloki** (`query_log`): kysymys ja vastaus tallennetaan, säilytys `QUERY_LOG_RETENTION_DAYS` (oletus 30 pv, vanhemmat poistetaan automaattisesti; `0` = ei lokia). IP-osoitteita tai API-avaimia ei tallenneta. Toisten käyttäjien kysymyksiä ei näytetä ehdotuksina. Jaettavasta dumpista loki tyhjennetään.
-- **Ulkoinen LLM**: kun käytetään muuta kuin `__text_only__`- tai `ollama/`-mallia, kysymys ja haetut lähdeotteet lähetetään mallin tarjoajalle. Käyttöliittymä kertoo tästä kysymyskentän alla.
-- **Selain**: API-avain säilyy vain välilehden ajan (`sessionStorage`), keskusteluhistoria `localStorage`:ssa (tyhjennettävissä).
-- **Palvelin**: käynnistä `--host 127.0.0.1`; jos sidot `0.0.0.0`:aan, aseta `VAALIKONE_API_KEY`. Syötteiden pituus on rajattu, LLM-vastaukset `LLM_MAX_TOKENS` (oletus 1500).
-- **MCP**: `query` noudattaa `CHAT_ALLOWED_MODELS`-listaa; `ingest_url` vaatii `MCP_ALLOW_INGEST=true`.
+- **Palvelin**: käynnistä `--host 127.0.0.1`; jos sidot `0.0.0.0`:aan, aseta `VAALIKONE_API_KEY`. Syötteiden pituus on rajattu.
+- **MCP**: `ingest_url` vaatii `MCP_ALLOW_INGEST=true`.
 - **Ingest**: SSRF-suoja tarkistaa myös jokaisen uudelleenohjauksen, estää ei-julkiset osoitteet (myös CGNAT) ja rajaa ladattavan koon.
 
 
@@ -173,12 +108,8 @@ DATABASE_URL=sqlite+aiosqlite:///./vaalikone.db
 # DATABASE_URL=postgresql+asyncpg://vaalikone:vaalikone@localhost:5435/vaalikone
 REDIS_URL=redis://localhost:6382/0  # vain --queue-taustatyöt
 
-# Valinnainen — parempi laatu
-OPENAI_API_KEY=sk-proj-...
-
-# Valinnainen — lokaalit mallit
+# Valinnainen: semanttinen haku
 OLLAMA_BASE_URL=http://localhost:11434
-DEFAULT_LLM_MODEL=gpt-5.4-nano
 DEFAULT_EMBED_MODEL=ollama/bge-m3
 ```
 
@@ -187,7 +118,7 @@ DEFAULT_EMBED_MODEL=ollama/bge-m3
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev]"
+pip install -e ".[dev]"     # pelkkä keruu ja API: ".[kaikki]"
 ```
 
 ### 3. Aja tietokantamigraatiot (luo SQLite-tiedoston skeeman)
@@ -282,37 +213,21 @@ vaalikone ingest embed --model ollama/bge-m3
 uvicorn vaalikone.api.app:app --host 127.0.0.1 --port 8003   # 0.0.0.0 vain VAALIKONE_API_KEY:n kanssa
 ```
 
-Avaa selaimessa: **http://localhost:8003**
+Rajapinnan kuvaus: **http://localhost:8003/docs**
 
 ## Ollama-mallien asennus (valinnainen)
 
-Ollama mahdollistaa lokaalit mallit ilman nettiyhteyttä ja API-kuluja.
+Ollamaa käytetään vain semanttiseen hakuun.
 
 ```bash
 # Asenna Ollama: https://ollama.com/download
-
-# LLM-mallit (vastausten generointi)
-ollama pull deepseek-r1:14b    # 9 GB — reasoning, vaatii 16+ GB RAM
-ollama pull llama3.2:3b        # 2 GB — kevyt ja nopea
 
 # Embedding-mallit (vektorihaku)
 ollama pull bge-m3             # 1.2 GB — paras suomenkielinen (suositus)
 ollama pull mxbai-embed-large  # 669 MB — vaihtoehto
 ```
 
-### Mallisuositukset koneen mukaan
-
-| RAM | LLM | Embedding |
-|-----|-----|-----------|
-| 8 GB | llama3.2:3b | nomic-embed-text |
-| 16 GB | deepseek-r1:14b | bge-m3 |
-| 24+ GB | deepseek-r1:14b | bge-m3 |
-
 ## Käyttö
-
-### Web UI
-
-Käynnistä palvelin ja avaa http://localhost:8003. Chat-käyttöliittymä tunnistaa automaattisesti käytettävissä olevat mallit (OpenAI/Ollama) ja toimii myös offline.
 
 ### CLI
 
@@ -341,7 +256,6 @@ vaalikone ingest embed --model ollama/bge-m3    # Generoi embeddings
 # Haku ja kysely
 vaalikone search "metsäkeskus"                  # Tekstihaku
 vaalikone search "verotus" --party KOK          # Puoluekohtainen haku
-vaalikone chat "Vertaa puolueiden ilmastopolitiikkaa"  # AI-chat
 
 # Tilastot ja hallinta
 vaalikone stats                                 # Tietokannan tilastot
@@ -362,57 +276,27 @@ GET  /api/v1/representatives    Kansanedustajat (?party=SDP)
 GET  /api/v1/documents          Dokumentit (?party=VIHR)
 GET  /api/v1/sources            Datalähteet
 GET  /api/v1/search?q=...       Tekstihaku (?party=KOK&limit=10)
-GET  /api/v1/compare?q=...      Puoluevertailu ILMAN LLM:ää (lähdeotteet per puolue)
-POST /api/v1/chat               AI-chat (JSON body)
-POST /api/v1/chat/stream        AI-chat SSE-streamina (chunk/done -eventit)
-POST /api/v1/suggest            Jatkokysymysehdotukset
-GET  /api/v1/suggestions        Etusivun kysymysehdotukset
-GET  /api/v1/connectivity       Palveluiden tila (OpenAI, Ollama)
+GET  /api/v1/compare?q=...      Puoluevertailu (lähdeotteet per puolue)
 GET  /api/v1/elections          Vaalit
 GET  /api/v1/elections/{id}/candidates  Ehdokkaat (?party=SDP&elected_only=true&q=...)
 GET  /api/v1/elections/{id}/stats       Puoluekohtaiset tilastot vaaleista
 GET  /api/v1/representatives/{id}/votes  Kansanedustajan äänestyshistoria otsikoilla
 ```
 
-### MCP-serveri (Claude Code / Vibe)
+### MCP-serveri
 
-Projekti sisältää MCP-serverin, joka kytkeytyy suoraan tähän tietokantaan:
+Käyttöönotto: ks. [Käyttöönotto agentilla](#käyttöönotto-agentilla). Kehityksessä oman kannan kanssa: `VAALIKONE_DB=./vaalikone.db .venv/bin/vaalikone-mcp`.
 
-```bash
-# Vibe:
-vibe mcp add vaalikone --transport stdio \
-  --command .venv/bin/python --arg=-m --arg=vaalikone.mcp.server
+Työkalut: `search` (hybridihaku: hakusanat tai kokonainen kysymys), `read_document` (dokumentin teksti sivuittain), `compare`, `list_parties`, `get_party`, `list_documents`, `party_votes` (eduskuntaryhmien äänet asiasta), `search_votes` (edustajien äänet), `list_candidates`, `stats`, `ingest_url` (oletuksena estetty).
 
-# Claude Code (.mcp.json projektin juureen):
-{
-  "mcpServers": {
-    "vaalikone": {
-      "command": ".venv/bin/python",
-      "args": ["-m", "vaalikone.mcp.server"]
-    }
-  }
-}
-```
-
-Työkalut: `query` (LLM-chat; `model="__text_only__"` = pelkät osumat ilman LLM:ää), `search` (hybridihaku: hakusanat tai kokonainen kysymys), `compare`, `list_parties`, `get_party`, `list_documents`, `party_votes` (eduskuntaryhmien äänet asiasta), `search_votes` (edustajien äänet), `list_candidates`, `stats`, `ingest_url` (estetty read-only -tilassa).
-
-`query`, `search` ja `compare` käyttävät samaa hybridihakua (tekstihaku + bge-m3-vektorihaku), joten ne löytävät myös asiakohtaiset äänestysdokumentit ("Miten puolueet äänestivät Natoon liittymisestä?"). `party_votes` hakee ensin tekstiosumat asian otsikosta tai asiakirjatunnuksesta ("HE 315/2022", "työttömyysturva"); jos niitä ei ole, se hakee semanttisesti lähimmät asiat, joten arkikielinen aihe toimii ("Nato" → Pohjois-Atlantin sopimus ja Nato-selonteko, "hyvinvointialueet" → sote-uudistus). Kustakin asiasta näytetään kolme uusinta äänestystä ja osuman tyyppi. `search_votes` (edustajien äänet) hakee osamerkkijonolla. Vektorihaku vaatii käynnissä olevan Ollaman ja `bge-m3`-mallin; ilman sitä haku palaa pelkkään tekstihakuun.
+`search` ja `compare` käyttävät samaa hybridihakua (tekstihaku + bge-m3-vektorihaku), joten ne löytävät myös asiakohtaiset äänestysdokumentit ("Miten puolueet äänestivät Natoon liittymisestä?"). `party_votes` hakee ensin tekstiosumat asian otsikosta tai asiakirjatunnuksesta ("HE 315/2022", "työttömyysturva"); jos niitä ei ole, se hakee semanttisesti lähimmät asiat, joten arkikielinen aihe toimii ("Nato" → Pohjois-Atlantin sopimus ja Nato-selonteko, "hyvinvointialueet" → sote-uudistus). Kustakin asiasta näytetään enintään kolme äänestystä, hyväksymisäänestykset ensin, ja osuman tyyppi. `search_votes` (edustajien äänet) hakee osamerkkijonolla. Vektorihaku vaatii käynnissä olevan Ollaman ja `bge-m3`-mallin; ilman sitä haku palaa pelkkään tekstihakuun.
 
 ### Tietoturva
 
 Kun `VAALIKONE_API_KEY` on asetettu, kaikki `/api/v1/*`-päätteet vaativat
-`X-API-Key`-headerin. Chat-mallit rajataan `CHAT_ALLOWED_MODELS`-allowlistillä
-(pilkulla erotettu, `__text_only__` sallittu aina). URL-connectoreissa on
+`X-API-Key`-headerin. URL-connectoreissa on
 SSRF-suoja (yksityiset IPt, localhost ja muut kuin http/https -skeemat estetään).
 Docker Compose -portit on sidottu 127.0.0.1:een ja kontit ajavat non-root-käyttäjänä.
-
-#### Chat API -esimerkki
-
-```bash
-curl -X POST http://localhost:8003/api/v1/chat \
-  -H "Content-Type: application/json" \
-  -d '{"question": "Mitä puolueet sanovat metsäkeskuksesta?", "model": "gpt-6-luna"}'
-```
 
 ## Docker Compose
 
@@ -420,7 +304,7 @@ curl -X POST http://localhost:8003/api/v1/chat \
 
 | Palvelu | Portti | Huom |
 |---------|--------|------|
-| FastAPI | 8003 | Web UI + API (profiili `api`) |
+| FastAPI | 8003 | REST API (profiili `api`) |
 | PostgreSQL | 5435 | valinnainen, profiili `pg` (+ pgvector) |
 | Redis | 6382 | valinnainen, profiili `queue` (Celery) |
 | Keycloak | 8083 | profiili `auth` |
@@ -454,16 +338,6 @@ Benchmark suomenkielisellä politiikkadatalla (15 kyselyä):
 \* mxbai-embed-large sai parhaat pisteet mutta vain 5 % dokumenteista embeddautui onnistuneesti (epävakaa).
 
 **Suositus: bge-m3** — paras vakaus (100 %) + hyvä laatu suomeksi.
-
-## LLM-mallien vertailu
-
-| Malli | Aika | Laatu | Hinta/kysely |
-|-------|------|-------|-------------|
-| **gpt-5.4-nano** | **2.2 s** | **Erinomainen** | ~$0.001 |
-| gpt-4.1-mini | 3.1 s | Hyvä | ~$0.003 |
-| gpt-4.1 | 5.7 s | Erinomainen | ~$0.01 |
-| gpt-4.1-nano | 1.6 s | OK | ~$0.0005 |
-| deepseek-r1:14b (lokaali) | >60 s | Kohtalainen suomi | Ilmainen |
 
 ## Puolueet
 
