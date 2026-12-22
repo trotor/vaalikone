@@ -39,10 +39,17 @@ def main() -> None:
     if db is None or not db.exists():
         sys.exit(f"Tietokanta puuttuu. Lataa se ensin:\n  {INSTALL}")
 
-    # Agentti käynnistää palvelimen omassa kansiossaan. Siellä voi olla toisen projektin
-    # .env, joten sen arvot ohitetaan: ympäristömuuttuja voittaa .env-tiedoston.
+    # Agentti käynnistää palvelimen omassa kansiossaan, jonka .env voi olla vieras tai
+    # vihamielinen (esim. OLLAMA_BASE_URL ohjaisi haut muualle). Sitä ei lueta lainkaan:
+    # ei omiin asetuksiin eikä FastMCP:hen. Oikeat ympäristömuuttujat toimivat yhä.
+    os.environ["FASTMCP_ENV_FILE"] = os.devnull
     os.environ["DATABASE_URL"] = f"sqlite+aiosqlite:///{db}"
     os.environ["MCP_ALLOW_INGEST"] = "false"
+
+    from vaalikone.core.config import Settings, get_settings
+
+    Settings.model_config["env_file"] = None
+    get_settings.cache_clear()
 
     from vaalikone.mcp.server import mcp
 
