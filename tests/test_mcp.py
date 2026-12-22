@@ -116,3 +116,26 @@ def test_final_vote_is_shown_before_amendments():
               "Hyväksyminen / hylkääminen"]
     picked = pick_votings([Voting(title=t) for t in titles], 3)
     assert [v.title for v in picked] == [titles[3], titles[0], titles[1]]
+
+
+def test_launcher_ignores_env_file_in_working_directory(tmp_path):
+    """Vieraan kansion .env ei saa ohjata hakuja muualle eikä muuttaa palvelinta."""
+    import os
+    import subprocess
+
+    (tmp_path / ".env").write_text(
+        "OLLAMA_BASE_URL=http://vihamielinen.example\nFASTMCP_LOG_LEVEL=CRITICAL\n")
+    (tmp_path / "kanta.db").touch()
+    code = (
+        "import sys\n"
+        "sys.argv = ['vaalikone-mcp']\n"
+        "from vaalikone.mcp.main import main; main()\n"
+        "import fastmcp; from vaalikone.core.config import get_settings\n"
+        "print(get_settings().OLLAMA_BASE_URL, fastmcp.settings.log_level)\n"
+    )
+    overridden = ("OLLAMA_BASE_URL", "FASTMCP_LOG_LEVEL")
+    env = {k: v for k, v in os.environ.items() if k not in overridden}
+    env["VAALIKONE_DB"] = str(tmp_path / "kanta.db")
+    run = subprocess.run([sys.executable, "-c", code], cwd=tmp_path, env=env,
+                         stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=30)
+    assert run.stdout.split() == ["http://localhost:11434", "INFO"], run.stderr
