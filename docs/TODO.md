@@ -58,7 +58,7 @@
 - [x] Engine/yhteyspooli kerran per prosessi (ei per pyyntö)
 - [x] Ollama-LLM: `num_ctx` (oletus 2048 katkaisi kontekstin → malli ei nähnyt kärkilähteitä)
 - [x] Selainchatti, LLM-kutsut ja kyselyloki poistettu: agentti vastaa MCP:n kautta (2026-12-22)
-- [ ] **Vuotanut OpenAI-avain: mitätöi, ja pyydä GitHubin tukea poistamaan orpo commit bc617db** (historia siivottu 7.12.)
+- [x] Vuotanut OpenAI-avain mitätöity (vahvistettu 2026-12-22), historia siivottu 7.12.
 - [ ] Vaalirahoitusdatan yksityishenkilölahjoittajat julkisessa dumpissa — päätä anonymisoidaanko
 - [ ] PostgreSQL-tekstihaku (`plainto_tsquery`) vaatii kaikki sanat — sama termihaku kuin SQLitessä?
 - [ ] SSRF: DNS rebinding (httpx resolvoi nimen uudelleen validoinnin jälkeen)
