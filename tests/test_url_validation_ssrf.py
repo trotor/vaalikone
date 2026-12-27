@@ -105,6 +105,13 @@ async def test_crawler_skips_redirect_to_loopback(monkeypatch):
     assert seen == ["http://8.8.8.8/"]
 
 
+def test_yle_is_not_ingested():
+    for url in ("https://yle.fi/a/1", "https://areena.yle.fi/1"):
+        with pytest.raises(UnsafeURLError):
+            validate_public_url(url, resolve_dns=False)
+    assert validate_public_url("https://kyle.fi/a", resolve_dns=False)
+
+
 # --- Vastauksen kokoraja ---
 
 PAGE = (

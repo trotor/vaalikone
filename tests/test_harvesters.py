@@ -255,6 +255,24 @@ def test_parse_finance_csv_quoted_utf8():
     assert row["donor_first_names"] is None
 
 
+def test_parse_finance_csv_anonymizes_private_donors():
+    from vaalikone.ingest.connectors.vaalirahoitus import parse_finance_csv
+
+    text = (
+        "'Tukija';'Tukijan etunimet';'Tukijan sukunimi';'Tukijan kotikunta jos on';"
+        "'Tukilahteen lomakenumerot';'Lainan nimi';'Tuen maara';'Tuen saajan Sukunimi';\n"
+        "'';'Maija';'Esimerkki';'Alajärvi';'2.3';'';'1 500,00';'Matintupa'\n"
+        "'Maija Esimerkki';'';'';'Alajärvi';'2.3';'';'900,00';'Matintupa'\n"
+        "'';'';'';'';'2.2';'Maija Esimerkki';'100,00';'Matintupa'\n"
+    )
+    rows = parse_finance_csv(text, "u")
+    assert "Esimerkki" not in str(rows) and "Maija" not in str(rows)
+    assert [r["donor_name"] for r in rows] == ["Yksityishenkilö", "Yksityishenkilö", None]
+    assert rows[0]["donor_municipality"] is None
+    assert rows[0]["amount"] == 1500.0
+    assert rows[0]["source_url"] == "u"
+
+
 def test_parse_finance_listing_picks_rahoitusrivit_only():
     from vaalikone.ingest.connectors.vaalirahoitus import parse_finance_listing
 

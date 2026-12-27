@@ -58,11 +58,11 @@
 - [x] Engine/yhteyspooli kerran per prosessi (ei per pyyntö)
 - [x] Ollama-LLM: `num_ctx` (oletus 2048 katkaisi kontekstin → malli ei nähnyt kärkilähteitä)
 - [x] Selainchatti, LLM-kutsut ja kyselyloki poistettu: agentti vastaa MCP:n kautta (2026-12-22)
-- [x] Vuotanut OpenAI-avain mitätöity (vahvistettu 2026-12-22), historia siivottu 7.12.
-- [ ] Vaalirahoitusdatan yksityishenkilölahjoittajat julkisessa dumpissa — päätä anonymisoidaanko
+- [x] Yksityisten lahjoittajien nimet ja kotikunnat anonymisoitu julkisessa kannassa, linkki alkuperäiseen aineistoon säilyy (2026-12-27)
+- [x] Ylen sivut poistettu kannasta ja estetty keruussa (2026-12-27)
 - [ ] PostgreSQL-tekstihaku (`plainto_tsquery`) vaatii kaikki sanat — sama termihaku kuin SQLitessä?
 - [ ] SSRF: DNS rebinding (httpx resolvoi nimen uudelleen validoinnin jälkeen)
-- [ ] Vanha `data/vaalikone-dump.sql.gz` (Postgres-dumppi) sisältää yhä `query_log`-rivejä ja on vanhentunut — poista tai tee uudelleen
+- [x] Vanha Postgres-dumppi `data/vaalikone-dump.sql.gz` poistettu (2026-12-27)
 - [ ] RKP:n ja Vasemmistoliiton sopeutusohjelmat (odotetaan tammikuussa 2027)
 
 ## Seuraavat vaiheet

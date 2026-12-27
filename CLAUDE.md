@@ -22,9 +22,9 @@ cp .env.example .env
 # 4. Run migrations
 alembic upgrade head
 
-# 5. Load existing data (if dump exists)
-gunzip -k data/vaalikone-dump.sql.gz
-docker exec -i $(docker ps -qf "name=postgres") psql -U vaalikone < data/vaalikone-dump.sql
+# 5. Load existing data (SQLite, the default database)
+git lfs pull
+gunzip -c data/vaalikone.db.gz > vaalikone.db
 
 # 6. OR seed fresh data
 vaalikone seed parties
@@ -112,7 +112,7 @@ Query:  Question -> hybrid search (FTS + ILIKE + vector) -> excerpts with URL + 
 
 ### Configuration
 
-`.env` is loaded by pydantic-settings in `core/config.py`. `MCP_ALLOW_INGEST` (false) guards the only writing MCP tool. Shared dump: `scripts/make_dump.sh`.
+`.env` is loaded by pydantic-settings in `core/config.py`. `MCP_ALLOW_INGEST` (false) guards the only writing MCP tool. Shared dump: `scripts/make_dump.sh` (always use it: it anonymises private donors and removes yle.fi pages, which must not be published).
 
 ### Database
 
@@ -145,6 +145,5 @@ Multiple models coexist via `model_name` column. `semantic_search()` filters by 
 
 - Keycloak for real user auth (dev profile in docker-compose).
 - Rate limiting on the API.
-- Leaked OpenAI key (old `.env.bak`, commit `bc617db`): revoked, confirmed 2026-12-22. GitHub may still serve the unreachable commit by SHA; harmless. The project uses no API keys.
 - PostgreSQL text search (`plainto_tsquery`) still ANDs every word; SQLite has term-based min-should-match (`hybrid_search.search_terms`).
 - SSRF: DNS rebinding (httpx re-resolves after validation) is not closed.
