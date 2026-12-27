@@ -1,8 +1,8 @@
-# Vaalikone (kokeilu), iOS
+# Vaalikone, iOS
 
 Natiivi SwiftUI-sovellus, jolla vaalikoneen aineistoa louhitaan puhelimessa ilman verkkoa. Ei ulkoisia
-riippuvuuksia eikä kielimallia. Vain Kysely käyttää verkkoa: se hakee väitteet julkisesta MCP-palvelusta. Sovellus ei anna äänestyssuositusta. Nimi ja bundle id
-(`fi.inetor.vaalikone.kokeilu`) ovat väliaikaisia.
+riippuvuuksia eikä kielimallia. Vain Kysely käyttää verkkoa: se hakee väitteet julkisesta MCP-palvelusta. Sovellus ei anna äänestyssuositusta.
+Bundle id on `fi.inetor.vaalikone`. Kehittäjätiimi annetaan komennossa (`DEVELOPMENT_TEAM=…`), ei repossa.
 
 | Välilehti | Sisältö |
 |---|---|
