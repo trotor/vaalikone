@@ -66,6 +66,10 @@ struct LupausNakyma: View {
         .autocorrectionDisabled()
         .textInputAutocapitalization(.never)
         .onChange(of: avain) { raja = 5 }
+        .onChange(of: kausi) {
+            // Kaikkia aiheita ei ole mitattu molemmilta kausilta
+            if aihe?.kaudet.contains(kausi) != true { aihe = Self.aiheet.first { $0.kaudet.contains(kausi) } }
+        }
     }
 
     private func valinnat(_ puolueet: [String]) -> some View {
@@ -76,7 +80,7 @@ struct LupausNakyma: View {
             }
             if kysely.isEmpty {
                 Picker("Aihe", selection: $aihe) {
-                    ForEach(Self.aiheet) { Text($0.nimi).tag(Aihe?.some($0)) }
+                    ForEach(Self.aiheet.filter { $0.kaudet.contains(kausi) }) { Text($0.nimi).tag(Aihe?.some($0)) }
                 }
             } else {
                 LabeledContent("Aihe", value: kysely)

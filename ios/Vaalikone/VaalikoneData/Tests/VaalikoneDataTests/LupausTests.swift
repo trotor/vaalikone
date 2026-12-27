@@ -34,6 +34,12 @@ struct OtteetTests {
         #expect(otteet(teksti, ["ammatillis", "puuttuu"], kaikki: true).isEmpty)
     }
 
+    @Test func tavoitteetEnsinJaSisällysluetteloPois() {
+        let teksti = "Ydinvoima on osa Suomen sähköntuotantoa jo nyt.\n\nYdinvoimaa on lisättävä Suomessa heti ensi vuonna.\n\n1.1. Ydinvoima ja muu energia 1.2. Vero ja raha"
+        #expect(otteet(teksti, ["ydinvoim"])
+            == ["Ydinvoimaa on lisättävä Suomessa heti ensi vuonna.", "Ydinvoima on osa Suomen sähköntuotantoa jo nyt."])
+    }
+
     @Test func pitkäOteKatkaistaanSanarajasta() throws {
         let ote = try #require(otteet(String(repeating: "sana ", count: 200) + "ydinvoima " + String(repeating: "loppu ", count: 200),
                                       ["ydinvoim"]).first)
@@ -109,7 +115,9 @@ struct LupausTests {
 
     @Test func mukanaTulevatAiheet() throws {
         let aiheet = try Aihelista.mukana().aiheet
-        #expect(aiheet.count == 12 && Set(aiheet.map(\.id)).count == 12)
+        #expect(aiheet.count == 10 && Set(aiheet.map(\.id)).count == 10)
+        for kausi in Vaalikausi.allCases { #expect(aiheet.contains { $0.kaudet.contains(kausi) }) }
+        #expect(aiheet.allSatisfy { !$0.kaudet.isEmpty })
         for t in aiheet.flatMap({ $0.ohjelmahaku.termit + $0.aanestyshaku.termit }) {
             #expect(t == t.lowercased() && t.count >= 5)
         }

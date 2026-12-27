@@ -1,7 +1,7 @@
 import Foundation
 
 /// Vaalikausi ja sitä edeltäneet eduskuntavaalit.
-public enum Vaalikausi: String, Sendable, CaseIterable, Identifiable {
+public enum Vaalikausi: String, Decodable, Sendable, CaseIterable, Identifiable {
     case nykyinen, edellinen
 
     public var id: String { rawValue }
@@ -16,6 +16,8 @@ public enum Vaalikausi: String, Sendable, CaseIterable, Identifiable {
 public struct Aihe: Sendable, Hashable, Identifiable {
     public let id: String
     public let nimi: String
+    /// Kaudet, joilta otteiden osuvuus on mitattu riittäväksi. Muuta aihetta voi hakea vapaalla haulla.
+    public let kaudet: Set<Vaalikausi>
     public let ohjelmahaku: Hakuehto
     public let aanestyshaku: Hakuehto
 }
@@ -28,7 +30,7 @@ public struct Aihelista: Decodable, Sendable {
 
     private enum Avain: String, CodingKey { case rakenne = "schema_version", version, topics }
     private struct Kohta: Decodable {
-        let id: String, title: String, program_terms: [String], voting_terms: [String]
+        let id: String, title: String, periods: Set<Vaalikausi>, program_terms: [String], voting_terms: [String]
     }
 
     public init(from decoder: any Decoder) throws {
@@ -38,7 +40,7 @@ public struct Aihelista: Decodable, Sendable {
         }
         versio = try c.decode(Int.self, forKey: .version)
         aiheet = try c.decode([Kohta].self, forKey: .topics).map {
-            Aihe(id: $0.id, nimi: $0.title, ohjelmahaku: Hakuehto(termit: $0.program_terms, kaikki: false),
+            Aihe(id: $0.id, nimi: $0.title, kaudet: $0.periods, ohjelmahaku: Hakuehto(termit: $0.program_terms, kaikki: false),
                  aanestyshaku: Hakuehto(termit: $0.voting_terms, kaikki: false))
         }
     }
@@ -51,7 +53,7 @@ public struct Aihelista: Decodable, Sendable {
 
 public struct Ohjelmakohdat: Sendable, Hashable, Identifiable {
     public let ohjelma: Dokumentti
-    /// Sanatarkat otteet ohjelman järjestyksessä.
+    /// Sanatarkat otteet: ensin ne, joissa osumavirke on muodoltaan tavoite, muuten ohjelman järjestys.
     public let otteet: [[Pala]]
     public var id: Int { ohjelma.id }
 }
@@ -69,8 +71,8 @@ enum Otteet {
     static let ymparilla = 260
 
     static func etsi(_ teksti: String, ehto: Hakuehto) -> [[Pala]] {
-        kappaleet(teksti).flatMap { virkkeet -> [[Pala]] in
-            var otteet: [[Pala]] = []
+        let otteet = kappaleet(teksti).flatMap { virkkeet -> [(palat: [Pala], tavoite: Bool)] in
+            var otteet: [(palat: [Pala], tavoite: Bool)] = []
             var i = 0
             while i < virkkeet.count {
                 guard osuu(virkkeet[i], ehto) else { i += 1; continue }
@@ -79,11 +81,28 @@ enum Otteet {
                 while viimeinen + 1 < virkkeet.count, osuu(virkkeet[viimeinen + 1], ehto) { viimeinen += 1 }
                 let ote = virkkeet[max(0, i - 1)...min(virkkeet.count - 1, viimeinen + 1)].joined(separator: " ")
                 // Otsikot ja sisällysluettelon rivit eivät ole kannanottoja
-                if ote.split(separator: " ").count >= 6 { otteet.append(palat(ote, termit: ehto.termit)) }
+                if ote.split(separator: " ").count >= 6, !onSisallysluettelo(ote) {
+                    otteet.append((palat(ote, termit: ehto.termit), virkkeet[i...viimeinen].contains(where: onTavoite)))
+                }
                 i = viimeinen + 1
             }
             return otteet
         }
+        return (otteet.filter(\.tavoite) + otteet.filter { !$0.tavoite }).map(\.palat)
+    }
+
+    /// "3.1. Otsikko 3.2. Otsikko" tai pisteviiva sivunumeroon.
+    static func onSisallysluettelo(_ ote: String) -> Bool {
+        ote.contains(".....") || ote.matches(of: /\b\d+\.\d+\.\s/).count >= 2
+    }
+
+    /// Onko virke muodoltaan tavoite ("on lisättävä", "tulee", "Puretaan…", "Haluamme…")? Katsoo vain
+    /// kieliasua, ei sisältöä eikä puoluetta, ja vaikuttaa vain järjestykseen: mitään ei jätetä pois.
+    static func onTavoite(_ virke: String) -> Bool {
+        let v = virke.lowercased()
+        return v.contains(/\b(pitää|pitäisi|tulee|tulisi|täytyy|haluamme|haluaa|vaadimme|esitämme|kannatamme|tavoitteena|tavoitteenamme|tavoitteemme)\b/)
+            || v.contains(/\b(on|ovat|olisi)\b.*(tava|tävä)\b/)
+            || v.contains(/^[^a-zåäö]*[a-zåäö]+(taan|tään|daan|dään|mme)\b/)
     }
 
     private static func osuu(_ virke: String, _ ehto: Hakuehto) -> Bool {

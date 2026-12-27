@@ -318,7 +318,7 @@ public actor Kanta {
         let aanestykset = try portaat.first {
             try yhteys.luku("SELECT EXISTS (SELECT 1 FROM votings_fts WHERE votings_fts MATCH ?)", [.teksti($0.fts)]) > 0
         }
-        return Aihe(id: "vapaa", nimi: kysely, ohjelmahaku: ohjelmat, aanestyshaku: aanestykset ?? tarkin)
+        return Aihe(id: "vapaa", nimi: kysely, kaudet: Set(Vaalikausi.allCases), ohjelmahaku: ohjelmat, aanestyshaku: aanestykset ?? tarkin)
     }
 
     // MARK: - Apurit

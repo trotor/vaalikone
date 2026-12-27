@@ -1,10 +1,13 @@
 {
   "schema_version": 1,
-  "version": 1,
+  "version": 2,
   "topics": [
     {
       "id": "ydinvoima",
       "title": "Ydinvoima",
+      "periods": [
+        "nykyinen"
+      ],
       "program_terms": [
         "ydinvoim",
         "ydinenergi",
@@ -17,21 +20,12 @@
       ]
     },
     {
-      "id": "ilmasto",
-      "title": "Ilmastolaki ja hiilineutraalius",
-      "program_terms": [
-        "ilmastolak",
-        "ilmastolai",
-        "hiilineutraal"
-      ],
-      "voting_terms": [
-        "ilmastolain",
-        "ilmastolaiksi"
-      ]
-    },
-    {
       "id": "polttoainevero",
       "title": "Polttoaineiden ja autoilun verotus",
+      "periods": [
+        "nykyinen",
+        "edellinen"
+      ],
       "program_terms": [
         "polttoainever",
         "polttoaineen vero",
@@ -52,6 +46,10 @@
     {
       "id": "tulovero",
       "title": "Tuloverotus",
+      "periods": [
+        "nykyinen",
+        "edellinen"
+      ],
       "program_terms": [
         "tulovero",
         "ansiotulovero",
@@ -67,6 +65,10 @@
     {
       "id": "tyottomyysturva",
       "title": "Työttömyysturva",
+      "periods": [
+        "nykyinen",
+        "edellinen"
+      ],
       "program_terms": [
         "työttömyysturva",
         "ansiosidonnaista päiväraha",
@@ -86,28 +88,23 @@
     {
       "id": "toimeentulotuki",
       "title": "Toimeentulotuki",
+      "periods": [
+        "nykyinen"
+      ],
       "program_terms": [
-        "toimeentulotu"
+        "toimeentulotuk",
+        "toimeentulotue"
       ],
       "voting_terms": [
         "toimeentulotuesta"
       ]
     },
     {
-      "id": "hyvinvointialueet",
-      "title": "Hyvinvointialueet",
-      "program_terms": [
-        "hyvinvointialue",
-        "sote uudistu",
-        "maakuntauudistu"
-      ],
-      "voting_terms": [
-        "hyvinvointialue"
-      ]
-    },
-    {
       "id": "hoitajamitoitus",
       "title": "Vanhusten hoiva ja hoitajamitoitus",
+      "periods": [
+        "nykyinen"
+      ],
       "program_terms": [
         "hoitajamitoitu",
         "hoivan henkilöstömitoitu",
@@ -139,6 +136,10 @@
     {
       "id": "varhaiskasvatus",
       "title": "Varhaiskasvatus",
+      "periods": [
+        "nykyinen",
+        "edellinen"
+      ],
       "program_terms": [
         "varhaiskasvatuksen laa",
         "varhaiskasvatuksen ryhm",
@@ -167,6 +168,9 @@
     {
       "id": "ammatillinen",
       "title": "Ammatillinen koulutus",
+      "periods": [
+        "nykyinen"
+      ],
       "program_terms": [
         "ammatillinen koulutus",
         "ammatillisen koulutuks",
@@ -184,6 +188,10 @@
     {
       "id": "ulkomaalaislaki",
       "title": "Maahanmuutto ja turvapaikat",
+      "periods": [
+        "nykyinen",
+        "edellinen"
+      ],
       "program_terms": [
         "turvapaik",
         "oleskelulu",
@@ -200,6 +208,10 @@
     {
       "id": "alkoholi",
       "title": "Alkoholi",
+      "periods": [
+        "nykyinen",
+        "edellinen"
+      ],
       "program_terms": [
         "alkohol"
       ],
