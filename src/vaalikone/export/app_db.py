@@ -14,6 +14,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from vaalikone.models.document import ContentType
+from vaalikone.query.links import public_url
 
 # Kasvata, kun taulut tai sarakkeet muuttuvat: sovellus tarkistaa tämän ennen käyttöä
 SCHEMA_VERSION = 1
@@ -119,7 +120,7 @@ def _copy(src: sqlite3.Connection, out: sqlite3.Connection) -> dict[str, int]:
            VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
         (
             (title, party, ContentType[kind].value, _year(meta, published, title),
-             published and published[:10], language, url, body)
+             published and published[:10], language, public_url(url), body)
             for title, party, kind, meta, published, language, url, body in documents
         ),
     )

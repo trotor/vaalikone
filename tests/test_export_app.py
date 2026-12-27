@@ -26,7 +26,9 @@ async def source_db(tmp_path):
     async with AsyncSession(engine) as session:
         party = Party(name="Sosialidemokraatit", abbreviation="SDP")
         source = Source(source_type=SourceType.PDF, url="https://example.org/o.pdf")
-        session.add_all([party, source])
+        speech = Source(source_type=SourceType.API,
+                        url="https://api.eduskunta.fi/puheenvuoro/PUH 105/2021/7/1/2")
+        session.add_all([party, source, speech])
         await session.flush()
 
         def doc(title, body, kind, **extra):
@@ -37,6 +39,9 @@ async def source_db(tmp_path):
             doc("Vaaliohjelma", "Sää on kaunis.", ContentType.VAALIOHJELMA,
                 metadata_={"year": 2027}),
             doc("Vaihtoehtobudjetti 2026", "Verotus kevenee.", ContentType.VARJOBUDJETTI),
+            Document(source_id=speech.id, party_id=party.id, title="Ryhmäpuheenvuoro",
+                     content_text="Arvoisa puhemies!", content_type=ContentType.PUHEENVUORO,
+                     metadata_={"year": 2021}),
             doc("Uutiset", "Kopioitu uutinen", ContentType.MUU),
             doc("Tyhjä", " ", ContentType.PUOLUEOHJELMA),
             Voting(voting_id="2026-1-1", title="Mietintö", item_title="Verolaki",
@@ -61,6 +66,8 @@ def app_db(source_db, tmp_path):
 def test_exports_only_political_documents_with_year(app_db):
     rows = app_db.execute("SELECT title, party, type, year, url FROM documents ORDER BY year")
     assert rows.fetchall() == [
+        ("Ryhmäpuheenvuoro", "SDP", "puheenvuoro", 2021,
+         "https://www.eduskunta.fi/FI/vaski/Poytakirja/Documents/PTK_105+2021.pdf"),
         ("Vaihtoehtobudjetti 2026", "SDP", "varjobudjetti", 2026, "https://example.org/o.pdf"),
         ("Vaaliohjelma", "SDP", "vaaliohjelma", 2027, "https://example.org/o.pdf"),
     ]
