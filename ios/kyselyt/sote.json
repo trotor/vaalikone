@@ -1,0 +1,99 @@
+{
+ "schema_version": 1,
+ "id": "sote",
+ "version": 1,
+ "title": "Terveys ja hoiva",
+ "description": "Hoitoon pääsy, vanhukset, päivystys ja päihteet. SDP ja vasemmistoliitto äänestivät näissä samalla tavalla, joten kysely ei erota niitä toisistaan.",
+ "status": "draft",
+ "updated_at": "2026-12-28",
+ "questions": [
+  {
+   "number": 1,
+   "topic": "Terveys",
+   "statement": "Sote-palvelujen ja pelastustoimen olisi pitänyt jäädä kuntien vastuulle.",
+   "voting_id": "2021-83-1",
+   "agree_side": "ei",
+   "explanation": "Jaa hyväksyi hyvinvointialueiden perustamisen."
+  },
+  {
+   "number": 2,
+   "topic": "Terveys",
+   "statement": "Abortin pitää olla mahdollinen omasta pyynnöstä 12. raskausviikon loppuun asti.",
+   "voting_id": "2022-116-1",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi OmaTahto-kansalaisaloitteen pohjalta tehdyn lain."
+  },
+  {
+   "number": 3,
+   "topic": "Hoitoon pääsy",
+   "statement": "Kela-korvaukset yksityislääkärin määräämistä tutkimuksista ja hoidosta olisi pitänyt säilyttää.",
+   "voting_id": "2022-137-14",
+   "agree_side": "ei",
+   "explanation": "Jaa lopetti pääosan näistä korvauksista. Muun muassa psykiatria ja hammashoito jäivät korvattaviksi. Myöhemmin korvauksia on palautettu, esimerkiksi hedelmöityshoitoihin."
+  },
+  {
+   "number": 4,
+   "topic": "Vanhukset",
+   "statement": "Vanhusten ympärivuorokautiseen hoivaan piti vaatia 0,7 hoitajaa asiakasta kohti jo vuoden 2023 lopulla.",
+   "voting_id": "2023-56-24",
+   "agree_side": "ei",
+   "explanation": "Jaa lykkäsi 0,7 hoitajan vaatimusta vuoteen 2028. Siihen asti riittää 0,65."
+  },
+  {
+   "number": 5,
+   "topic": "Hoitoon pääsy",
+   "statement": "Kiireettömään perusterveydenhuoltoon pitää päästä seitsemässä päivässä eikä 14 päivässä.",
+   "voting_id": "2023-64-9",
+   "agree_side": "ei",
+   "explanation": "Jaa perui kiristyksen seitsemään päivään ja piti rajan 14 päivässä."
+  },
+  {
+   "number": 6,
+   "topic": "Terveys",
+   "statement": "Ruokakaupassa pitää saada myydä enintään 8-prosenttisia, käymällä valmistettuja juomia.",
+   "voting_id": "2024-61-3",
+   "agree_side": "jaa",
+   "explanation": "Jaa nosti rajan 5,5 prosentista 8 prosenttiin."
+  },
+  {
+   "number": 7,
+   "topic": "Sairaalat",
+   "statement": "Hyvinvointialueen pitää saada itse päättää, missä sairaaloissa on ympärivuorokautinen päivystys.",
+   "voting_id": "2024-137-16",
+   "agree_side": "ei",
+   "explanation": "Jaa rajasi lailla paikkakunnat, joilla ympärivuorokautinen päivystys on mahdollinen."
+  },
+  {
+   "number": 8,
+   "topic": "Päihteet",
+   "statement": "Huumeiden käyttäjille pitää sallia valvottuja käyttötiloja.",
+   "voting_id": "2025-11-1",
+   "agree_side": "ei",
+   "explanation": "Jaa hylkäsi kansalaisaloitteen, ei olisi hyväksynyt sen."
+  },
+  {
+   "number": 9,
+   "topic": "Hoitoon pääsy",
+   "statement": "65 vuotta täyttäneen pitää päästä yksityiselle yleislääkärille terveyskeskusmaksun hinnalla.",
+   "voting_id": "2025-69-9",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi väliaikaisen kokeilun, enintään kolme käyntiä vuodessa."
+  },
+  {
+   "number": 10,
+   "topic": "Asiakasmaksut",
+   "statement": "Käyttämättä jätetystä ja perumatta jääneestä hoitoajasta pitää saada periä suurempi maksu.",
+   "voting_id": "2025-112-12",
+   "agree_side": "jaa",
+   "explanation": "Jaa nosti enimmäismaksun 56,70 eurosta 73,70 euroon."
+  },
+  {
+   "number": 11,
+   "topic": "Päihteet",
+   "statement": "Alkoholijuomia pitää saada toimittaa ostajalle kotiin.",
+   "voting_id": "2026-71-34",
+   "agree_side": "jaa",
+   "explanation": "Jaa salli luvanvaraiset kotiinkuljetukset. Samassa laissa selkeytettiin ulkomaista etämyyntiä ja sallittiin väkevien juomien verkkomarkkinointi."
+  }
+ ]
+}

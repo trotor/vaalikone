@@ -1,0 +1,107 @@
+{
+ "schema_version": 1,
+ "id": "tuoreet",
+ "version": 1,
+ "title": "Tuoreet äänestykset",
+ "description": "Äänestyksiä vuosilta 2025 ja 2026. Kokoomus, perussuomalaiset, RKP ja KD äänestivät lähes aina samalla tavalla, ja vain muutama väite erottaa ne toisistaan.",
+ "status": "draft",
+ "updated_at": "2026-12-28",
+ "questions": [
+  {
+   "number": 1,
+   "topic": "Päihteet",
+   "statement": "Huumeiden käyttäjille pitää sallia valvottuja käyttötiloja.",
+   "voting_id": "2025-11-1",
+   "agree_side": "ei",
+   "explanation": "Jaa hylkäsi kansalaisaloitteen, ei olisi hyväksynyt sen."
+  },
+  {
+   "number": 2,
+   "topic": "Oikeudet",
+   "statement": "Eheytyshoidot pitää kieltää lailla.",
+   "voting_id": "2025-32-1",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi kansalaisaloitteen, joka vaati kieltävän lain valmistelua."
+  },
+  {
+   "number": 3,
+   "topic": "Hallinto",
+   "statement": "Valtion aluehallinnon lupa- ja valvontatehtävät pitää koota yhteen valtakunnalliseen virastoon.",
+   "voting_id": "2025-69-4",
+   "agree_side": "jaa",
+   "explanation": "Jaa perusti Lupa- ja valvontaviraston ja korvasi ely-keskukset elinvoimakeskuksilla."
+  },
+  {
+   "number": 4,
+   "topic": "Hoitoon pääsy",
+   "statement": "65 vuotta täyttäneen pitää päästä yksityiselle yleislääkärille terveyskeskusmaksun hinnalla.",
+   "voting_id": "2025-69-9",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi väliaikaisen kokeilun, enintään kolme käyntiä vuodessa."
+  },
+  {
+   "number": 5,
+   "topic": "Verot",
+   "statement": "Konesalien sähköveron pitää pysyä alemmassa veroluokassa.",
+   "voting_id": "2025-130-4",
+   "agree_side": "ei",
+   "explanation": "Jaa siirsi konesalit yleiseen sähköveroluokkaan, jossa vero on 2,24 senttiä kilowattitunnilta aiemman 0,05 sentin sijaan."
+  },
+  {
+   "number": 6,
+   "topic": "Luonto",
+   "statement": "Suden ympärivuotinen rauhoitus piti säilyttää metsästyslaissa.",
+   "voting_id": "2025-130-60",
+   "agree_side": "ei",
+   "explanation": "Jaa poisti rauhoituksen laista. Rauhoitusajoista säädetään asetuksella."
+  },
+  {
+   "number": 7,
+   "topic": "Koulutus",
+   "statement": "Opiskelijalla pitää saada olla samaan aikaan useampi samantasoinen korkeakoulun opiskeluoikeus.",
+   "voting_id": "2026-36-4",
+   "agree_side": "ei",
+   "explanation": "Jaa päätti aiemman opiskeluoikeuden, kun opiskelija ottaa vastaan uuden."
+  },
+  {
+   "number": 8,
+   "topic": "Työ",
+   "statement": "Työnantajan pitää saada tehdä ensimmäinen työsopimus määräaikaisena enintään vuodeksi ilman erityistä syytä.",
+   "voting_id": "2026-52-9",
+   "agree_side": "jaa",
+   "explanation": "Jaa poisti perustellun syyn vaatimuksen ensimmäisestä, enintään vuoden työsopimuksesta."
+  },
+  {
+   "number": 9,
+   "topic": "Maahanmuutto",
+   "statement": "Kansalaisuuden saamiseen pitää vaatia hyväksytty kansalaisuuskoe.",
+   "voting_id": "2026-63-3",
+   "agree_side": "jaa",
+   "explanation": "Jaa otti käyttöön kokeen, jossa mitataan yhteiskuntatietoa."
+  },
+  {
+   "number": 10,
+   "topic": "Puolustus",
+   "statement": "Ydinaseiden tuominen Suomeen pitää kieltää myös puolustustarkoituksessa.",
+   "voting_id": "2026-69-13",
+   "agree_side": "ei",
+   "explanation": "Jaa salli tuonnin, kuljetuksen ja hallussapidon, jos ne liittyvät Suomen tai Naton puolustukseen."
+  },
+  {
+   "number": 11,
+   "topic": "Päihteet",
+   "statement": "Alkoholijuomia pitää saada toimittaa ostajalle kotiin.",
+   "voting_id": "2026-71-34",
+   "agree_side": "jaa",
+   "explanation": "Jaa salli luvanvaraiset kotiinkuljetukset. Samassa laissa selkeytettiin ulkomaista etämyyntiä ja sallittiin väkevien juomien verkkomarkkinointi."
+  },
+  {
+   "number": 12,
+   "topic": "Verot",
+   "statement": "Yhteisöveroa eli yritysten tuloveroa pitää laskea 20 prosentista 18 prosenttiin.",
+   "voting_id": "2026-108-3",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi veronalennuksen."
+  }
+ ]
+}

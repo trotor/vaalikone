@@ -1,0 +1,91 @@
+{
+ "schema_version": 1,
+ "id": "ymparisto",
+ "version": 1,
+ "title": "Ympäristö ja liikenne",
+ "description": "Ilmasto, eläimet ja liikenne. Kysely ei erota kokoomusta ja RKP:tä, perussuomalaisia ja KD:tä eikä vihreitä ja vasemmistoliittoa, koska ne äänestivät lähes samalla tavalla.",
+ "status": "draft",
+ "updated_at": "2026-12-28",
+ "questions": [
+  {
+   "number": 1,
+   "topic": "Liikenne",
+   "statement": "Uusiin asuintaloihin pitää rakentaa valmius sähköautojen lataukseen.",
+   "voting_id": "2020-132-3",
+   "agree_side": "jaa",
+   "explanation": "Jaa määräsi latausvalmiuden taloihin, joissa on yli neljä pysäköintipaikkaa. Laki koski myös laajasti korjattavia taloja ja muita rakennuksia."
+  },
+  {
+   "number": 2,
+   "topic": "Ympäristö",
+   "statement": "Suomen tavoite olla hiilineutraali vuonna 2035 pitää kirjata lakiin.",
+   "voting_id": "2022-63-1",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi uuden ilmastolain, jossa tavoite on viimeistään vuosi 2035."
+  },
+  {
+   "number": 3,
+   "topic": "Ympäristö",
+   "statement": "Verkkokalastus pitää kieltää saimaannorpan elinalueella.",
+   "voting_id": "2022-112-1",
+   "agree_side": "ei",
+   "explanation": "Jaa hylkäsi kiellosta tehdyn kansalaisaloitteen, ei olisi hyväksynyt sen."
+  },
+  {
+   "number": 4,
+   "topic": "Liikenne",
+   "statement": "Uusiutuvien polttoaineiden osuutta liikenteessä piti alentaa vuonna 2024, jotta polttoaineen hinta laskisi.",
+   "voting_id": "2023-71-10",
+   "agree_side": "jaa",
+   "explanation": "Jaa laski jakeluvelvoitteen 13,5 prosenttiin."
+  },
+  {
+   "number": 5,
+   "topic": "Ilmasto",
+   "statement": "Ilmastosuunnitelman laatiminen pitää jättää kunnan omaan harkintaan.",
+   "voting_id": "2024-128-1",
+   "agree_side": "jaa",
+   "explanation": "Jaa kumosi velvollisuuden."
+  },
+  {
+   "number": 6,
+   "topic": "Ilmasto",
+   "statement": "Tieliikenteen ja rakennusten lämmityksen polttoaineille pitää olla päästökauppa.",
+   "voting_id": "2024-135-2",
+   "agree_side": "jaa",
+   "explanation": "Jaa pani täytäntöön EU:n uuden päästökaupan."
+  },
+  {
+   "number": 7,
+   "topic": "Luonto",
+   "statement": "Suden ympärivuotinen rauhoitus piti säilyttää metsästyslaissa.",
+   "voting_id": "2025-130-60",
+   "agree_side": "ei",
+   "explanation": "Jaa poisti rauhoituksen laista. Rauhoitusajoista säädetään asetuksella."
+  },
+  {
+   "number": 8,
+   "topic": "Eläimet",
+   "statement": "Porsaiden leikkaamalla tehtävä kastraatio pitää sallia myös vuoden 2035 jälkeen.",
+   "voting_id": "2026-63-19",
+   "agree_side": "jaa",
+   "explanation": "Jaa kumosi jo säädetyn kiellon."
+  },
+  {
+   "number": 9,
+   "topic": "Luonto",
+   "statement": "Valkoposkihanhia ja merimetsoja pitää saada ampua vahinkojen estämiseksi suoraan lain nojalla.",
+   "voting_id": "2026-71-18",
+   "agree_side": "jaa",
+   "explanation": "Jaa salli metsästyksen esimerkiksi pelloilla ja kalanpyydysten lähellä. Muuten lajit ovat rauhoitettuja."
+  },
+  {
+   "number": 10,
+   "topic": "Eläimet",
+   "statement": "Kissojen pitäminen vapaana pitää kieltää.",
+   "voting_id": "2026-92-4",
+   "agree_side": "ei",
+   "explanation": "Jaa hylkäsi kiellosta tehdyn kansalaisaloitteen, ei olisi hyväksynyt sen."
+  }
+ ]
+}

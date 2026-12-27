@@ -1,0 +1,107 @@
+{
+ "schema_version": 1,
+ "id": "talous",
+ "version": 1,
+ "title": "Talous ja verot",
+ "description": "Verot, velka ja valtion rahankäyttö.",
+ "status": "draft",
+ "updated_at": "2026-12-28",
+ "questions": [
+  {
+   "number": 1,
+   "topic": "Verot",
+   "statement": "Bensiinin ja dieselin veroa piti korottaa vuonna 2020.",
+   "voting_id": "2019-80-6",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi korotuksen, keskimäärin noin 5–6 senttiä litralta."
+  },
+  {
+   "number": 2,
+   "topic": "Verot",
+   "statement": "Alkoholiveroa ei olisi pitänyt korottaa vuonna 2021.",
+   "voting_id": "2020-147-3",
+   "agree_side": "ei",
+   "explanation": "Jaa hyväksyi keskimäärin noin viiden prosentin korotuksen."
+  },
+  {
+   "number": 3,
+   "topic": "Ulkopolitiikka",
+   "statement": "Suomen olisi pitänyt hylätä EU:n elpymispaketti ja sen yhteinen velka.",
+   "voting_id": "2021-58-1",
+   "agree_side": "ei",
+   "explanation": "Jaa hyväksyi EU:n omien varojen päätöksen, johon elpymispaketin rahoitus perustui."
+  },
+  {
+   "number": 4,
+   "topic": "EU ja raha",
+   "statement": "Euroalueen vakausmekanismin tehtäviä ei olisi pitänyt laajentaa pankkien kriisien hoitoon.",
+   "voting_id": "2021-131-2",
+   "agree_side": "ei",
+   "explanation": "Jaa hyväksyi muutoksen, jolla vakausmekanismi toimii pankkien kriisinratkaisurahaston varajärjestelynä. Samalla muutettiin rahoitusavun ehtoja."
+  },
+  {
+   "number": 5,
+   "topic": "Verot",
+   "statement": "Osakesäästötilille pitää saada siirtää 100 000 euroa aiemman 50 000 euron sijaan.",
+   "voting_id": "2023-70-12",
+   "agree_side": "jaa",
+   "explanation": "Jaa kaksinkertaisti talletusten enimmäismäärän."
+  },
+  {
+   "number": 6,
+   "topic": "Verot",
+   "statement": "Keski- ja suuripäästöisten autojen ajoneuvoveroa ei olisi pitänyt alentaa.",
+   "voting_id": "2023-64-7",
+   "agree_side": "ei",
+   "explanation": "Jaa alensi veroa keskimäärin noin 28 euroa vuodessa vuodesta 2024 alkaen."
+  },
+  {
+   "number": 7,
+   "topic": "Verot",
+   "statement": "Kirjojen, lääkkeiden ja henkilökuljetusten arvonlisäveron olisi pitänyt pysyä 10 prosentissa.",
+   "voting_id": "2024-123-3",
+   "agree_side": "ei",
+   "explanation": "Jaa siirsi ne ja muun muassa majoituksen, liikuntapalvelut ja kulttuuritapahtumat 14 prosentin verokantaan."
+  },
+  {
+   "number": 8,
+   "topic": "Verot",
+   "statement": "Täyssähköautojen ja ladattavien hybridien ajoneuvoveroa piti korottaa.",
+   "voting_id": "2024-128-5",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi korotuksen, yhteensä noin 34 miljoonaa euroa vuodessa."
+  },
+  {
+   "number": 9,
+   "topic": "Verot",
+   "statement": "Konesalien sähköveron pitää pysyä alemmassa veroluokassa.",
+   "voting_id": "2025-130-4",
+   "agree_side": "ei",
+   "explanation": "Jaa siirsi konesalit yleiseen sähköveroluokkaan, jossa vero on 2,24 senttiä kilowattitunnilta aiemman 0,05 sentin sijaan."
+  },
+  {
+   "number": 10,
+   "topic": "Julkinen talous",
+   "statement": "Suomen pitää säätää julkiselle taloudelle omat, EU:n sääntöjä täydentävät velkatavoitteet.",
+   "voting_id": "2025-133-1",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi lain, jossa asetetaan julkisen talouden tavoitteet myös yli vaalikauden."
+  },
+  {
+   "number": 11,
+   "topic": "Julkinen talous",
+   "statement": "Valtion kirkoille maksamaa rahoitusta ei olisi pitänyt pienentää.",
+   "voting_id": "2025-118-1",
+   "agree_side": "ei",
+   "explanation": "Jaa pienensi evankelis-luterilaisen ja ortodoksisen kirkon valtionrahoitusta."
+  },
+  {
+   "number": 12,
+   "topic": "Verot",
+   "statement": "Yhteisöveroa eli yritysten tuloveroa pitää laskea 20 prosentista 18 prosenttiin.",
+   "voting_id": "2026-108-3",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi veronalennuksen."
+  }
+ ]
+}

@@ -1,0 +1,839 @@
+{
+ "schema_version": 1,
+ "id": "tuoreet",
+ "version": 1,
+ "title": "Tuoreet äänestykset",
+ "description": "Äänestyksiä vuosilta 2025 ja 2026. Kokoomus, perussuomalaiset, RKP ja KD äänestivät lähes aina samalla tavalla, ja vain muutama väite erottaa ne toisistaan.",
+ "status": "draft",
+ "updated_at": "2026-12-28",
+ "questions": [
+  {
+   "number": 1,
+   "topic": "Päihteet",
+   "statement": "Huumeiden käyttäjille pitää sallia valvottuja käyttötiloja.",
+   "voting_id": "2025-11-1",
+   "agree_side": "ei",
+   "explanation": "Jaa hylkäsi kansalaisaloitteen, ei olisi hyväksynyt sen.",
+   "voted_on": "2025-02-21",
+   "document_ref": "KAA 3/2023 vp",
+   "voting_title": "Mietintö JAA / Bella Forsgrénin ehdotus (vl) EI",
+   "matter": "Valvottu käyttötila huumeita käyttäville",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/KAA+3/2023",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 9,
+     "ei": 4,
+     "tyhja": 0,
+     "poissa": 9
+    },
+    "KOK": {
+     "jaa": 37,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 11
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "PS": {
+     "jaa": 39,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "RKP": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 33,
+     "tyhja": 0,
+     "poissa": 10
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 9,
+     "tyhja": 0,
+     "poissa": 4
+    }
+   }
+  },
+  {
+   "number": 2,
+   "topic": "Oikeudet",
+   "statement": "Eheytyshoidot pitää kieltää lailla.",
+   "voting_id": "2025-32-1",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi kansalaisaloitteen, joka vaati kieltävän lain valmistelua.",
+   "voted_on": "2025-03-28",
+   "document_ref": "KAA 6/2023 vp",
+   "voting_title": "Kansalaisaloitteen hyväksyminen JAA / hylkääminen EI",
+   "matter": "Rikkomaton - kielletään eheytyshoidot",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/KAA+6/2023",
+   "votes": {
+    "KD": {
+     "jaa": 0,
+     "ei": 5,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 14,
+     "ei": 3,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "KOK": {
+     "jaa": 38,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 9
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 2,
+     "ei": 38,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "RKP": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 42,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VAS": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VIHR": {
+     "jaa": 11,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 3,
+   "topic": "Hallinto",
+   "statement": "Valtion aluehallinnon lupa- ja valvontatehtävät pitää koota yhteen valtakunnalliseen virastoon.",
+   "voting_id": "2025-69-4",
+   "agree_side": "jaa",
+   "explanation": "Jaa perusti Lupa- ja valvontaviraston ja korvasi ely-keskukset elinvoimakeskuksilla.",
+   "voted_on": "2025-06-18",
+   "document_ref": "HE 13/2025 vp",
+   "voting_title": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle valtion aluehallintouudistusta koskevaksi lainsäädännöksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+13/2025",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 0,
+     "ei": 21,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KOK": {
+     "jaa": 44,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 43,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "RKP": {
+     "jaa": 8,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "SDP": {
+     "jaa": 40,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 12,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    }
+   }
+  },
+  {
+   "number": 4,
+   "topic": "Hoitoon pääsy",
+   "statement": "65 vuotta täyttäneen pitää päästä yksityiselle yleislääkärille terveyskeskusmaksun hinnalla.",
+   "voting_id": "2025-69-9",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi väliaikaisen kokeilun, enintään kolme käyntiä vuodessa.",
+   "voted_on": "2025-06-18",
+   "document_ref": "HE 36/2025 vp",
+   "voting_title": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laeiksi sairausvakuutuslain ja toimeentulotuesta annetun lain 7 b §:n väliaikaisesta muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+36/2025",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 0,
+     "ei": 21,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KOK": {
+     "jaa": 43,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 43,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "RKP": {
+     "jaa": 8,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 40,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 12,
+     "tyhja": 0,
+     "poissa": 1
+    }
+   }
+  },
+  {
+   "number": 5,
+   "topic": "Verot",
+   "statement": "Konesalien sähköveron pitää pysyä alemmassa veroluokassa.",
+   "voting_id": "2025-130-4",
+   "agree_side": "ei",
+   "explanation": "Jaa siirsi konesalit yleiseen sähköveroluokkaan, jossa vero on 2,24 senttiä kilowattitunnilta aiemman 0,05 sentin sijaan.",
+   "voted_on": "2025-12-16",
+   "document_ref": "HE 156/2025 vp",
+   "voting_title": "Lakiehdotuksen hyväksyminen JAA /hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laiksi sähkön ja eräiden polttoaineiden valmisteverosta annetun lain eräiden säännösten kumoamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+156/2025",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 18,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "KOK": {
+     "jaa": 36,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 12
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 40,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "RKP": {
+     "jaa": 8,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 38,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "VAS": {
+     "jaa": 10,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 11,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 6,
+   "topic": "Luonto",
+   "statement": "Suden ympärivuotinen rauhoitus piti säilyttää metsästyslaissa.",
+   "voting_id": "2025-130-60",
+   "agree_side": "ei",
+   "explanation": "Jaa poisti rauhoituksen laista. Rauhoitusajoista säädetään asetuksella.",
+   "voted_on": "2025-12-16",
+   "document_ref": "HE 173/2025 vp",
+   "voting_title": "Lakiehdotuksen hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laiksi metsästyslain muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+173/2025",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 18,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "KOK": {
+     "jaa": 36,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 12
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 41,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "RKP": {
+     "jaa": 8,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "SDP": {
+     "jaa": 24,
+     "ei": 14,
+     "tyhja": 1,
+     "poissa": 4
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 7,
+   "topic": "Koulutus",
+   "statement": "Opiskelijalla pitää saada olla samaan aikaan useampi samantasoinen korkeakoulun opiskeluoikeus.",
+   "voting_id": "2026-36-4",
+   "agree_side": "ei",
+   "explanation": "Jaa päätti aiemman opiskeluoikeuden, kun opiskelija ottaa vastaan uuden.",
+   "voted_on": "2026-04-15",
+   "document_ref": "HE 191/2025 vp",
+   "voting_title": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laeiksi yliopistolain ja ammattikorkeakoululain muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+191/2025",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 19,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "KOK": {
+     "jaa": 42,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 36,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 8
+    },
+    "RKP": {
+     "jaa": 8,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "SDP": {
+     "jaa": 36,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 8,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 8,
+   "topic": "Työ",
+   "statement": "Työnantajan pitää saada tehdä ensimmäinen työsopimus määräaikaisena enintään vuodeksi ilman erityistä syytä.",
+   "voting_id": "2026-52-9",
+   "agree_side": "jaa",
+   "explanation": "Jaa poisti perustellun syyn vaatimuksen ensimmäisestä, enintään vuoden työsopimuksesta.",
+   "voted_on": "2026-05-20",
+   "document_ref": "HE 199/2025 vp",
+   "voting_title": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laiksi työsopimuslain muuttamisesta ja siihen liittyviksi laeiksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+199/2025",
+   "votes": {
+    "KD": {
+     "jaa": 4,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 0,
+     "ei": 23,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KOK": {
+     "jaa": 43,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 36,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 8
+    },
+    "RKP": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 34,
+     "tyhja": 0,
+     "poissa": 9
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 9,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 9,
+   "topic": "Maahanmuutto",
+   "statement": "Kansalaisuuden saamiseen pitää vaatia hyväksytty kansalaisuuskoe.",
+   "voting_id": "2026-63-3",
+   "agree_side": "jaa",
+   "explanation": "Jaa otti käyttöön kokeen, jossa mitataan yhteiskuntatietoa.",
+   "voted_on": "2026-06-10",
+   "document_ref": "HE 54/2026 vp",
+   "voting_title": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laiksi kansalaisuuslain muuttamisesta ja siihen liittyviksi laeiksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+54/2026",
+   "votes": {
+    "KD": {
+     "jaa": 4,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 22,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KOK": {
+     "jaa": 43,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 35,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 9
+    },
+    "RKP": {
+     "jaa": 8,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 39,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 9,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 10,
+   "topic": "Puolustus",
+   "statement": "Ydinaseiden tuominen Suomeen pitää kieltää myös puolustustarkoituksessa.",
+   "voting_id": "2026-69-13",
+   "agree_side": "ei",
+   "explanation": "Jaa salli tuonnin, kuljetuksen ja hallussapidon, jos ne liittyvät Suomen tai Naton puolustukseen.",
+   "voted_on": "2026-06-17",
+   "document_ref": "HE 72/2026 vp",
+   "voting_title": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laeiksi ydinenergialain sekä rikoslain 34 luvun 6 §:n muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+72/2026",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 22,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KOK": {
+     "jaa": 44,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 41,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "RKP": {
+     "jaa": 10,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 39,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 12,
+     "tyhja": 0,
+     "poissa": 1
+    }
+   }
+  },
+  {
+   "number": 11,
+   "topic": "Päihteet",
+   "statement": "Alkoholijuomia pitää saada toimittaa ostajalle kotiin.",
+   "voting_id": "2026-71-34",
+   "agree_side": "jaa",
+   "explanation": "Jaa salli luvanvaraiset kotiinkuljetukset. Samassa laissa selkeytettiin ulkomaista etämyyntiä ja sallittiin väkevien juomien verkkomarkkinointi.",
+   "voted_on": "2026-06-23",
+   "document_ref": "HE 131/2025 vp",
+   "voting_title": "Lakiehdotuksen hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laiksi alkoholilain muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+131/2025",
+   "votes": {
+    "KD": {
+     "jaa": 0,
+     "ei": 4,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 0,
+     "ei": 21,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "KOK": {
+     "jaa": 45,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 39,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "RKP": {
+     "jaa": 10,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 30,
+     "tyhja": 0,
+     "poissa": 13
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 2,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  },
+  {
+   "number": 12,
+   "topic": "Verot",
+   "statement": "Yhteisöveroa eli yritysten tuloveroa pitää laskea 20 prosentista 18 prosenttiin.",
+   "voting_id": "2026-108-3",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi veronalennuksen.",
+   "voted_on": "2026-11-06",
+   "document_ref": "HE 151/2026 vp",
+   "voting_title": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laeiksi tuloverolain 119 ja 124 §:n sekä rajoitetusti verovelvollisen tulon verottamisesta annetun lain 7 ja 15 §:n muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+151/2026",
+   "votes": {
+    "KD": {
+     "jaa": 4,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 19,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "KOK": {
+     "jaa": 37,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 11
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 40,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "RKP": {
+     "jaa": 8,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 34,
+     "tyhja": 0,
+     "poissa": 9
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 3
+    }
+   }
+  }
+ ]
+}

@@ -345,7 +345,7 @@ struct TietojaNakyma: View {
                     Text("Haku etsii sanojen alkuja, joten yhdyssanan jälkiosa ei osu: ”voima” ei löydä sanaa ”ydinvoima”. PDF-tiedostoista luetuissa teksteissä tavutetut sanat voivat jäädä löytymättä.")
                 }
                 Section("Tietosuoja") {
-                    Text("Haut ja laskelmat tehdään puhelimessa. Sovellus hakee kyselyn väitteet Inetorin palvelimelta, mutta vastauksesi ja tuloksesi eivät lähde puhelimesta. Lähdelinkit avautuvat selaimeen.")
+                    Text("Haut ja laskelmat tehdään puhelimessa. Sovellus hakee kyselyjen väitteet Inetorin palvelimelta, mutta vastauksesi ja tuloksesi eivät lähde puhelimesta. Vastaukset tallennetaan puhelimeen, eivätkä ne tule varmuuskopioon. Lähdelinkit avautuvat selaimeen.")
                 }
                 Section {
                     Link(destination: Self.palaute) { Label("Anna palautetta", systemImage: "bubble.left.and.text.bubble.right") }

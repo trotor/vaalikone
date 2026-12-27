@@ -1,0 +1,91 @@
+{
+ "schema_version": 1,
+ "id": "tyo",
+ "version": 1,
+ "title": "Työ ja sosiaaliturva",
+ "description": "Työelämän säännöt, työttömyysturva ja tuet. Kokoomus ja RKP äänestivät näissä samalla tavalla, samoin vihreät ja vasemmistoliitto, joten kysely ei erota niitä toisistaan.",
+ "status": "draft",
+ "updated_at": "2026-12-28",
+ "questions": [
+  {
+   "number": 1,
+   "topic": "Työ",
+   "statement": "Työnantajan pitää maksaa työntekijälle korvaus jokaisesta kilpailukieltosopimuksesta.",
+   "voting_id": "2021-131-8",
+   "agree_side": "jaa",
+   "explanation": "Jaa laajensi korvausvelvollisuuden kaikkiin kilpailukieltosopimuksiin."
+  },
+  {
+   "number": 2,
+   "topic": "Sosiaaliturva",
+   "statement": "Työttömyysetuuden pitää katketa viikoksi jo ensimmäisestä työnhaun laiminlyönnistä.",
+   "voting_id": "2025-128-14",
+   "agree_side": "jaa",
+   "explanation": "Jaa poisti ensimmäisestä laiminlyönnistä annetun muistutuksen. Aiemmin etuus katkesi seitsemäksi päiväksi, kun laiminlyöntejä oli vuoden aikana kaksi. Pätevä syy estää seuraamuksen."
+  },
+  {
+   "number": 3,
+   "topic": "Sosiaaliturva",
+   "statement": "Ikääntyneiden työttömien oikeus ansiopäivärahan lisäpäiviin olisi pitänyt säilyttää.",
+   "voting_id": "2022-81-75",
+   "agree_side": "ei",
+   "explanation": "Jaa poisti lisäpäivät eli niin sanotun eläkeputken vaiheittain vuonna 1965 ja sen jälkeen syntyneiltä. Samassa laissa säädettiin 55 vuotta täyttäneiden muutosturvasta."
+  },
+  {
+   "number": 4,
+   "topic": "Tasa-arvo",
+   "statement": "Varhaiskasvatuksessa pitää laatia tasa-arvosuunnitelma.",
+   "voting_id": "2022-124-3",
+   "agree_side": "jaa",
+   "explanation": "Jaa laajensi koulujen suunnitteluvelvollisuuden varhaiskasvatukseen."
+  },
+  {
+   "number": 5,
+   "topic": "Sosiaaliturva",
+   "statement": "Yleistä asumistukea ei olisi pitänyt leikata.",
+   "voting_id": "2023-71-6",
+   "agree_side": "ei",
+   "explanation": "Jaa pienensi tukea muun muassa laskemalla korvausosuuden 80 prosentista 70 prosenttiin ja lopetti tuen omistusasuntoihin."
+  },
+  {
+   "number": 6,
+   "topic": "Sosiaaliturva",
+   "statement": "Peruspäivärahan ja muiden vähimmäisetuuksien indeksikorotukset olisi pitänyt maksaa myös vuosina 2024–2027.",
+   "voting_id": "2023-74-9",
+   "agree_side": "ei",
+   "explanation": "Jaa jäädytti useiden etuuksien indeksikorotukset vuosiksi 2024–2027."
+  },
+  {
+   "number": 7,
+   "topic": "Työ",
+   "statement": "Poliittisten lakkojen kestoa ei pidä rajoittaa lailla.",
+   "voting_id": "2024-47-2",
+   "agree_side": "ei",
+   "explanation": "Jaa rajasi poliittiset työnseisaukset enintään 24 tuntiin ja rajoitti myötätuntolakkoja."
+  },
+  {
+   "number": 8,
+   "topic": "Työ",
+   "statement": "Paikallinen sopiminen pitää sallia myös työpaikoilla, joiden työnantaja ei kuulu työnantajaliittoon.",
+   "voting_id": "2024-135-13",
+   "agree_side": "jaa",
+   "explanation": "Jaa laajensi paikallisen sopimisen järjestäytymättömiin yrityksiin."
+  },
+  {
+   "number": 9,
+   "topic": "Työ",
+   "statement": "Työnantajan pitää saada tehdä ensimmäinen työsopimus määräaikaisena enintään vuodeksi ilman erityistä syytä.",
+   "voting_id": "2026-52-9",
+   "agree_side": "jaa",
+   "explanation": "Jaa poisti perustellun syyn vaatimuksen ensimmäisestä, enintään vuoden työsopimuksesta."
+  },
+  {
+   "number": 10,
+   "topic": "Sosiaaliturva",
+   "statement": "Alle kolme vuotta Suomessa asuneelle työttömälle pitää maksaa yleistuen sijaan pienempää kotoutumistukea.",
+   "voting_id": "2026-125-8",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi kotoutumistuen, 33,64 euroa päivässä. Täysi yleistuki on 37,21 euroa. Kielitaito tai työssäoloehto poistaa rajauksen."
+  }
+ ]
+}

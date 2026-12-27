@@ -1,0 +1,91 @@
+{
+ "schema_version": 1,
+ "id": "turvallisuus",
+ "version": 1,
+ "title": "Turvallisuus ja maahanmuutto",
+ "description": "Puolustus, poliisi, rikokset ja maahanmuutto. Kysely ei erota perussuomalaisia ja KD:tä, kokoomusta ja RKP:tä eikä vihreitä ja vasemmistoliittoa, koska ne äänestivät lähes samalla tavalla.",
+ "status": "draft",
+ "updated_at": "2026-12-28",
+ "questions": [
+  {
+   "number": 1,
+   "topic": "Rikokset",
+   "statement": "Rangaistusta pitää voida koventaa, jos rikoksen vaikutin on uhrin sukupuoli.",
+   "voting_id": "2022-130-47",
+   "agree_side": "jaa",
+   "explanation": "Jaa lisäsi sukupuolen rangaistuksen koventamisperusteisiin."
+  },
+  {
+   "number": 2,
+   "topic": "Maahanmuutto",
+   "statement": "Turvapaikanhakijoiden vastaanottorahaa ei olisi pitänyt pienentää.",
+   "voting_id": "2024-72-9",
+   "agree_side": "ei",
+   "explanation": "Jaa pienensi rahaa väliaikaisesti."
+  },
+  {
+   "number": 3,
+   "topic": "Maahanmuutto",
+   "statement": "Kansalaisuuden saamiseen pitää vaatia kahdeksan vuoden asuminen Suomessa viiden sijaan.",
+   "voting_id": "2024-74-1",
+   "agree_side": "jaa",
+   "explanation": "Jaa pidensi yleisen asumisajan viidestä kahdeksaan vuoteen."
+  },
+  {
+   "number": 4,
+   "topic": "Maahanmuutto",
+   "statement": "Turvapaikkahakemusten vastaanottoa rajalla pitää voida rajoittaa, jos vieras valtio ohjaa tulijoita Suomeen.",
+   "voting_id": "2024-77-2",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi väliaikaisen rajaturvallisuuslain."
+  },
+  {
+   "number": 5,
+   "topic": "Koulutus",
+   "statement": "EU:n ulkopuolelta tulevan opiskelijan lukuvuosimaksun ei pidä kattaa kaikkia koulutuksen kuluja.",
+   "voting_id": "2024-111-5",
+   "agree_side": "ei",
+   "explanation": "Jaa määräsi, että maksun pitää kattaa vieraskielisen koulutuksen kustannukset."
+  },
+  {
+   "number": 6,
+   "topic": "Ulkopolitiikka",
+   "statement": "Suomen piti pysyä jalkaväkimiinat kieltävässä Ottawan sopimuksessa.",
+   "voting_id": "2025-70-9",
+   "agree_side": "ei",
+   "explanation": "Jaa hyväksyi sopimuksesta irtautumisen."
+  },
+  {
+   "number": 7,
+   "topic": "Maahanmuutto",
+   "statement": "Pysyvään oleskelulupaan pitää yleensä vaatia kuuden vuoden asuminen neljän sijaan.",
+   "voting_id": "2025-118-2",
+   "agree_side": "jaa",
+   "explanation": "Jaa pidensi aikaa ja lisäsi ehdoiksi kielitaidon ja työhistorian. Neljä vuotta riittää tietyin lisäehdoin."
+  },
+  {
+   "number": 8,
+   "topic": "Poliisi",
+   "statement": "Tiedustelussa saatua tietoa pitää saada luovuttaa rikostorjuntaan nykyistä laajemmin.",
+   "voting_id": "2026-9-1",
+   "agree_side": "jaa",
+   "explanation": "Jaa laajensi tiedon luovuttamista esimerkiksi maanpetos- ja terrorismirikoksissa."
+  },
+  {
+   "number": 9,
+   "topic": "Maahanmuutto",
+   "statement": "Kansalaisuuden saamiseen pitää vaatia hyväksytty kansalaisuuskoe.",
+   "voting_id": "2026-63-3",
+   "agree_side": "jaa",
+   "explanation": "Jaa otti käyttöön kokeen, jossa mitataan yhteiskuntatietoa."
+  },
+  {
+   "number": 10,
+   "topic": "Puolustus",
+   "statement": "Ydinaseiden tuominen Suomeen pitää kieltää myös puolustustarkoituksessa.",
+   "voting_id": "2026-69-13",
+   "agree_side": "ei",
+   "explanation": "Jaa salli tuonnin, kuljetuksen ja hallussapidon, jos ne liittyvät Suomen tai Naton puolustukseen."
+  }
+ ]
+}

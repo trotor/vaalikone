@@ -1,6 +1,6 @@
 import Foundation
 
-public enum Vastaus: Sendable, Hashable { case samaa, eri, ohitettu }
+public enum Vastaus: String, Codable, Sendable, Hashable { case samaa, eri, ohitettu }
 
 /// Kyselyn väite ja äänestys, johon sitä verrataan. Äänet tulevat kyselyn mukana, jotta uusi
 /// kysely toimii, vaikka sovelluksen oma aineisto olisi vanhempi.
@@ -20,7 +20,8 @@ public struct Kyselykohta: Decodable, Sendable, Hashable, Identifiable {
     public let osoite: String?
     /// Puolueen ryhmien äänet yhteensä.
     public let aanet: [String: Aanimaarat]
-    public var id: Int { numero }
+    /// Sama väite eri kyselyissä on sama kohta. Jos sanamuoto tai puoli muuttuu, vanha vastaus ei enää päde.
+    public var id: String { "\(aanestystunnus)|\(samaaMielta.rawValue)|\(teksti)" }
     /// Osoite tulee verkosta: vain eduskunnan sivut kelpaavat linkiksi.
     public var lahde: URL? {
         guard let url = osoite.flatMap(URL.init(string:)), url.scheme == "https",
@@ -47,13 +48,15 @@ public struct Puoluekysely: Decodable, Sendable, Hashable {
     public let id: String
     public let versio: Int
     public let nimi: String
+    /// Puuttuu vanhasta kyselymuodosta.
+    public let kuvaus: String?
     public let luonnos: Bool
     public let paivitetty: String
     public let kohdat: [Kyselykohta]
 
     private enum CodingKeys: String, CodingKey {
         case rakenne = "schema_version", id, versio = "version", nimi = "title", tila = "status"
-        case paivitetty = "updated_at", kohdat = "questions"
+        case kuvaus = "description", paivitetty = "updated_at", kohdat = "questions"
     }
 
     public init(from decoder: any Decoder) throws {
@@ -64,14 +67,19 @@ public struct Puoluekysely: Decodable, Sendable, Hashable {
         id = try c.decode(String.self, forKey: .id)
         versio = try c.decode(Int.self, forKey: .versio)
         nimi = try c.decode(String.self, forKey: .nimi)
+        kuvaus = try c.decodeIfPresent(String.self, forKey: .kuvaus)
         luonnos = try c.decode(String.self, forKey: .tila) != "published"
         paivitetty = try c.decode(String.self, forKey: .paivitetty)
         kohdat = try c.decode([Kyselykohta].self, forKey: .kohdat)
         guard kohdat.count >= Kysely.vahintaan, Set(kohdat.map(\.numero)).count == kohdat.count,
+              Set(kohdat.map(\.id)).count == kohdat.count,
               kohdat.allSatisfy({ $0.aanet.values.allSatisfy { min($0.jaa, $0.ei, $0.tyhja, $0.poissa) >= 0 } }) else {
             throw DecodingError.dataCorruptedError(forKey: .kohdat, in: c, debugDescription: "virheelliset väitteet")
         }
     }
+
+    /// Arvio vastausajasta: noin 12 sekuntia väitettä kohti.
+    public var minuutteja: Int { max(1, Int((Double(kohdat.count) / 5).rounded())) }
 
     /// Vuodet, joilta kyselyn äänestykset ovat, esim. "vuosilta 2020–2025".
     public var vuosilta: String? {
@@ -97,8 +105,8 @@ public enum Kysely {
     public static let pieniEro = 0.05
 
     /// Lähin puolue ensin; nil, jos vastauksia on alle kahdeksan.
-    public static func tulokset(_ kohdat: [Kyselykohta], _ vastaukset: [Int: Vastaus]) -> [Kyselytulos]? {
-        guard vastattuja(vastaukset) >= vahintaan else { return nil }
+    public static func tulokset(_ kohdat: [Kyselykohta], _ vastaukset: [String: Vastaus]) -> [Kyselytulos]? {
+        guard vastattuja(kohdat, vastaukset) >= vahintaan else { return nil }
         return puolueet.compactMap { puolue -> Kyselytulos? in
             let arvot = kohdat.compactMap { $0.yhteensopivuus(puolue, vastaukset[$0.id] ?? .ohitettu) }
             guard !arvot.isEmpty else { return nil }
@@ -107,8 +115,9 @@ public enum Kysely {
         .sorted { ($1.osuus, $0.puolue) < ($0.osuus, $1.puolue) }
     }
 
-    public static func vastattuja(_ vastaukset: [Int: Vastaus]) -> Int {
-        vastaukset.values.count { $0 != .ohitettu }
+    /// Vastaukset tämän kyselyn väitteisiin. Vastauksissa voi olla muidenkin kyselyjen väitteitä.
+    public static func vastattuja(_ kohdat: [Kyselykohta], _ vastaukset: [String: Vastaus]) -> Int {
+        kohdat.count { (vastaukset[$0.id] ?? .ohitettu) != .ohitettu }
     }
 
     /// Puolueet, joiden ero lähimpään on alle viisi prosenttiyksikköä (lähin itse mukana).

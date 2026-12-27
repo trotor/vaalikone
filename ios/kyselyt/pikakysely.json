@@ -1,0 +1,91 @@
+{
+ "schema_version": 1,
+ "id": "pikakysely",
+ "version": 1,
+ "title": "Pikakysely",
+ "description": "Kymmenen väitettä eri aiheista. Nopein tapa verrata kantojasi puolueiden äänestyksiin.",
+ "status": "draft",
+ "updated_at": "2026-12-28",
+ "questions": [
+  {
+   "number": 1,
+   "topic": "Hallinto",
+   "statement": "Valtion aluehallinnon lupa- ja valvontatehtävät pitää koota yhteen valtakunnalliseen virastoon.",
+   "voting_id": "2025-69-4",
+   "agree_side": "jaa",
+   "explanation": "Jaa perusti Lupa- ja valvontaviraston ja korvasi ely-keskukset elinvoimakeskuksilla."
+  },
+  {
+   "number": 2,
+   "topic": "Sosiaaliturva",
+   "statement": "Yleistä asumistukea ei olisi pitänyt leikata.",
+   "voting_id": "2023-71-6",
+   "agree_side": "ei",
+   "explanation": "Jaa pienensi tukea muun muassa laskemalla korvausosuuden 80 prosentista 70 prosenttiin ja lopetti tuen omistusasuntoihin."
+  },
+  {
+   "number": 3,
+   "topic": "Koulutus",
+   "statement": "Oppivelvollisuuden pitää jatkua 18-vuotiaaksi asti.",
+   "voting_id": "2020-166-3",
+   "agree_side": "jaa",
+   "explanation": "Jaa laajensi oppivelvollisuuden."
+  },
+  {
+   "number": 4,
+   "topic": "Ilmasto",
+   "statement": "Ilmastosuunnitelman laatiminen pitää jättää kunnan omaan harkintaan.",
+   "voting_id": "2024-128-1",
+   "agree_side": "jaa",
+   "explanation": "Jaa kumosi velvollisuuden."
+  },
+  {
+   "number": 5,
+   "topic": "Vanhukset",
+   "statement": "Vanhusten ympärivuorokautiseen hoivaan piti vaatia 0,7 hoitajaa asiakasta kohti jo vuoden 2023 lopulla.",
+   "voting_id": "2023-56-24",
+   "agree_side": "ei",
+   "explanation": "Jaa lykkäsi 0,7 hoitajan vaatimusta vuoteen 2028. Siihen asti riittää 0,65."
+  },
+  {
+   "number": 6,
+   "topic": "Verot",
+   "statement": "Alkoholiveroa ei olisi pitänyt korottaa vuonna 2021.",
+   "voting_id": "2020-147-3",
+   "agree_side": "ei",
+   "explanation": "Jaa hyväksyi keskimäärin noin viiden prosentin korotuksen."
+  },
+  {
+   "number": 7,
+   "topic": "Työ",
+   "statement": "Työnantajan pitää maksaa työntekijälle korvaus jokaisesta kilpailukieltosopimuksesta.",
+   "voting_id": "2021-131-8",
+   "agree_side": "jaa",
+   "explanation": "Jaa laajensi korvausvelvollisuuden kaikkiin kilpailukieltosopimuksiin."
+  },
+  {
+   "number": 8,
+   "topic": "Maahanmuutto",
+   "statement": "Pysyvään oleskelulupaan pitää yleensä vaatia kuuden vuoden asuminen neljän sijaan.",
+   "voting_id": "2025-118-2",
+   "agree_side": "jaa",
+   "explanation": "Jaa pidensi aikaa ja lisäsi ehdoiksi kielitaidon ja työhistorian. Neljä vuotta riittää tietyin lisäehdoin."
+  },
+  {
+   "number": 9,
+   "topic": "Luonto",
+   "statement": "Valkoposkihanhia ja merimetsoja pitää saada ampua vahinkojen estämiseksi suoraan lain nojalla.",
+   "voting_id": "2026-71-18",
+   "agree_side": "jaa",
+   "explanation": "Jaa salli metsästyksen esimerkiksi pelloilla ja kalanpyydysten lähellä. Muuten lajit ovat rauhoitettuja."
+  },
+  {
+   "number": 10,
+   "topic": "EU ja raha",
+   "statement": "Euroalueen vakausmekanismin tehtäviä ei olisi pitänyt laajentaa pankkien kriisien hoitoon.",
+   "voting_id": "2021-131-2",
+   "agree_side": "ei",
+   "explanation": "Jaa hyväksyi muutoksen, jolla vakausmekanismi toimii pankkien kriisinratkaisurahaston varajärjestelynä. Samalla muutettiin rahoitusavun ehtoja."
+  }
+ ]
+}

@@ -1,0 +1,719 @@
+{
+ "schema_version": 1,
+ "id": "tyo",
+ "version": 1,
+ "title": "Työ ja sosiaaliturva",
+ "description": "Työelämän säännöt, työttömyysturva ja tuet. Kokoomus ja RKP äänestivät näissä samalla tavalla, samoin vihreät ja vasemmistoliitto, joten kysely ei erota niitä toisistaan.",
+ "status": "draft",
+ "updated_at": "2026-12-28",
+ "questions": [
+  {
+   "number": 1,
+   "topic": "Työ",
+   "statement": "Työnantajan pitää maksaa työntekijälle korvaus jokaisesta kilpailukieltosopimuksesta.",
+   "voting_id": "2021-131-8",
+   "agree_side": "jaa",
+   "explanation": "Jaa laajensi korvausvelvollisuuden kaikkiin kilpailukieltosopimuksiin.",
+   "voted_on": "2021-11-10",
+   "document_ref": "HE 222/2020 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laeiksi työsopimuslain 3 luvun 5 §:n ja merityösopimuslain 4 luvun 5 §:n muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+222/2020",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 25,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "KOK": {
+     "jaa": 34,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 0,
+     "ei": 34,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "RKP": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 33,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "VAS": {
+     "jaa": 11,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "VIHR": {
+     "jaa": 15,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "VKK": {
+     "jaa": 0,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    }
+   }
+  },
+  {
+   "number": 2,
+   "topic": "Sosiaaliturva",
+   "statement": "Työttömyysetuuden pitää katketa viikoksi jo ensimmäisestä työnhaun laiminlyönnistä.",
+   "voting_id": "2025-128-14",
+   "agree_side": "jaa",
+   "explanation": "Jaa poisti ensimmäisestä laiminlyönnistä annetun muistutuksen. Aiemmin etuus katkesi seitsemäksi päiväksi, kun laiminlyöntejä oli vuoden aikana kaksi. Pätevä syy estää seuraamuksen.",
+   "voted_on": "2025-12-12",
+   "document_ref": "HE 108/2025 vp",
+   "voting_title": "5. lakiehdotuksen hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle työnhakijan palveluprosessin ja työnvälityspalveluiden kehittämistä koskevaksi lainsäädännöksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+108/2025",
+   "votes": {
+    "KD": {
+     "jaa": 3,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "KESK": {
+     "jaa": 19,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KOK": {
+     "jaa": 37,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 11
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 41,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "RKP": {
+     "jaa": 10,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 29,
+     "tyhja": 0,
+     "poissa": 14
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 9,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 9,
+     "tyhja": 0,
+     "poissa": 4
+    }
+   }
+  },
+  {
+   "number": 3,
+   "topic": "Sosiaaliturva",
+   "statement": "Ikääntyneiden työttömien oikeus ansiopäivärahan lisäpäiviin olisi pitänyt säilyttää.",
+   "voting_id": "2022-81-75",
+   "agree_side": "ei",
+   "explanation": "Jaa poisti lisäpäivät eli niin sanotun eläkeputken vaiheittain vuonna 1965 ja sen jälkeen syntyneiltä. Samassa laissa säädettiin 55 vuotta täyttäneiden muutosturvasta.",
+   "voted_on": "2022-06-28",
+   "document_ref": "HE 62/2022 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle 55 vuotta täyttäneiden työllisyysasteen nostamista koskevaksi lainsäädännöksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+62/2022",
+   "votes": {
+    "KD": {
+     "jaa": 2,
+     "ei": 2,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 25,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "KOK": {
+     "jaa": 28,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 9
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 0,
+     "ei": 31,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "RKP": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "SDP": {
+     "jaa": 34,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "VAS": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "VIHR": {
+     "jaa": 14,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "VKK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  },
+  {
+   "number": 4,
+   "topic": "Tasa-arvo",
+   "statement": "Varhaiskasvatuksessa pitää laatia tasa-arvosuunnitelma.",
+   "voting_id": "2022-124-3",
+   "agree_side": "jaa",
+   "explanation": "Jaa laajensi koulujen suunnitteluvelvollisuuden varhaiskasvatukseen.",
+   "voted_on": "2022-11-16",
+   "document_ref": "HE 177/2022 vp",
+   "voting_title": "Hyväksyminen / Hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laiksi naisten ja miesten välisestä tasa-arvosta annetun lain muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+177/2022",
+   "votes": {
+    "KD": {
+     "jaa": 0,
+     "ei": 4,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 19,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 11
+    },
+    "KOK": {
+     "jaa": 30,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 0,
+     "ei": 27,
+     "tyhja": 0,
+     "poissa": 11
+    },
+    "RKP": {
+     "jaa": 8,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "SDP": {
+     "jaa": 30,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 10
+    },
+    "VAS": {
+     "jaa": 12,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "VIHR": {
+     "jaa": 14,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "VKK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  },
+  {
+   "number": 5,
+   "topic": "Sosiaaliturva",
+   "statement": "Yleistä asumistukea ei olisi pitänyt leikata.",
+   "voting_id": "2023-71-6",
+   "agree_side": "ei",
+   "explanation": "Jaa pienensi tukea muun muassa laskemalla korvausosuuden 80 prosentista 70 prosenttiin ja lopetti tuen omistusasuntoihin.",
+   "voted_on": "2023-12-12",
+   "document_ref": "HE 74/2023 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laiksi yleisestä asumistuesta annetun lain muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+74/2023",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 0,
+     "ei": 20,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KOK": {
+     "jaa": 45,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 42,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "RKP": {
+     "jaa": 7,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 36,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 6,
+   "topic": "Sosiaaliturva",
+   "statement": "Peruspäivärahan ja muiden vähimmäisetuuksien indeksikorotukset olisi pitänyt maksaa myös vuosina 2024–2027.",
+   "voting_id": "2023-74-9",
+   "agree_side": "ei",
+   "explanation": "Jaa jäädytti useiden etuuksien indeksikorotukset vuosiksi 2024–2027.",
+   "voted_on": "2023-12-15",
+   "document_ref": "HE 75/2023 vp",
+   "voting_title": "Hyväksyminen/ hylkääminen , lakiehdotukset 1-3.",
+   "matter": "Hallituksen esitys eduskunnalle laiksi eräiden kansaneläkeindeksiin ja elinkustannusindeksiin sidottujen etuuksien ja rahamäärien indeksitarkistuksista vuosina 2024–2027 ja siihen liittyviksi laeiksi sekä lapsilisälain 7 §:n muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+75/2023",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 19,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "KOK": {
+     "jaa": 43,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 43,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "RKP": {
+     "jaa": 8,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 37,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 7,
+   "topic": "Työ",
+   "statement": "Poliittisten lakkojen kestoa ei pidä rajoittaa lailla.",
+   "voting_id": "2024-47-2",
+   "agree_side": "ei",
+   "explanation": "Jaa rajasi poliittiset työnseisaukset enintään 24 tuntiin ja rajoitti myötätuntolakkoja.",
+   "voted_on": "2024-05-08",
+   "document_ref": "HE 12/2024 vp",
+   "voting_title": "Hyväksyminen / Hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laeiksi työehtosopimuslain ja työriitojen sovittelusta annetun lain muuttamisesta sekä niihin liittyviksi laeiksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+12/2024",
+   "votes": {
+    "KD": {
+     "jaa": 4,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 15,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 8
+    },
+    "KOK": {
+     "jaa": 39,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 9
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 39,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "RKP": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 36,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 3
+    }
+   }
+  },
+  {
+   "number": 8,
+   "topic": "Työ",
+   "statement": "Paikallinen sopiminen pitää sallia myös työpaikoilla, joiden työnantaja ei kuulu työnantajaliittoon.",
+   "voting_id": "2024-135-13",
+   "agree_side": "jaa",
+   "explanation": "Jaa laajensi paikallisen sopimisen järjestäytymättömiin yrityksiin.",
+   "voted_on": "2024-12-13",
+   "document_ref": "HE 85/2024 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle paikallisen sopimisen edistämistä koskevaksi lainsäädännöksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+85/2024",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 15,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "KOK": {
+     "jaa": 44,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "PS": {
+     "jaa": 37,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 8
+    },
+    "RKP": {
+     "jaa": 10,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 35,
+     "tyhja": 0,
+     "poissa": 8
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 9,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 9,
+     "tyhja": 0,
+     "poissa": 4
+    }
+   }
+  },
+  {
+   "number": 9,
+   "topic": "Työ",
+   "statement": "Työnantajan pitää saada tehdä ensimmäinen työsopimus määräaikaisena enintään vuodeksi ilman erityistä syytä.",
+   "voting_id": "2026-52-9",
+   "agree_side": "jaa",
+   "explanation": "Jaa poisti perustellun syyn vaatimuksen ensimmäisestä, enintään vuoden työsopimuksesta.",
+   "voted_on": "2026-05-20",
+   "document_ref": "HE 199/2025 vp",
+   "voting_title": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laiksi työsopimuslain muuttamisesta ja siihen liittyviksi laeiksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+199/2025",
+   "votes": {
+    "KD": {
+     "jaa": 4,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 0,
+     "ei": 23,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KOK": {
+     "jaa": 43,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 36,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 8
+    },
+    "RKP": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 34,
+     "tyhja": 0,
+     "poissa": 9
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 9,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 10,
+   "topic": "Sosiaaliturva",
+   "statement": "Alle kolme vuotta Suomessa asuneelle työttömälle pitää maksaa yleistuen sijaan pienempää kotoutumistukea.",
+   "voting_id": "2026-125-8",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi kotoutumistuen, 33,64 euroa päivässä. Täysi yleistuki on 37,21 euroa. Kielitaito tai työssäoloehto poistaa rajauksen.",
+   "voted_on": "2026-12-04",
+   "document_ref": "HE 109/2026 vp",
+   "voting_title": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laeiksi yleistukilain, työvoimapalveluiden järjestämisestä annetun lain sekä yleisistä kielitutkinnoista annetun lain muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+109/2026",
+   "votes": {
+    "KD": {
+     "jaa": 4,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 19,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "KOK": {
+     "jaa": 40,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 8
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 37,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "RKP": {
+     "jaa": 6,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "SDP": {
+     "jaa": 36,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 3
+    }
+   }
+  }
+ ]
+}

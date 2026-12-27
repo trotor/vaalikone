@@ -1,0 +1,857 @@
+{
+ "schema_version": 1,
+ "id": "talous",
+ "version": 1,
+ "title": "Talous ja verot",
+ "description": "Verot, velka ja valtion rahankäyttö.",
+ "status": "draft",
+ "updated_at": "2026-12-28",
+ "questions": [
+  {
+   "number": 1,
+   "topic": "Verot",
+   "statement": "Bensiinin ja dieselin veroa piti korottaa vuonna 2020.",
+   "voting_id": "2019-80-6",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi korotuksen, keskimäärin noin 5–6 senttiä litralta.",
+   "voted_on": "2019-12-11",
+   "document_ref": "HE 66/2019 vp",
+   "voting_title": "1. lakiehdotuksen hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laeiksi nestemäisten polttoaineiden valmisteverosta annetun lain liitteen ja valmisteverotuslain 5 §:n muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+66/2019",
+   "votes": {
+    "KD": {
+     "jaa": 0,
+     "ei": 2,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KESK": {
+     "jaa": 22,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 8
+    },
+    "KOK": {
+     "jaa": 0,
+     "ei": 28,
+     "tyhja": 0,
+     "poissa": 10
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 0,
+     "ei": 33,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "RKP": {
+     "jaa": 6,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "SDP": {
+     "jaa": 35,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "VAS": {
+     "jaa": 14,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VIHR": {
+     "jaa": 17,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    }
+   }
+  },
+  {
+   "number": 2,
+   "topic": "Verot",
+   "statement": "Alkoholiveroa ei olisi pitänyt korottaa vuonna 2021.",
+   "voting_id": "2020-147-3",
+   "agree_side": "ei",
+   "explanation": "Jaa hyväksyi keskimäärin noin viiden prosentin korotuksen.",
+   "voted_on": "2020-11-18",
+   "document_ref": "HE 145/2020 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laiksi alkoholi- ja alkoholijuomaverosta annetun lain liitteen muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+145/2020",
+   "votes": {
+    "KD": {
+     "jaa": 2,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KESK": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 21
+    },
+    "KOK": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 28
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 28
+    },
+    "RKP": {
+     "jaa": 3,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "SDP": {
+     "jaa": 10,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 30
+    },
+    "VAS": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 11
+    },
+    "VIHR": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 15
+    },
+    "VKK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  },
+  {
+   "number": 3,
+   "topic": "Ulkopolitiikka",
+   "statement": "Suomen olisi pitänyt hylätä EU:n elpymispaketti ja sen yhteinen velka.",
+   "voting_id": "2021-58-1",
+   "agree_side": "ei",
+   "explanation": "Jaa hyväksyi EU:n omien varojen päätöksen, johon elpymispaketin rahoitus perustui.",
+   "voted_on": "2021-05-18",
+   "document_ref": "HE 260/2020 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle Euroopan unionin omien varojen järjestelmästä annetun neuvoston päätöksen (EU, Euratom) 2020/2053 hyväksymisestä",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+260/2020",
+   "votes": {
+    "KD": {
+     "jaa": 0,
+     "ei": 5,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 27,
+     "ei": 2,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KOK": {
+     "jaa": 26,
+     "ei": 10,
+     "tyhja": 2,
+     "poissa": 0
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 0,
+     "ei": 38,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "RKP": {
+     "jaa": 10,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "SDP": {
+     "jaa": 39,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VAS": {
+     "jaa": 12,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "VIHR": {
+     "jaa": 20,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "VKK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  },
+  {
+   "number": 4,
+   "topic": "EU ja raha",
+   "statement": "Euroalueen vakausmekanismin tehtäviä ei olisi pitänyt laajentaa pankkien kriisien hoitoon.",
+   "voting_id": "2021-131-2",
+   "agree_side": "ei",
+   "explanation": "Jaa hyväksyi muutoksen, jolla vakausmekanismi toimii pankkien kriisinratkaisurahaston varajärjestelynä. Samalla muutettiin rahoitusavun ehtoja.",
+   "voted_on": "2021-11-10",
+   "document_ref": "HE 99/2021 vp",
+   "voting_title": "Lakiehdotuksen hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle Euroopan vakausmekanismista tehdyn sopimuksen muuttamisesta tehdyn sopimuksen hyväksymiseksi ja voimaansaattamiseksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+99/2021",
+   "votes": {
+    "KD": {
+     "jaa": 0,
+     "ei": 5,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 24,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "KOK": {
+     "jaa": 32,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 0,
+     "ei": 34,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "RKP": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 30,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 10
+    },
+    "VAS": {
+     "jaa": 11,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "VIHR": {
+     "jaa": 15,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "VKK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  },
+  {
+   "number": 5,
+   "topic": "Verot",
+   "statement": "Osakesäästötilille pitää saada siirtää 100 000 euroa aiemman 50 000 euron sijaan.",
+   "voting_id": "2023-70-12",
+   "agree_side": "jaa",
+   "explanation": "Jaa kaksinkertaisti talletusten enimmäismäärän.",
+   "voted_on": "2023-12-11",
+   "document_ref": "HE 44/2023 vp",
+   "voting_title": "Hyväksyminen / Hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle osakesäästötilistä annetun lain 5 §:n muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+44/2023",
+   "votes": {
+    "KD": {
+     "jaa": 4,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 16,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "KOK": {
+     "jaa": 38,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 10
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 40,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "RKP": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 34,
+     "tyhja": 0,
+     "poissa": 9
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 9,
+     "tyhja": 0,
+     "poissa": 4
+    }
+   }
+  },
+  {
+   "number": 6,
+   "topic": "Verot",
+   "statement": "Keski- ja suuripäästöisten autojen ajoneuvoveroa ei olisi pitänyt alentaa.",
+   "voting_id": "2023-64-7",
+   "agree_side": "ei",
+   "explanation": "Jaa alensi veroa keskimäärin noin 28 euroa vuodessa vuodesta 2024 alkaen.",
+   "voted_on": "2023-11-29",
+   "document_ref": "HE 35/2023 vp",
+   "voting_title": "Hyväksyminen / Hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laiksi ajoneuvoverolain liitteen muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+35/2023",
+   "votes": {
+    "KD": {
+     "jaa": 2,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KESK": {
+     "jaa": 0,
+     "ei": 22,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KOK": {
+     "jaa": 42,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 43,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "RKP": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 37,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 9,
+     "tyhja": 0,
+     "poissa": 4
+    }
+   }
+  },
+  {
+   "number": 7,
+   "topic": "Verot",
+   "statement": "Kirjojen, lääkkeiden ja henkilökuljetusten arvonlisäveron olisi pitänyt pysyä 10 prosentissa.",
+   "voting_id": "2024-123-3",
+   "agree_side": "ei",
+   "explanation": "Jaa siirsi ne ja muun muassa majoituksen, liikuntapalvelut ja kulttuuritapahtumat 14 prosentin verokantaan.",
+   "voted_on": "2024-11-27",
+   "document_ref": "HE 141/2024 vp",
+   "voting_title": "Hyväksyminen/hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laeiksi arvonlisäverolain ja Ahvenanmaan maakuntaa koskevista poikkeuksista arvonlisävero- ja valmisteverolainsäädäntöön annetun lain 18 b ja 22 a §:n muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+141/2024",
+   "votes": {
+    "KD": {
+     "jaa": 2,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KESK": {
+     "jaa": 0,
+     "ei": 17,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "KOK": {
+     "jaa": 38,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 10
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 39,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "RKP": {
+     "jaa": 7,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 34,
+     "tyhja": 0,
+     "poissa": 9
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 8,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 7,
+     "tyhja": 0,
+     "poissa": 6
+    }
+   }
+  },
+  {
+   "number": 8,
+   "topic": "Verot",
+   "statement": "Täyssähköautojen ja ladattavien hybridien ajoneuvoveroa piti korottaa.",
+   "voting_id": "2024-128-5",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi korotuksen, yhteensä noin 34 miljoonaa euroa vuodessa.",
+   "voted_on": "2024-12-04",
+   "document_ref": "HE 107/2024 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laiksi ajoneuvoverolain 11 §:n ja liitteen muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+107/2024",
+   "votes": {
+    "KD": {
+     "jaa": 4,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 19,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KOK": {
+     "jaa": 44,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 44,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "RKP": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 40,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 9,
+     "tyhja": 0,
+     "poissa": 4
+    }
+   }
+  },
+  {
+   "number": 9,
+   "topic": "Verot",
+   "statement": "Konesalien sähköveron pitää pysyä alemmassa veroluokassa.",
+   "voting_id": "2025-130-4",
+   "agree_side": "ei",
+   "explanation": "Jaa siirsi konesalit yleiseen sähköveroluokkaan, jossa vero on 2,24 senttiä kilowattitunnilta aiemman 0,05 sentin sijaan.",
+   "voted_on": "2025-12-16",
+   "document_ref": "HE 156/2025 vp",
+   "voting_title": "Lakiehdotuksen hyväksyminen JAA /hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laiksi sähkön ja eräiden polttoaineiden valmisteverosta annetun lain eräiden säännösten kumoamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+156/2025",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 18,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "KOK": {
+     "jaa": 36,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 12
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 40,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "RKP": {
+     "jaa": 8,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 38,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "VAS": {
+     "jaa": 10,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 11,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 10,
+   "topic": "Julkinen talous",
+   "statement": "Suomen pitää säätää julkiselle taloudelle omat, EU:n sääntöjä täydentävät velkatavoitteet.",
+   "voting_id": "2025-133-1",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi lain, jossa asetetaan julkisen talouden tavoitteet myös yli vaalikauden.",
+   "voted_on": "2025-12-19",
+   "document_ref": "HE 167/2025 vp",
+   "voting_title": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laeiksi julkisen talouden hoitamisesta ja talouspolitiikan arviointineuvostosta sekä niihin liittyviksi laeiksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+167/2025",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 20,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "KOK": {
+     "jaa": 44,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 44,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "RKP": {
+     "jaa": 10,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "SDP": {
+     "jaa": 34,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 9
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 9,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VIHR": {
+     "jaa": 10,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    }
+   }
+  },
+  {
+   "number": 11,
+   "topic": "Julkinen talous",
+   "statement": "Valtion kirkoille maksamaa rahoitusta ei olisi pitänyt pienentää.",
+   "voting_id": "2025-118-1",
+   "agree_side": "ei",
+   "explanation": "Jaa pienensi evankelis-luterilaisen ja ortodoksisen kirkon valtionrahoitusta.",
+   "voted_on": "2025-11-28",
+   "document_ref": "HE 101/2025 vp",
+   "voting_title": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laeiksi valtion rahoituksesta evankelis-luterilaiselle kirkolle eräisiin yhteiskunnallisiin tehtäviin annetun lain 2 §:n ja ortodoksisesta kirkosta annetun lain 119 §:n muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+101/2025",
+   "votes": {
+    "KD": {
+     "jaa": 4,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 19,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KOK": {
+     "jaa": 40,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 8
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 39,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "RKP": {
+     "jaa": 8,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "SDP": {
+     "jaa": 38,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 7,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "VIHR": {
+     "jaa": 1,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 12,
+   "topic": "Verot",
+   "statement": "Yhteisöveroa eli yritysten tuloveroa pitää laskea 20 prosentista 18 prosenttiin.",
+   "voting_id": "2026-108-3",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi veronalennuksen.",
+   "voted_on": "2026-11-06",
+   "document_ref": "HE 151/2026 vp",
+   "voting_title": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laeiksi tuloverolain 119 ja 124 §:n sekä rajoitetusti verovelvollisen tulon verottamisesta annetun lain 7 ja 15 §:n muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+151/2026",
+   "votes": {
+    "KD": {
+     "jaa": 4,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 19,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "KOK": {
+     "jaa": 37,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 11
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 40,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "RKP": {
+     "jaa": 8,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 34,
+     "tyhja": 0,
+     "poissa": 9
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 3
+    }
+   }
+  }
+ ]
+}

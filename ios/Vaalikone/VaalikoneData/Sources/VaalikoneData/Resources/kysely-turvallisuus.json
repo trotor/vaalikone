@@ -1,0 +1,707 @@
+{
+ "schema_version": 1,
+ "id": "turvallisuus",
+ "version": 1,
+ "title": "Turvallisuus ja maahanmuutto",
+ "description": "Puolustus, poliisi, rikokset ja maahanmuutto. Kysely ei erota perussuomalaisia ja KD:tä, kokoomusta ja RKP:tä eikä vihreitä ja vasemmistoliittoa, koska ne äänestivät lähes samalla tavalla.",
+ "status": "draft",
+ "updated_at": "2026-12-28",
+ "questions": [
+  {
+   "number": 1,
+   "topic": "Rikokset",
+   "statement": "Rangaistusta pitää voida koventaa, jos rikoksen vaikutin on uhrin sukupuoli.",
+   "voting_id": "2022-130-47",
+   "agree_side": "jaa",
+   "explanation": "Jaa lisäsi sukupuolen rangaistuksen koventamisperusteisiin.",
+   "voted_on": "2022-11-25",
+   "document_ref": "HE 7/2021 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laiksi rikoslain muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+7/2021",
+   "votes": {
+    "KD": {
+     "jaa": 0,
+     "ei": 4,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 18,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 12
+    },
+    "KOK": {
+     "jaa": 21,
+     "ei": 4,
+     "tyhja": 1,
+     "poissa": 11
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 0,
+     "ei": 31,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "RKP": {
+     "jaa": 7,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "SDP": {
+     "jaa": 28,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 12
+    },
+    "VAS": {
+     "jaa": 12,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "VIHR": {
+     "jaa": 13,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "VKK": {
+     "jaa": 0,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    }
+   }
+  },
+  {
+   "number": 2,
+   "topic": "Maahanmuutto",
+   "statement": "Turvapaikanhakijoiden vastaanottorahaa ei olisi pitänyt pienentää.",
+   "voting_id": "2024-72-9",
+   "agree_side": "ei",
+   "explanation": "Jaa pienensi rahaa väliaikaisesti.",
+   "voted_on": "2024-06-28",
+   "document_ref": "HE 28/2024 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laiksi kansainvälistä suojelua hakevan vastaanotosta sekä ihmiskaupan uhrin tunnistamisesta ja auttamisesta annetun lain 20 ja 21 §:n väliaikaisesta muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+28/2024",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 11,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 12
+    },
+    "KOK": {
+     "jaa": 41,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 41,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "RKP": {
+     "jaa": 8,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 36,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 3,
+   "topic": "Maahanmuutto",
+   "statement": "Kansalaisuuden saamiseen pitää vaatia kahdeksan vuoden asuminen Suomessa viiden sijaan.",
+   "voting_id": "2024-74-1",
+   "agree_side": "jaa",
+   "explanation": "Jaa pidensi yleisen asumisajan viidestä kahdeksaan vuoteen.",
+   "voted_on": "2024-07-01",
+   "document_ref": "HE 27/2024 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laiksi kansalaisuuslain muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+27/2024",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 0,
+     "ei": 20,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KOK": {
+     "jaa": 43,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 42,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "RKP": {
+     "jaa": 7,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 39,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 9,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 4,
+   "topic": "Maahanmuutto",
+   "statement": "Turvapaikkahakemusten vastaanottoa rajalla pitää voida rajoittaa, jos vieras valtio ohjaa tulijoita Suomeen.",
+   "voting_id": "2024-77-2",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi väliaikaisen rajaturvallisuuslain.",
+   "voted_on": "2024-07-12",
+   "document_ref": "HE 53/2024 vp",
+   "voting_title": "Lakiehdotuksen hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laiksi väliaikaisista toimenpiteistä välineellistetyn maahantulon torjumiseksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+53/2024",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 22,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KOK": {
+     "jaa": 48,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 44,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "RKP": {
+     "jaa": 9,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "SDP": {
+     "jaa": 37,
+     "ei": 6,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 13,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  },
+  {
+   "number": 5,
+   "topic": "Koulutus",
+   "statement": "EU:n ulkopuolelta tulevan opiskelijan lukuvuosimaksun ei pidä kattaa kaikkia koulutuksen kuluja.",
+   "voting_id": "2024-111-5",
+   "agree_side": "ei",
+   "explanation": "Jaa määräsi, että maksun pitää kattaa vieraskielisen koulutuksen kustannukset.",
+   "voted_on": "2024-11-06",
+   "document_ref": "HE 51/2024 vp",
+   "voting_title": "1. lakiehdotus, hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laeiksi yliopistolain ja ammattikorkeakoululain muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+51/2024",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 13,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 9
+    },
+    "KOK": {
+     "jaa": 41,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 37,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 8
+    },
+    "RKP": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 28,
+     "tyhja": 0,
+     "poissa": 15
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 9,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 8,
+     "tyhja": 0,
+     "poissa": 5
+    }
+   }
+  },
+  {
+   "number": 6,
+   "topic": "Ulkopolitiikka",
+   "statement": "Suomen piti pysyä jalkaväkimiinat kieltävässä Ottawan sopimuksessa.",
+   "voting_id": "2025-70-9",
+   "agree_side": "ei",
+   "explanation": "Jaa hyväksyi sopimuksesta irtautumisen.",
+   "voted_on": "2025-06-19",
+   "document_ref": "HE 56/2025 vp",
+   "voting_title": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle jalkaväkimiinojen käytön, varastoinnin, tuotannon ja siirron kieltämisestä ja niiden hävittämisestä tehdyn yleissopimuksen irtisanomiseksi ja siihen liittyviksi laeiksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+56/2025",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 19,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KOK": {
+     "jaa": 44,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 41,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "RKP": {
+     "jaa": 6,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "SDP": {
+     "jaa": 34,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 9
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 4,
+     "ei": 7,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 7,
+   "topic": "Maahanmuutto",
+   "statement": "Pysyvään oleskelulupaan pitää yleensä vaatia kuuden vuoden asuminen neljän sijaan.",
+   "voting_id": "2025-118-2",
+   "agree_side": "jaa",
+   "explanation": "Jaa pidensi aikaa ja lisäsi ehdoiksi kielitaidon ja työhistorian. Neljä vuotta riittää tietyin lisäehdoin.",
+   "voted_on": "2025-11-28",
+   "document_ref": "HE 62/2025 vp",
+   "voting_title": "Lakiehdotuksen hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laiksi ulkomaalaislain muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+62/2025",
+   "votes": {
+    "KD": {
+     "jaa": 4,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 19,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KOK": {
+     "jaa": 41,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 39,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "RKP": {
+     "jaa": 8,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 38,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 7,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 8,
+   "topic": "Poliisi",
+   "statement": "Tiedustelussa saatua tietoa pitää saada luovuttaa rikostorjuntaan nykyistä laajemmin.",
+   "voting_id": "2026-9-1",
+   "agree_side": "jaa",
+   "explanation": "Jaa laajensi tiedon luovuttamista esimerkiksi maanpetos- ja terrorismirikoksissa.",
+   "voted_on": "2026-02-18",
+   "document_ref": "HE 29/2025 vp",
+   "voting_title": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laiksi poliisilain 5 a luvun muuttamisesta ja eräiksi muiksi laeiksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+29/2025",
+   "votes": {
+    "KD": {
+     "jaa": 3,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "KESK": {
+     "jaa": 19,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "KOK": {
+     "jaa": 35,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 13
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 38,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "RKP": {
+     "jaa": 7,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "SDP": {
+     "jaa": 33,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 10
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 9,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 9,
+     "tyhja": 0,
+     "poissa": 4
+    }
+   }
+  },
+  {
+   "number": 9,
+   "topic": "Maahanmuutto",
+   "statement": "Kansalaisuuden saamiseen pitää vaatia hyväksytty kansalaisuuskoe.",
+   "voting_id": "2026-63-3",
+   "agree_side": "jaa",
+   "explanation": "Jaa otti käyttöön kokeen, jossa mitataan yhteiskuntatietoa.",
+   "voted_on": "2026-06-10",
+   "document_ref": "HE 54/2026 vp",
+   "voting_title": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laiksi kansalaisuuslain muuttamisesta ja siihen liittyviksi laeiksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+54/2026",
+   "votes": {
+    "KD": {
+     "jaa": 4,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 22,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KOK": {
+     "jaa": 43,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 35,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 9
+    },
+    "RKP": {
+     "jaa": 8,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 39,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 9,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 10,
+   "topic": "Puolustus",
+   "statement": "Ydinaseiden tuominen Suomeen pitää kieltää myös puolustustarkoituksessa.",
+   "voting_id": "2026-69-13",
+   "agree_side": "ei",
+   "explanation": "Jaa salli tuonnin, kuljetuksen ja hallussapidon, jos ne liittyvät Suomen tai Naton puolustukseen.",
+   "voted_on": "2026-06-17",
+   "document_ref": "HE 72/2026 vp",
+   "voting_title": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laeiksi ydinenergialain sekä rikoslain 34 luvun 6 §:n muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+72/2026",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 22,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KOK": {
+     "jaa": 44,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 41,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "RKP": {
+     "jaa": 10,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 39,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 12,
+     "tyhja": 0,
+     "poissa": 1
+    }
+   }
+  }
+ ]
+}

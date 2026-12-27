@@ -1,0 +1,719 @@
+{
+ "schema_version": 1,
+ "id": "ymparisto",
+ "version": 1,
+ "title": "Ympäristö ja liikenne",
+ "description": "Ilmasto, eläimet ja liikenne. Kysely ei erota kokoomusta ja RKP:tä, perussuomalaisia ja KD:tä eikä vihreitä ja vasemmistoliittoa, koska ne äänestivät lähes samalla tavalla.",
+ "status": "draft",
+ "updated_at": "2026-12-28",
+ "questions": [
+  {
+   "number": 1,
+   "topic": "Liikenne",
+   "statement": "Uusiin asuintaloihin pitää rakentaa valmius sähköautojen lataukseen.",
+   "voting_id": "2020-132-3",
+   "agree_side": "jaa",
+   "explanation": "Jaa määräsi latausvalmiuden taloihin, joissa on yli neljä pysäköintipaikkaa. Laki koski myös laajasti korjattavia taloja ja muita rakennuksia.",
+   "voted_on": "2020-10-16",
+   "document_ref": "HE 23/2020 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laeiksi sähköajoneuvojen latauspisteistä ja latauspistevalmiuksista rakennuksissa sekä rakennusten automaatio- ja ohjausjärjestelmistä ja maankäyttö- ja rakennuslain 126 §:n muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+23/2020",
+   "votes": {
+    "KD": {
+     "jaa": 0,
+     "ei": 2,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KESK": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 21
+    },
+    "KOK": {
+     "jaa": 10,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 28
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "PS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 28
+    },
+    "RKP": {
+     "jaa": 3,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "SDP": {
+     "jaa": 10,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 30
+    },
+    "VAS": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 11
+    },
+    "VIHR": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 15
+    },
+    "VKK": {
+     "jaa": 0,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    }
+   }
+  },
+  {
+   "number": 2,
+   "topic": "Ympäristö",
+   "statement": "Suomen tavoite olla hiilineutraali vuonna 2035 pitää kirjata lakiin.",
+   "voting_id": "2022-63-1",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi uuden ilmastolain, jossa tavoite on viimeistään vuosi 2035.",
+   "voted_on": "2022-05-25",
+   "document_ref": "HE 27/2022 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle ilmastolaiksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+27/2022",
+   "votes": {
+    "KD": {
+     "jaa": 0,
+     "ei": 4,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 22,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 8
+    },
+    "KOK": {
+     "jaa": 29,
+     "ei": 3,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 0,
+     "ei": 33,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "RKP": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 34,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "VAS": {
+     "jaa": 12,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "VIHR": {
+     "jaa": 15,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "VKK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  },
+  {
+   "number": 3,
+   "topic": "Ympäristö",
+   "statement": "Verkkokalastus pitää kieltää saimaannorpan elinalueella.",
+   "voting_id": "2022-112-1",
+   "agree_side": "ei",
+   "explanation": "Jaa hylkäsi kiellosta tehdyn kansalaisaloitteen, ei olisi hyväksynyt sen.",
+   "voted_on": "2022-10-19",
+   "document_ref": "KAA 8/2019 vp",
+   "voting_title": "Kansalaisaloitteen hylkääminen / kansalaisaloitteen hyväksyminen",
+   "matter": "Verkkokalastus kiellettävä saimaannorpan levinneisyysalueella",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/KAA+8/2019",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 26,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "KOK": {
+     "jaa": 26,
+     "ei": 3,
+     "tyhja": 0,
+     "poissa": 8
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 27,
+     "ei": 0,
+     "tyhja": 4,
+     "poissa": 7
+    },
+    "RKP": {
+     "jaa": 6,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "SDP": {
+     "jaa": 27,
+     "ei": 5,
+     "tyhja": 0,
+     "poissa": 8
+    },
+    "VAS": {
+     "jaa": 1,
+     "ei": 12,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 13,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "VKK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  },
+  {
+   "number": 4,
+   "topic": "Liikenne",
+   "statement": "Uusiutuvien polttoaineiden osuutta liikenteessä piti alentaa vuonna 2024, jotta polttoaineen hinta laskisi.",
+   "voting_id": "2023-71-10",
+   "agree_side": "jaa",
+   "explanation": "Jaa laski jakeluvelvoitteen 13,5 prosenttiin.",
+   "voted_on": "2023-12-12",
+   "document_ref": "HE 53/2023 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laiksi uusiutuvien polttoaineiden käytön edistämisestä liikenteessä annetun lain 5 §:n muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+53/2023",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 20,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KOK": {
+     "jaa": 46,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 43,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "RKP": {
+     "jaa": 8,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 36,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 5,
+   "topic": "Ilmasto",
+   "statement": "Ilmastosuunnitelman laatiminen pitää jättää kunnan omaan harkintaan.",
+   "voting_id": "2024-128-1",
+   "agree_side": "jaa",
+   "explanation": "Jaa kumosi velvollisuuden.",
+   "voted_on": "2024-12-04",
+   "document_ref": "HE 151/2024 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laiksi ilmastolain muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+151/2024",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 0,
+     "ei": 19,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KOK": {
+     "jaa": 44,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 44,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "RKP": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 41,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 8,
+     "tyhja": 0,
+     "poissa": 5
+    }
+   }
+  },
+  {
+   "number": 6,
+   "topic": "Ilmasto",
+   "statement": "Tieliikenteen ja rakennusten lämmityksen polttoaineille pitää olla päästökauppa.",
+   "voting_id": "2024-135-2",
+   "agree_side": "jaa",
+   "explanation": "Jaa pani täytäntöön EU:n uuden päästökaupan.",
+   "voted_on": "2024-12-13",
+   "document_ref": "HE 119/2024 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laiksi fossiilisen polttoaineen jakelun päästökaupasta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+119/2024",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 0,
+     "ei": 16,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "KOK": {
+     "jaa": 45,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "PS": {
+     "jaa": 37,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 8
+    },
+    "RKP": {
+     "jaa": 10,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "SDP": {
+     "jaa": 37,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "VAS": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VIHR": {
+     "jaa": 10,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    }
+   }
+  },
+  {
+   "number": 7,
+   "topic": "Luonto",
+   "statement": "Suden ympärivuotinen rauhoitus piti säilyttää metsästyslaissa.",
+   "voting_id": "2025-130-60",
+   "agree_side": "ei",
+   "explanation": "Jaa poisti rauhoituksen laista. Rauhoitusajoista säädetään asetuksella.",
+   "voted_on": "2025-12-16",
+   "document_ref": "HE 173/2025 vp",
+   "voting_title": "Lakiehdotuksen hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laiksi metsästyslain muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+173/2025",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 18,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "KOK": {
+     "jaa": 36,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 12
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 41,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "RKP": {
+     "jaa": 8,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "SDP": {
+     "jaa": 24,
+     "ei": 14,
+     "tyhja": 1,
+     "poissa": 4
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 8,
+   "topic": "Eläimet",
+   "statement": "Porsaiden leikkaamalla tehtävä kastraatio pitää sallia myös vuoden 2035 jälkeen.",
+   "voting_id": "2026-63-19",
+   "agree_side": "jaa",
+   "explanation": "Jaa kumosi jo säädetyn kiellon.",
+   "voted_on": "2026-06-10",
+   "document_ref": "HE 32/2026 vp",
+   "voting_title": "1. lakiehdotuksen hyväksyminen JAA, hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laeiksi eläinten hyvinvoinnista annetun lain ja eläinten lääkitsemisestä annetun lain 17 §:n muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+32/2026",
+   "votes": {
+    "KD": {
+     "jaa": 4,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 21,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KOK": {
+     "jaa": 40,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 34,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 10
+    },
+    "RKP": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 38,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 9,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 9,
+   "topic": "Luonto",
+   "statement": "Valkoposkihanhia ja merimetsoja pitää saada ampua vahinkojen estämiseksi suoraan lain nojalla.",
+   "voting_id": "2026-71-18",
+   "agree_side": "jaa",
+   "explanation": "Jaa salli metsästyksen esimerkiksi pelloilla ja kalanpyydysten lähellä. Muuten lajit ovat rauhoitettuja.",
+   "voted_on": "2026-06-23",
+   "document_ref": "HE 108/2026 vp",
+   "voting_title": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laeiksi metsästyslain sekä rauhoitettujen eläinten aiheuttamien vahinkojen ennalta ehkäisemisestä ja korvaamisesta annetun lain 4 §:n muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+108/2026",
+   "votes": {
+    "KD": {
+     "jaa": 4,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 21,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "KOK": {
+     "jaa": 45,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 39,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "RKP": {
+     "jaa": 10,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "SDP": {
+     "jaa": 28,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 15
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 13,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  },
+  {
+   "number": 10,
+   "topic": "Eläimet",
+   "statement": "Kissojen pitäminen vapaana pitää kieltää.",
+   "voting_id": "2026-92-4",
+   "agree_side": "ei",
+   "explanation": "Jaa hylkäsi kiellosta tehdyn kansalaisaloitteen, ei olisi hyväksynyt sen.",
+   "voted_on": "2026-10-02",
+   "document_ref": "KAA 3/2025 vp",
+   "voting_title": "Kansalaisaloitteen hylkääminen JAA / hyväksyminen EI",
+   "matter": "Kissojen vapaana pitäminen kiellettävä",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/KAA+3/2025",
+   "votes": {
+    "KD": {
+     "jaa": 4,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 17,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "KOK": {
+     "jaa": 44,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 38,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "RKP": {
+     "jaa": 6,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "SDP": {
+     "jaa": 38,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "VAS": {
+     "jaa": 1,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 3
+    }
+   }
+  }
+ ]
+}

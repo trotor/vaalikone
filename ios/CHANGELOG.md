@@ -2,6 +2,14 @@
 
 Versiot ovat muotoa major.minor.patch, suluissa buildinumero. Uusin on ylimpänä.
 
+## 0.3.0 (8), 28.12.2026
+
+- Kysely-välilehdellä valitaan kysely. Uusia ovat pikakysely, talous ja verot, työ ja sosiaaliturva, terveys ja hoiva, ympäristö ja liikenne, turvallisuus ja maahanmuutto sekä tuoreet äänestykset. Uusia väitteitä on 44, ja kaikki ovat luonnoksia.
+- Vastaukset säilyvät puhelimessa, kun sovellus suljetaan. Niitä ei lähetetä eikä varmuuskopioida, ja ne voi poistaa.
+- Sama väite käyttää samaa vastausta kaikissa kyselyissä. Kyselyt etenevät erikseen.
+- Tasatulos näytetään tasatuloksena, ja kuvaus kertoo, mitä puolueita kysely ei erota toisistaan.
+- Perusteluissa kerrotaan, mitä muuta samassa laissa päätettiin, kun sillä on merkitystä.
+
 ## 0.2.2 (7), 27.12.2026
 
 - Aineisto täydentyi 11 ohjelmalla: KD (maahanmuutto, yksin asuvat, liikunta, yrittäjyys), vihreät (ilmasto ja energia, luonto ja ympäristö), vasemmistoliitto (kulttuuri, koulutus ja tiede), RKP (kulttuuri) sekä kokoomuksen ja SDP:n seurakuntavaaliohjelmat 2026.

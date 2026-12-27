@@ -1,0 +1,788 @@
+{
+ "schema_version": 1,
+ "id": "sote",
+ "version": 1,
+ "title": "Terveys ja hoiva",
+ "description": "Hoitoon pääsy, vanhukset, päivystys ja päihteet. SDP ja vasemmistoliitto äänestivät näissä samalla tavalla, joten kysely ei erota niitä toisistaan.",
+ "status": "draft",
+ "updated_at": "2026-12-28",
+ "questions": [
+  {
+   "number": 1,
+   "topic": "Terveys",
+   "statement": "Sote-palvelujen ja pelastustoimen olisi pitänyt jäädä kuntien vastuulle.",
+   "voting_id": "2021-83-1",
+   "agree_side": "ei",
+   "explanation": "Jaa hyväksyi hyvinvointialueiden perustamisen.",
+   "voted_on": "2021-06-23",
+   "document_ref": "HE 241/2020 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle hyvinvointialueiden perustamista ja sosiaali- ja terveydenhuollon sekä pelastustoimen järjestämisen uudistusta koskevaksi lainsäädännöksi sekä Euroopan paikallisen itsehallinnon peruskirjan 12 ja 13 artiklan mukaisen ilmoituksen antamiseksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+241/2020",
+   "votes": {
+    "KD": {
+     "jaa": 0,
+     "ei": 5,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 30,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KOK": {
+     "jaa": 0,
+     "ei": 35,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 0,
+     "ei": 35,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "RKP": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 37,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "VAS": {
+     "jaa": 14,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VIHR": {
+     "jaa": 15,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "VKK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  },
+  {
+   "number": 2,
+   "topic": "Terveys",
+   "statement": "Abortin pitää olla mahdollinen omasta pyynnöstä 12. raskausviikon loppuun asti.",
+   "voting_id": "2022-116-1",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi OmaTahto-kansalaisaloitteen pohjalta tehdyn lain.",
+   "voted_on": "2022-10-26",
+   "document_ref": "KAA 8/2020 vp",
+   "voting_title": "Hyväksyminen/hylkääminen",
+   "matter": "OmaTahto2020 – Päivitetään Suomen aborttilaki 2020-luvulle!",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/KAA+8/2020",
+   "votes": {
+    "KD": {
+     "jaa": 0,
+     "ei": 5,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 19,
+     "ei": 4,
+     "tyhja": 1,
+     "poissa": 6
+    },
+    "KOK": {
+     "jaa": 30,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 3,
+     "ei": 31,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "RKP": {
+     "jaa": 7,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "SDP": {
+     "jaa": 31,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 9
+    },
+    "VAS": {
+     "jaa": 16,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "VIHR": {
+     "jaa": 18,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VKK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  },
+  {
+   "number": 3,
+   "topic": "Hoitoon pääsy",
+   "statement": "Kela-korvaukset yksityislääkärin määräämistä tutkimuksista ja hoidosta olisi pitänyt säilyttää.",
+   "voting_id": "2022-137-14",
+   "agree_side": "ei",
+   "explanation": "Jaa lopetti pääosan näistä korvauksista. Muun muassa psykiatria ja hammashoito jäivät korvattaviksi. Myöhemmin korvauksia on palautettu, esimerkiksi hedelmöityshoitoihin.",
+   "voted_on": "2022-12-09",
+   "document_ref": "HE 237/2022 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle sairausvakuutuslain 2 ja 3 luvun muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+237/2022",
+   "votes": {
+    "KD": {
+     "jaa": 0,
+     "ei": 5,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 26,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "KOK": {
+     "jaa": 0,
+     "ei": 31,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "PS": {
+     "jaa": 0,
+     "ei": 35,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "RKP": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 30,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 10
+    },
+    "VAS": {
+     "jaa": 15,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 18,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VKK": {
+     "jaa": 0,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    }
+   }
+  },
+  {
+   "number": 4,
+   "topic": "Vanhukset",
+   "statement": "Vanhusten ympärivuorokautiseen hoivaan piti vaatia 0,7 hoitajaa asiakasta kohti jo vuoden 2023 lopulla.",
+   "voting_id": "2023-56-24",
+   "agree_side": "ei",
+   "explanation": "Jaa lykkäsi 0,7 hoitajan vaatimusta vuoteen 2028. Siihen asti riittää 0,65.",
+   "voted_on": "2023-11-15",
+   "document_ref": "HE 54/2023 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laiksi ikääntyneen väestön toimintakyvyn tukemisesta sekä iäkkäiden sosiaali- ja terveyspalveluista annetun lain muuttamisesta annetun lain voimaantulosäännöksen muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+54/2023",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 20,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KOK": {
+     "jaa": 41,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 37,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 8
+    },
+    "RKP": {
+     "jaa": 6,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 35,
+     "tyhja": 0,
+     "poissa": 8
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 9,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VIHR": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    }
+   }
+  },
+  {
+   "number": 5,
+   "topic": "Hoitoon pääsy",
+   "statement": "Kiireettömään perusterveydenhuoltoon pitää päästä seitsemässä päivässä eikä 14 päivässä.",
+   "voting_id": "2023-64-9",
+   "agree_side": "ei",
+   "explanation": "Jaa perui kiristyksen seitsemään päivään ja piti rajan 14 päivässä.",
+   "voted_on": "2023-11-29",
+   "document_ref": "HE 55/2023 vp",
+   "voting_title": "Lakiehdotusten hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laeiksi terveydenhuoltolain muuttamisesta annetun lain 51 a §:n ja korkeakouluopiskelijoiden opiskeluterveydenhuollosta annetun lain muuttamisesta annetun lain 10 a §:n muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+55/2023",
+   "votes": {
+    "KD": {
+     "jaa": 2,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KESK": {
+     "jaa": 22,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KOK": {
+     "jaa": 42,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 42,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "RKP": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 37,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 8,
+     "tyhja": 0,
+     "poissa": 5
+    }
+   }
+  },
+  {
+   "number": 6,
+   "topic": "Terveys",
+   "statement": "Ruokakaupassa pitää saada myydä enintään 8-prosenttisia, käymällä valmistettuja juomia.",
+   "voting_id": "2024-61-3",
+   "agree_side": "jaa",
+   "explanation": "Jaa nosti rajan 5,5 prosentista 8 prosenttiin.",
+   "voted_on": "2024-06-05",
+   "document_ref": "HE 7/2024 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laiksi alkoholilain 17 ja 26 §:n muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+7/2024",
+   "votes": {
+    "KD": {
+     "jaa": 0,
+     "ei": 5,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 3,
+     "ei": 17,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KOK": {
+     "jaa": 47,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 41,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "RKP": {
+     "jaa": 8,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 37,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 2,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    }
+   }
+  },
+  {
+   "number": 7,
+   "topic": "Sairaalat",
+   "statement": "Hyvinvointialueen pitää saada itse päättää, missä sairaaloissa on ympärivuorokautinen päivystys.",
+   "voting_id": "2024-137-16",
+   "agree_side": "ei",
+   "explanation": "Jaa rajasi lailla paikkakunnat, joilla ympärivuorokautinen päivystys on mahdollinen.",
+   "voted_on": "2024-12-17",
+   "document_ref": "HE 149/2024 vp",
+   "voting_title": "Hyväksyminen/hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laiksi terveydenhuoltolain muuttamisesta sekä siihen liittyviksi laeiksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+149/2024",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 0,
+     "ei": 22,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KOK": {
+     "jaa": 45,
+     "ei": 2,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 41,
+     "ei": 3,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "RKP": {
+     "jaa": 10,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 43,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 13,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  },
+  {
+   "number": 8,
+   "topic": "Päihteet",
+   "statement": "Huumeiden käyttäjille pitää sallia valvottuja käyttötiloja.",
+   "voting_id": "2025-11-1",
+   "agree_side": "ei",
+   "explanation": "Jaa hylkäsi kansalaisaloitteen, ei olisi hyväksynyt sen.",
+   "voted_on": "2025-02-21",
+   "document_ref": "KAA 3/2023 vp",
+   "voting_title": "Mietintö JAA / Bella Forsgrénin ehdotus (vl) EI",
+   "matter": "Valvottu käyttötila huumeita käyttäville",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/KAA+3/2023",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 9,
+     "ei": 4,
+     "tyhja": 0,
+     "poissa": 9
+    },
+    "KOK": {
+     "jaa": 37,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 11
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "PS": {
+     "jaa": 39,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "RKP": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 33,
+     "tyhja": 0,
+     "poissa": 10
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 9,
+     "tyhja": 0,
+     "poissa": 4
+    }
+   }
+  },
+  {
+   "number": 9,
+   "topic": "Hoitoon pääsy",
+   "statement": "65 vuotta täyttäneen pitää päästä yksityiselle yleislääkärille terveyskeskusmaksun hinnalla.",
+   "voting_id": "2025-69-9",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi väliaikaisen kokeilun, enintään kolme käyntiä vuodessa.",
+   "voted_on": "2025-06-18",
+   "document_ref": "HE 36/2025 vp",
+   "voting_title": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laeiksi sairausvakuutuslain ja toimeentulotuesta annetun lain 7 b §:n väliaikaisesta muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+36/2025",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 0,
+     "ei": 21,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KOK": {
+     "jaa": 43,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 43,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "RKP": {
+     "jaa": 8,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 40,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 12,
+     "tyhja": 0,
+     "poissa": 1
+    }
+   }
+  },
+  {
+   "number": 10,
+   "topic": "Asiakasmaksut",
+   "statement": "Käyttämättä jätetystä ja perumatta jääneestä hoitoajasta pitää saada periä suurempi maksu.",
+   "voting_id": "2025-112-12",
+   "agree_side": "jaa",
+   "explanation": "Jaa nosti enimmäismaksun 56,70 eurosta 73,70 euroon.",
+   "voted_on": "2025-11-19",
+   "document_ref": "HE 117/2025 vp",
+   "voting_title": "Lakiehdotuksen hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laiksi sosiaali- ja terveydenhuollon asiakasmaksuista annetun lain 3 §:n muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+117/2025",
+   "votes": {
+    "KD": {
+     "jaa": 4,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 19,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KOK": {
+     "jaa": 38,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 10
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 32,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 12
+    },
+    "RKP": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 31,
+     "tyhja": 0,
+     "poissa": 12
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 9,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 3
+    }
+   }
+  },
+  {
+   "number": 11,
+   "topic": "Päihteet",
+   "statement": "Alkoholijuomia pitää saada toimittaa ostajalle kotiin.",
+   "voting_id": "2026-71-34",
+   "agree_side": "jaa",
+   "explanation": "Jaa salli luvanvaraiset kotiinkuljetukset. Samassa laissa selkeytettiin ulkomaista etämyyntiä ja sallittiin väkevien juomien verkkomarkkinointi.",
+   "voted_on": "2026-06-23",
+   "document_ref": "HE 131/2025 vp",
+   "voting_title": "Lakiehdotuksen hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle laiksi alkoholilain muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+131/2025",
+   "votes": {
+    "KD": {
+     "jaa": 0,
+     "ei": 4,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 0,
+     "ei": 21,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "KOK": {
+     "jaa": 45,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 39,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "RKP": {
+     "jaa": 10,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 30,
+     "tyhja": 0,
+     "poissa": 13
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 2,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  }
+ ]
+}

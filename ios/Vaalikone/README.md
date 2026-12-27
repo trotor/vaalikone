@@ -9,7 +9,7 @@ Kotinäytön nimi on Louhi. Bundle id on `fi.inetor.vaalikone`. Kehittäjätiimi
 | Tutki | Lupaus ja äänestys, aihe ajassa, ketkä äänestävät samoin, rivit hajosivat, hallitus ja oppositio |
 | Haku | Dokumenttihaku, rajaus puolueen ja tyypin mukaan, lukunäkymä ja lähdelinkki |
 | Puolueet | Puolueen dokumentit, 2–3 puolueen vertailu aiheesta |
-| Kysely | Väitteet palvelimelta (`Kyselylahde`), vertailu puolueiden äänestyksiin. Vastauksia ei tallenneta eikä lähetetä |
+| Kysely | Kyselyn valinta, väitteet mukana ja palvelimelta (`Kyselylahde`), vertailu puolueiden äänestyksiin. Vastaukset vain puhelimessa (`Vastausvarasto`) |
 | Äänestykset | Haku otsikoista tai tunnuksella (HE 113/2025), tulos ja ryhmien äänet |
 
 ## Aineisto
@@ -51,9 +51,18 @@ sanoista viimeinen kirjain pois ja etuliitehaku, kaikki sanat vaaditaan, (2) sam
 `search_terms`-katkaisulla, (3) portaan 1 sanoista riittää yksi. Kolmatta ei käytetä laskelmissa. Käytetty
 ehto näkyy aina näkymässä.
 
-Mukana tuleva kysely `Resources/puoluekysely.json` on palvelimen kyselytiedosto äänestystietoineen:
-`vaalikone-mcp-http check-kysely puoluekysely.json --json`. Sitä käytetään, jos palvelinta ei tavoiteta eikä
-välimuistissa ole aiemmin haettua.
+### Kyselyt
+
+Väitteet ovat tiedostoissa `ios/kyselyt/<tunnus>.json`, samassa muodossa kuin palvelimella. `python scripts/kyselyt_sovellukseen.py`
+lisää äänet sovelluskannasta ja kirjoittaa sovelluksen mukana tulevat tiedostot `Resources/`-kansioon. Aja se, kun
+väitteet tai kanta muuttuvat (`--check` vain tarkistaa).
+
+- Nosta `version`, kun muutat kyselyä: sovellus käyttää mukana tulevasta, haetusta ja välimuistissa olevasta uusinta.
+- Sovellus hakee palvelimelta puoluekyselyn ja kaikki muut, jotka palvelin luettelee (`available`). Kyselyt, joita
+  palvelin ei tunne, toimivat mukana tulevina.
+- Sama äänestys on kaikissa kyselyissä sanasta sanaan sama väite, koska vastaus on yhteinen.
+- Vastaukset ovat tiedostossa `Application Support/Vastaukset/vastaukset.json`. Kansio on suljettu pois varmuuskopiosta.
+- Testi `puolueLöytyyOmillaVastauksillaan` vaatii, että puolue on omilla äänillään lähin tai tasatuloksessa.
 
 ## Versiot
 
@@ -80,5 +89,5 @@ VAALIKONE_KANTA=$PWD/vaalikone-app.db swift test --package-path ios/Vaalikone/Va
 Testikanta luodaan ajon aikana `app_db.py`:n skeemasta, joten testit huomaavat rakenteen muutokset.
 
 Kehitysversion voi avata suoraan näkymään: `-valilehti louhi|haku|puolueet|aanestykset|kysely`,
-`-louhi aihe|parit|hajonta|rintamat|lupaus`, `-kysely ydinvoima`, `-vertaa SDP,KOK`, `-valilehti kysely -vastaa 20`,
+`-louhi aihe|parit|hajonta|rintamat|lupaus`, `-kysely ydinvoima`, `-vertaa SDP,KOK`, `-valilehti kysely -sarja talous -vastaa 12`,
 `-palvelin http://localhost:8004/mcp`.
