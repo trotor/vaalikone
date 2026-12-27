@@ -2,6 +2,7 @@
 
 Äänestysdokumenttien ja puheenvuorojen `sources.url` on yksilöivä tunniste
 (api.eduskunta.fi/...), ei sivu. Käyttäjälle näytetään eduskunnan asia- tai pöytäkirjasivu.
+Vanhat /FI/vaski/-osoitteet antavat 404:n (tarkistettu 27.12.2026).
 """
 
 import re
@@ -16,8 +17,7 @@ def matter_url(document_ref: str | None) -> str | None:
     m = re.match(r"^([A-ZÄÖ]+) (\d+)/(\d{4})", document_ref or "")
     if not m:
         return None
-    return ("https://www.eduskunta.fi/FI/vaski/KasittelytiedotValtiopaivaasia/Sivut/"
-            f"{m[1]}_{m[2]}+{m[3]}.aspx")
+    return f"https://www.eduskunta.fi/valtiopaivaasiat/{m[1]}+{m[2]}/{m[3]}"
 
 
 def public_url(url: str | None) -> str | None:
@@ -25,5 +25,5 @@ def public_url(url: str | None) -> str | None:
     if m := _MATTER.match(plain):
         return matter_url(f"{m[1]} {m[2]}/{m[3]}")
     if m := _SPEECH.match(plain):  # puheenvuoron täysistunnon pöytäkirja
-        return f"https://www.eduskunta.fi/FI/vaski/Poytakirja/Documents/PTK_{m[1]}+{m[2]}.pdf"
+        return f"https://www.eduskunta.fi/valtiopaivaasiakirjat/PTK+{m[1]}/{m[2]}"
     return url

@@ -67,7 +67,7 @@ def test_exports_only_political_documents_with_year(app_db):
     rows = app_db.execute("SELECT title, party, type, year, url FROM documents ORDER BY year")
     assert rows.fetchall() == [
         ("Ryhmäpuheenvuoro", "SDP", "puheenvuoro", 2021,
-         "https://www.eduskunta.fi/FI/vaski/Poytakirja/Documents/PTK_105+2021.pdf"),
+         "https://www.eduskunta.fi/valtiopaivaasiakirjat/PTK+105/2021"),
         ("Vaihtoehtobudjetti 2026", "SDP", "varjobudjetti", 2026, "https://example.org/o.pdf"),
         ("Vaaliohjelma", "SDP", "vaaliohjelma", 2027, "https://example.org/o.pdf"),
     ]

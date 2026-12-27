@@ -98,11 +98,11 @@ def test_missing_database_tells_how_to_install(tmp_path, monkeypatch):
 def test_source_links_open_in_browser():
     from vaalikone.query.links import public_url
 
-    base = "https://www.eduskunta.fi/FI/vaski"
+    base = "https://www.eduskunta.fi"
     assert public_url("https://api.eduskunta.fi/aanestykset/HE%20315%2F2022%20vp/ec67") == (
-        f"{base}/KasittelytiedotValtiopaivaasia/Sivut/HE_315+2022.aspx")
+        f"{base}/valtiopaivaasiat/HE+315/2022")
     assert public_url("https://api.eduskunta.fi/puheenvuoro/PUH 16/2026/6/1/2") == (
-        f"{base}/Poytakirja/Documents/PTK_16+2026.pdf")
+        f"{base}/valtiopaivaasiakirjat/PTK+16/2026")
     assert public_url("https://www.sdp.fi/ohjelma.pdf") == "https://www.sdp.fi/ohjelma.pdf"
     assert public_url(None) is None
 
