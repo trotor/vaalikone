@@ -199,6 +199,8 @@ struct Aanipalkki: View {
             .frame(height: korkeus)
             .accessibilityHidden(true)
         }
+        // VoiceOver lukee ryhmän ja äänet yhtenä kohtana
+        .accessibilityElement(children: .combine)
     }
 }
 
