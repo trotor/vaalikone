@@ -3,18 +3,23 @@
 Täydestä kannasta otetaan puolueet, ohjelmat, budjetit, ryhmäpuheenvuorot ja
 äänestykset ryhmäjakaumineen. Pois jäävät upotukset, edustajakohtaiset äänet,
 ehdokkaat ja vaalirahoitus (lahjoittajien nimet) sekä MUU-tyyppiset dokumentit,
-joiden joukossa on crawlerin keräämiä uutis- ja listasivuja.
+joiden joukossa on crawlerin keräämiä uutis- ja listasivuja. Samasta ohjelmasta
+otetaan vain yksi versio, vaikka lähteinä olisivat sekä verkkosivu että PDF.
 """
 
 import json
+import logging
 import re
 import sqlite3
 from contextlib import closing
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import NamedTuple
 
 from vaalikone.models.document import ContentType
 from vaalikone.query.links import public_url
+
+logger = logging.getLogger(__name__)
 
 # Kasvata, kun taulut tai sarakkeet muuttuvat: sovellus tarkistaa tämän ennen käyttöä
 SCHEMA_VERSION = 1
@@ -64,6 +69,60 @@ CREATE TABLE voting_groups (
 """
 
 _CHOICES = ("jaa", "ei", "tyhja", "poissa")
+
+# Sama ohjelma eri lähteistä. Mitattu 27.12.2026: samat ohjelmat 0,57–1,0, eri ohjelmat alle 0,3.
+# Vuodettomalta vaaditaan enemmän, jottei uudistettu ohjelma katoa edellisen tuplana.
+SAME_TEXT = 0.5
+SAME_TEXT_UNDATED = 0.85
+_HYPHENATED = re.compile(r"(?<=\w)[-\u00ad][ \t]*\n\s*(?=\w)")
+
+
+class Row(NamedTuple):
+    title: str | None
+    party: str | None
+    type: str
+    year: int | None
+    published_at: str | None
+    language: str
+    url: str | None
+    body: str
+
+
+def _phrases(body: str) -> set[tuple[str, ...]]:
+    words = re.findall(r"\w+", _HYPHENATED.sub("", body).replace("\u00ad", "").lower())
+    return {tuple(words[i:i + 5]) for i in range(len(words) - 4)}
+
+
+def _intact_words(body: str) -> int:
+    """Hakuun kelpaavat sanat: PDF:n rivinvaihdossa tavuttama sana ei löydy haulla."""
+    return len(re.findall(r"\w+", body)) - 2 * len(_HYPHENATED.findall(body))
+
+
+def drop_duplicates(rows: list[Row]) -> tuple[list[Row], list[tuple[Row, Row]]]:
+    """Jätä samasta ohjelmasta paras versio: vuosi tiedossa, sitten eniten ehjiä sanoja.
+
+    Palauttaa säilyvät rivit alkuperäisessä järjestyksessä ja parit (pudotettu, säilytetty).
+    Puheenvuorot ja puolueettomat asiakirjat säilyvät aina, samoin eri vuosien ohjelmat.
+    """
+    kept: dict[tuple, list[tuple[Row, set]]] = {}
+    dropped: list[tuple[Row, Row]] = []
+    for row in sorted(rows, key=lambda r: (r.year is None, -_intact_words(r.body))):
+        if row.party is None or row.type == ContentType.PUHEENVUORO.value:
+            continue
+        phrases = _phrases(row.body)
+        others = kept.setdefault((row.party, row.type), [])
+        for other, other_phrases in others:
+            if row.year is not None and row.year != other.year:
+                continue
+            limit = SAME_TEXT if row.year is not None else SAME_TEXT_UNDATED
+            union = len(phrases | other_phrases)
+            if union and len(phrases & other_phrases) / union >= limit:
+                dropped.append((row, other))
+                break
+        else:
+            others.append((row, phrases))
+    gone = {id(row) for row, _ in dropped}
+    return [row for row in rows if id(row) not in gone], dropped
 
 
 def _year(metadata: str | None, published_at: str | None, title: str | None) -> int | None:
@@ -115,14 +174,18 @@ def _copy(src: sqlite3.Connection, out: sqlite3.Connection) -> dict[str, int]:
             ORDER BY d.id""",
         [t.name for t in DOCUMENT_TYPES],
     )
+    rows, dropped = drop_duplicates([
+        Row(title, party, ContentType[kind].value, _year(meta, published, title),
+            published and published[:10], language, public_url(url), body)
+        for title, party, kind, meta, published, language, url, body in documents
+    ])
+    for row, other in dropped:
+        logger.warning("Tupla pois: %s %s (%s). Jää: %s (%s)",
+                       row.party, row.title, row.url, other.title, other.url)
     out.executemany(
         """INSERT INTO documents (title, party, type, year, published_at, language, url, body)
            VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
-        (
-            (title, party, ContentType[kind].value, _year(meta, published, title),
-             published and published[:10], language, public_url(url), body)
-            for title, party, kind, meta, published, language, url, body in documents
-        ),
+        rows,
     )
 
     votings = src.execute(

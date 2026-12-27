@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from vaalikone.cli.main import cli
 from vaalikone.db.engine import create_db_engine
-from vaalikone.export.app_db import SCHEMA_VERSION, export_app_db
+from vaalikone.export.app_db import SCHEMA_VERSION, Row, drop_duplicates, export_app_db
 from vaalikone.models import Base
 from vaalikone.models.document import ContentType, Document
 from vaalikone.models.party import Party
@@ -117,3 +117,45 @@ def test_cli_refuses_to_overwrite_source(source_db):
     )
     assert result.exit_code == 1
     assert "sama tiedosto" in result.output
+
+
+TEXT = " ".join(f"sana{i}" for i in range(200))
+
+
+def row(title, body=TEXT, year=2023, party="SDP", kind="vaaliohjelma"):
+    return Row(title, party, kind, year, None, "fi", f"https://example.org/{title}", body)
+
+
+def kept(*rows):
+    return [r.title for r in drop_duplicates(list(rows))[0]]
+
+
+def test_same_programme_from_two_sources_is_kept_once():
+    pdf = row("pdf", TEXT.replace("sana50 ", "sa-\nna50 ").replace("sana90 ", "sa\u00ad\nna90 "))
+    web = row("web")
+    assert drop_duplicates([pdf, web]) == ([web], [(pdf, web)])
+    assert kept(row("lyhyt"), row("pitkä", TEXT + " lisäksi johdanto")) == ["pitkä"]
+
+
+def test_undated_copy_gives_way_to_dated():
+    assert kept(row("vuodeton", TEXT + " rekisteri", year=None), row("2023")) == ["2023"]
+    assert kept(row("a", year=None), row("b", year=None)) == ["a"]
+
+
+def test_different_documents_are_kept():
+    # Samat vakiokappaleet, mutta puolet tekstistä eri
+    other = " ".join([*TEXT.split()[:100], *(f"muu{i}" for i in range(100))])
+    # Uudistettu ohjelma: vuodeton ei saa kadota, vaikka valtaosa tekstistä on samaa
+    revised = " ".join([*TEXT.split()[:150], *(f"muu{i}" for i in range(20))])
+    for a, b in [
+        (row("a"), row("b", other)),
+        (row("a"), row("b", year=2019)),
+        (row("a"), row("b", party="KOK")),
+        (row("a"), row("b", kind="puolueohjelma")),
+        (row("a", kind="puheenvuoro"), row("b", kind="puheenvuoro")),
+        (row("a", party=None), row("b", party=None)),
+        (row("a"), row("b", revised, year=None)),
+        (row("a", "lyhyt"), row("b", "lyhyt")),
+    ]:
+        assert kept(a, b) == ["a", "b"]
+    assert kept(row("a"), row("b", revised)) == ["a"]
