@@ -305,7 +305,7 @@ struct TietojaNakyma: View {
         NavigationStack {
             List {
                 Section("Mikä tämä on") {
-                    Text("Kokeiluversio, jolla voit louhia suomalaista poliittista aineistoa: puolueiden ohjelmia, vaihtoehtobudjetteja, ryhmäpuheenvuoroja ja eduskunnan äänestyksiä.")
+                    Text("Louhi Vaalikone on kokeiluversio, jolla voit louhia suomalaista poliittista aineistoa: puolueiden ohjelmia, vaihtoehtobudjetteja, ryhmäpuheenvuoroja ja eduskunnan äänestyksiä.")
                     Text("Sovellus ei anna äänestyssuositusta eikä arvioi puolueita. Se näyttää lähteet ja laskelmia niistä. Tulkinta jää sinulle.")
                         .fontWeight(.semibold)
                 }

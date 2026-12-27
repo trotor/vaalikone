@@ -1,12 +1,12 @@
-# Vaalikone, iOS
+# Louhi Vaalikone, iOS
 
 Natiivi SwiftUI-sovellus, jolla vaalikoneen aineistoa louhitaan puhelimessa ilman verkkoa. Ei ulkoisia
 riippuvuuksia eikä kielimallia. Vain Kysely käyttää verkkoa: se hakee väitteet julkisesta MCP-palvelusta. Sovellus ei anna äänestyssuositusta.
-Bundle id on `fi.inetor.vaalikone`. Kehittäjätiimi annetaan komennossa (`DEVELOPMENT_TEAM=…`), ei repossa.
+Kotinäytön nimi on Louhi. Bundle id on `fi.inetor.vaalikone`. Kehittäjätiimi annetaan komennossa (`DEVELOPMENT_TEAM=…`), ei repossa.
 
 | Välilehti | Sisältö |
 |---|---|
-| Louhi | Aihe ajassa, ketkä äänestävät samoin, rivit hajosivat |
+| Tutki | Aihe ajassa, ketkä äänestävät samoin, rivit hajosivat |
 | Haku | Dokumenttihaku, rajaus puolueen ja tyypin mukaan, lukunäkymä ja lähdelinkki |
 | Puolueet | Puolueen dokumentit, 2–3 puolueen vertailu aiheesta |
 | Kysely | Väitteet palvelimelta (`Kyselylahde`), vertailu puolueiden äänestyksiin. Vastauksia ei tallenneta eikä lähetetä |

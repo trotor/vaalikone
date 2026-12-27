@@ -20,7 +20,7 @@ struct LouhiNakyma: View {
                     AineistonPaiva()
                 }
             }
-            .navigationTitle("Louhi")
+            .navigationTitle("Tutki")
             .navigationDestination(for: Kohde.self) { kohde in
                 switch kohde {
                 case .aihe: AiheNakyma()

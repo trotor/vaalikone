@@ -31,7 +31,7 @@ struct JuuriNakyma: View {
     var body: some View {
         TabView(selection: $valilehti) {
             LouhiNakyma()
-                .tabItem { Label("Louhi", systemImage: "chart.bar.xaxis") }
+                .tabItem { Label("Tutki", systemImage: "chart.bar.xaxis") }
                 .tag("louhi")
             HakuNakyma()
                 .tabItem { Label("Haku", systemImage: "magnifyingglass") }
