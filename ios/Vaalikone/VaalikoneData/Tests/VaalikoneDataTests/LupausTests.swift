@@ -99,6 +99,16 @@ struct LupausTests {
         #expect(tyhja.count == 1 && tyhja[0].teemaohjelma && tyhja[0].otteet.isEmpty)
     }
 
+    @Test func julkaisukuukausiOsoitteestaTaiTekstinLopusta() {
+        func ohjelma(_ url: String) -> Dokumentti {
+            Dokumentti(id: 1, otsikko: "Koulu", puolue: "AAA", tyyppi: "puolueohjelma", vuosi: 2023, julkaistu: nil, lahde: URL(string: url))
+        }
+        #expect(ohjelma("https://x.fi/1503").onAlkuvuodelta("Virheet on myönnettävä.\nHelmikuu 2023\n"))
+        #expect(ohjelma("https://x.fi/2023/02/a.pdf").onAlkuvuodelta(""))
+        #expect(!ohjelma("https://x.fi/2023/09/a.pdf").onAlkuvuodelta("Helmikuu 2022"))
+        #expect(!ohjelma("https://x.fi/1503").onAlkuvuodelta("Helmikuu 2023 oli kylmä."))
+    }
+
     @Test func toinenVersioIlmanOsumaaJääPois() async throws {
         let kaksi = try Kanta(url: Testikanta.luo(lisaa: """
             INSERT INTO documents (title, party, type, year, language, body) VALUES

@@ -266,7 +266,7 @@ public actor Kanta {
     ///
     /// Jos puolueella ei ole yleistä vaaliohjelmaa, mukaan tulevat vaalien alla julkaistut teemaohjelmat:
     /// vaalivuoden "…poliittinen ohjelma", edellisvuoden puolueohjelmat ja vaalivuoden puolueohjelmat, joiden
-    /// lähdeosoite näyttää julkaisun tammi–maaliskuulle. Sääntö on kaikille puolueille sama.
+    /// lähdeosoite tai tekstin lopun päiväys näyttää julkaisun tammi–maaliskuulle. Sääntö on kaikille puolueille sama.
     public func lupaukset(_ puolue: String, ehto: Hakuehto, kausi: Vaalikausi,
                           muutOhjelmat: Bool = false) throws -> [Ohjelmakohdat] {
         var nahdyt = Set<String>()
@@ -274,12 +274,14 @@ public actor Kanta {
             SELECT \(Self.dokumenttisarakkeet), d.body FROM documents d
             WHERE d.party = ? AND ((d.type = 'vaaliohjelma' AND d.year = ?)
                 \(muutOhjelmat ? "OR (d.type = 'puolueohjelma' AND d.year < ? AND d.year >= ? - 4)" : "")
-                OR (d.type = 'puolueohjelma' AND (d.year = ? - 1 OR (d.year = ? AND d.url GLOB '*/' || d.year || '/0[1-3]/*'))))
+                OR (d.type = 'puolueohjelma' AND d.year IN (? - 1, ?)))
             ORDER BY d.type DESC, d.year DESC, d.language != 'fi', length(d.body) DESC, d.id
             """, [.teksti(puolue), .luku(kausi.vaalivuosi)]
                 + (muutOhjelmat ? [.luku(kausi.vaalivuosi), .luku(kausi.vaalivuosi)] : [])
                 + [.luku(kausi.vaalivuosi), .luku(kausi.vaalivuosi)]) {
             (Self.dokumentti($0), $0.teksti(7) ?? "")
+        }.filter { dokumentti, teksti in
+            dokumentti.onVaaliohjelma || dokumentti.vuosi != kausi.vaalivuosi || dokumentti.onAlkuvuodelta(teksti)
         }
         let onYleinen = rivit.contains { $0.0.onVaaliohjelma && !$0.0.onTeemaohjelma }
         let kaikki = rivit.filter { dokumentti, _ in
@@ -470,4 +472,14 @@ extension Dokumentti {
 
     /// Nimi kertoo yhden aihealueen, esimerkiksi "Talouspoliittinen ohjelma". "Poliittinen ohjelma" on yleinen.
     var onTeemaohjelma: Bool { otsikko.lowercased().contains(/[a-zåäö]poliittinen ohjelma/) }
+
+    /// Julkaistu ennen kevään vaaleja: osoitteessa on ".../2023/02/..." tai teksti päättyy "Helmikuu 2023".
+    func onAlkuvuodelta(_ teksti: String) -> Bool {
+        guard let vuosi else { return false }
+        if let osoite = lahde?.absoluteString, ["01", "02", "03"].contains(where: { osoite.contains("/\(vuosi)/\($0)/") }) {
+            return true
+        }
+        let loppu = teksti.suffix(60).lowercased().trimmingCharacters(in: .whitespacesAndNewlines)
+        return ["tammikuu", "helmikuu", "maaliskuu"].contains { loppu.hasSuffix("\($0) \(vuosi)") }
+    }
 }
