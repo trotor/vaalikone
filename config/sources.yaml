@@ -23,16 +23,13 @@ sources:
     type: pdf
     url: "https://www.kokoomus.fi/wp-content/uploads/2026/06/Tavoiteohjelma-HYVAKSYTTY.pdf"
     title: "Kokoomuksen tavoiteohjelma 2026 (periaateohjelma)"
+  # PS: tietoa-meista/puolueohjelma/ on pelkkä ohjelmaluettelo, ohjelmat ovat omina riveinään
   - party: PS
-    kind: vaaliohjelma
-    type: web
-    url: "https://www.perussuomalaiset.fi/tietoa-meista/puolueohjelma/"
-    title: "Perussuomalaisten puolueohjelma"
-  - party: PS
-    kind: vaaliohjelma
+    kind: puolueohjelma
     type: pdf
     url: "https://www.perussuomalaiset.fi/wp-content/uploads/2023/01/TalousOhjelmaIso_final-01_2023.pdf"
     title: "Perussuomalaisten talouspoliittinen ohjelma 2023"
+    year: 2023
   - party: KESK
     kind: vaaliohjelma
     type: pdf
@@ -64,11 +61,7 @@ sources:
     url: "https://sfp.fi/wp-content/uploads/2024/01/RKP-Vaaliohjelma-2023.pdf"
     title: "RKP:s valprogram 2023"
     language: sv
-  - party: KD
-    kind: vaaliohjelma
-    type: web
-    url: "https://www.kd.fi/tutustu/ohjelmat/eduskuntavaaliohjelma-2023/"
-    title: "KD:n eduskuntavaaliohjelma 2023"
+  # KD 2023: puolueen sivu on laskeutumissivu, koko ohjelma tulee Pohtivasta (KD/1471)
   - party: LIIK
     kind: puolueohjelma
     type: web

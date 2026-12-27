@@ -172,6 +172,8 @@ def _content(report: Report, config: dict, docs: list[dict],
     accepted = {row["osoite"]: row["perustelu"] for row in config.get("hyvaksytyt", [])}
     small_ok = {row["asiakirja"] for row in config["aineisto"] if row.get("vahintaan")}
     urls = {doc["url"] for doc in docs}
+    expected = {row.get("asiakirja") for row in config["aineisto"]}
+    parties = {row["puolue"] for row in config["aineisto"]}
     report.errors += [f"Hyväksytty poikkeus on turha, asiakirjaa ei ole: {url}"
                       for url in accepted if url not in urls]
     undated, texts = [], defaultdict(list)
@@ -187,6 +189,10 @@ def _content(report: Report, config: dict, docs: list[dict],
                 faults.append("puolue puuttuu")
             if doc["kind"] == ContentType.VARJOBUDJETTI.name and not doc["budget_year"]:
                 faults.append("budjettivuosi puuttuu")
+            # Teemaohjelma tai luettelosivu väärällä lajilla näkyisi sovelluksessa vaaliohjelmana
+            if (doc["kind"] == ContentType.VAALIOHJELMA.name and doc["party"] in parties
+                    and doc["url"] not in expected):
+                faults.append("vaaliohjelma, jota ei ole odotuksissa")
             if doc["year"] is None:
                 undated.append(doc)
             texts[doc["party"], doc["body"]].append(doc)
@@ -196,6 +202,14 @@ def _content(report: Report, config: dict, docs: list[dict],
             report.errors += [f"{fault}: {_name(doc)}" for fault in faults]
         if doc["kind"] in KINDS and not doc["embedded"]:
             report.errors.append(f"ei merkityshaussa (aja ingest embed): {_name(doc)}")
+
+    missing = main.execute(
+        """SELECT count(*) FROM documents d WHERE content_type IN ('PUHEENVUORO', 'AANESTYS')
+           AND trim(coalesce(content_text, '')) != ''
+           AND NOT EXISTS (SELECT 1 FROM embeddings e WHERE e.document_id = d.id)""").fetchone()[0]
+    if missing:
+        report.errors.append(
+            f"ei merkityshaussa (aja ingest embed): {missing} äänestystä tai puheenvuoroa")
 
     report.errors += [f"sama teksti kahdesti: {' ja '.join(map(_name, same))}"
                       for (_, body), same in texts.items() if body and len(same) > 1]

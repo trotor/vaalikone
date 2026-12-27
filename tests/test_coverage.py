@@ -106,6 +106,20 @@ def test_content_faults(dbs):
                for error in run(dbs, row(), ("UPDATE sources SET url = NULL",)).errors)
 
 
+def test_unlisted_election_programme(dbs):
+    config = row(asiakirja="https://example.org/muu.pdf")
+    report = run(dbs, config, ("UPDATE documents SET content_type = 'VAALIOHJELMA'",))
+    assert any("ei ole odotuksissa: SDP" in error for error in report.errors)
+
+
+def test_speech_without_embedding(dbs):
+    speech = ("INSERT INTO documents (id, title, party_id, source_id, content_type, content_text, "
+              "language) SELECT 'p', 'Puhe', party_id, source_id, 'PUHEENVUORO', 'Arvoisa', "
+              "language FROM documents",)
+    assert any("1 äänestystä tai puheenvuoroa" in error
+               for error in run(dbs, row(), speech).errors)
+
+
 def test_same_text_twice(dbs):
     copy = ("INSERT INTO documents (id, title, party_id, source_id, content_type, content_text, "
             "language, metadata) SELECT 'b', title, party_id, source_id, content_type, "
