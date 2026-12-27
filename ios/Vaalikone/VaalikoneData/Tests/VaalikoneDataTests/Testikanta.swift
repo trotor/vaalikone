@@ -15,7 +15,7 @@ enum Testikanta {
         ("AAA", 2025, "Eläkkeet."),
     ]
 
-    static func luo(versio: String = "2") throws -> URL {
+    static func luo(versio: String = "2", lisaa: String = "") throws -> URL {
         let juuri = URL(filePath: #filePath).deletingLastPathComponent()
             .appending(path: "../../../../../src/vaalikone/export/app_db.py").standardizedFileURL
         let viejä = try String(contentsOf: juuri, encoding: .utf8)
@@ -50,7 +50,7 @@ enum Testikanta {
         for (id, aika, vaihe, asia, ryhmat) in aanestykset {
             sql += "INSERT INTO votings VALUES (\(id), 't\(id)', '\(aika)', 'Mietintö JAA / Ehdotus EI', "
                 + "'\(asia)', '\(vaihe)', 'HE \(id)/2024 vp', \(ryhmat.map(\.0).reduce(0, +)), "
-                + "\(ryhmat.map(\.1).reduce(0, +)), 0, 0);"
+                + "\(ryhmat.map(\.1).reduce(0, +)), 0, 0, 1);"
             for (puolue, r) in zip(["AAA", "BBB", "CCC"], ryhmat) {
                 sql += "INSERT INTO voting_groups VALUES (\(id), '\(puolue.lowercased())', NULL, '\(puolue)', "
                     + "\(r.0), \(r.1), 1, 2);"
@@ -61,6 +61,7 @@ enum Testikanta {
             INSERT INTO government_parties VALUES ('2019-06-07', '2023-06-20', 'AAA'), ('2019-06-07', '2023-06-20', 'BBB'),
                 ('2023-06-20', '9999', 'AAA'), ('2023-06-20', '9999', 'CCC');
             INSERT INTO voting_groups VALUES (5, 'zz', 'Ryhmä Z', NULL, 1, 1, 0, 0);
+            \(lisaa)
             INSERT INTO documents_fts(documents_fts) VALUES ('rebuild');
             INSERT INTO votings_fts(votings_fts) VALUES ('rebuild');
             """

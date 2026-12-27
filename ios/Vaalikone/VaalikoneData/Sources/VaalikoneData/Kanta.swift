@@ -202,7 +202,7 @@ public actor Kanta {
                 SELECT \(Self.aanestyssarakkeet), a.jaa, a.ei, a.tyhja, a.poissa, b.jaa, b.ei, b.tyhja, b.poissa
                 \(mista) ORDER BY v.voted_at DESC, v.id DESC LIMIT ?
                 """, kaikki + [.luku(raja)]) {
-                Erimielisyys(aanestys: Self.aanestys($0), a: Self.aanet($0, 11), b: Self.aanet($0, 15))
+                Erimielisyys(aanestys: Self.aanestys($0), a: Self.aanet($0, 12), b: Self.aanet($0, 16))
             })
     }
 
@@ -224,7 +224,7 @@ public actor Kanta {
                 ORDER BY min(g.jaa, g.ei) DESC, 1.0 * min(g.jaa, g.ei) / (g.jaa + g.ei) DESC,
                          v.voted_at DESC, v.id DESC LIMIT ?
                 """, kaikki + [.luku(raja)]) {
-                Hajonta(aanestys: Self.aanestys($0), puolue: $0.teksti(15) ?? "", aanet: Self.aanet($0, 11))
+                Hajonta(aanestys: Self.aanestys($0), puolue: $0.teksti(16) ?? "", aanet: Self.aanet($0, 12))
             })
     }
 
@@ -253,9 +253,66 @@ public actor Kanta {
                     group_concat(iif(\(omalla) AND g.ei > g.jaa, g.party, NULL))
                 \(mista) ORDER BY v.voted_at DESC, v.id DESC LIMIT ?
                 """, arvot + [.luku(raja)]) {
-                Rintama(aanestys: Self.aanestys($0), hallitus: Self.aanet($0, 11), oppositio: Self.aanet($0, 15),
-                        jaa: Self.lista($0.teksti(19)), ei: Self.lista($0.teksti(20)))
+                Rintama(aanestys: Self.aanestys($0), hallitus: Self.aanet($0, 12), oppositio: Self.aanet($0, 16),
+                        jaa: Self.lista($0.teksti(20)), ei: Self.lista($0.teksti(21)))
             })
+    }
+
+    // MARK: - Lupaus ja äänestys
+
+    /// Puolueen ohjelmat, jotka on varmasti julkaistu ennen kauden äänestyksiä. Aineistossa on
+    /// ohjelmista vain vuosi, joten muista kuin vaaliohjelmista otetaan vaalivuotta vanhemmat.
+    /// Tyhjä lista: aineistossa ei ole ohjelmaa. Ohjelma ilman otteita: haku ei löytänyt kohtaa.
+    public func lupaukset(_ puolue: String, ehto: Hakuehto, kausi: Vaalikausi,
+                          muutOhjelmat: Bool = false) throws -> [Ohjelmakohdat] {
+        var nahdyt = Set<String>()
+        return try yhteys.rivit("""
+            SELECT \(Self.dokumenttisarakkeet), d.body FROM documents d
+            WHERE d.party = ? AND ((d.type = 'vaaliohjelma' AND d.year = ?)
+                \(muutOhjelmat ? "OR (d.type = 'puolueohjelma' AND d.year < ? AND d.year >= ? - 4)" : ""))
+            ORDER BY d.type DESC, d.year DESC, length(d.body) DESC, d.id
+            """, [.teksti(puolue), .luku(kausi.vaalivuosi)]
+                + (muutOhjelmat ? [.luku(kausi.vaalivuosi), .luku(kausi.vaalivuosi)] : [])) {
+            (Self.dokumentti($0), $0.teksti(7) ?? "")
+        }.map { dokumentti, teksti in
+            // Sama virke voi olla ohjelman kahdessa versiossa
+            let otteet = Otteet.etsi(teksti, ehto: ehto).filter { nahdyt.insert($0.map(\.teksti).joined()).inserted }
+            return Ohjelmakohdat(ohjelma: dokumentti, otteet: otteet)
+        }
+    }
+
+    /// Aiheen äänestykset ja puolueen ryhmän äänet, uusin ensin. Haku ja rajaus ovat kaikille
+    /// puolueille samat. Talousarvion kohdat jäävät pois.
+    public func aiheenAanestykset(_ puolue: String, ehto: Hakuehto, kausi: Vaalikausi) throws -> [Puolueaani] {
+        try yhteys.rivit("""
+            SELECT \(Self.aanestyssarakkeet), g.jaa, g.ei, g.tyhja, g.poissa
+            FROM votings v JOIN voting_groups g ON g.voting = v.id AND g.party = ?
+            WHERE v.voted_at >= ? AND v.voted_at < ? AND coalesce(v.stage, '') != 'Budjetin alikohta'
+                AND v.id IN (SELECT rowid FROM votings_fts WHERE votings_fts MATCH ?)
+            ORDER BY v.voted_at DESC, v.id DESC
+            """, [.teksti(puolue), .teksti(kausi.alku), .teksti(kausi.loppu), .teksti(ehto.fts)]) {
+            Puolueaani(aanestys: Self.aanestys($0), aanet: Self.aanet($0, 12))
+        }
+    }
+
+    /// Puolueet, joilla oli kaudella oma eduskuntaryhmä.
+    public func ryhmapuolueet(_ kausi: Vaalikausi) throws -> [String] {
+        try yhteys.rivit("""
+            SELECT DISTINCT g.party FROM votings v JOIN voting_groups g ON g.voting = v.id
+            WHERE v.voted_at >= ? AND v.voted_at < ? AND g.party IS NOT NULL ORDER BY g.party
+            """, [.teksti(kausi.alku), .teksti(kausi.loppu)]) { $0.teksti(0) ?? "" }
+    }
+
+    /// Vapaan haun ehdot: sama kaikille puolueille, joten porras valitaan koko aineistosta.
+    public func vapaaAihe(_ kysely: String) throws -> Aihe? {
+        let portaat = Hakusanat.portaat(kysely, myosJokin: false)
+        guard let tarkin = portaat.first,
+              let ohjelmat = try valitse(portaat, rajaukset: [.init(tyypit: [.vaaliohjelma, .puolueohjelma])])
+        else { return nil }
+        let aanestykset = try portaat.first {
+            try yhteys.luku("SELECT EXISTS (SELECT 1 FROM votings_fts WHERE votings_fts MATCH ?)", [.teksti($0.fts)]) > 0
+        }
+        return Aihe(id: "vapaa", nimi: kysely, ohjelmahaku: ohjelmat, aanestyshaku: aanestykset ?? tarkin)
     }
 
     // MARK: - Apurit
@@ -267,7 +324,7 @@ public actor Kanta {
     private static let dokumenttisarakkeet = "d.id, d.title, d.party, d.type, d.year, d.published_at, d.url"
     private static let aanestyssarakkeet = """
         v.id, v.voting_id, v.voted_at, v.title, v.item_title, v.stage, v.document_ref, \
-        v.jaa, v.ei, v.tyhja, v.poissa
+        v.jaa, v.ei, v.tyhja, v.poissa, v.has_result_page
         """
 
     private static func dokumentti(_ r: Rivi) -> Dokumentti {
@@ -282,7 +339,8 @@ public actor Kanta {
             .map { $0.trimmingCharacters(in: .whitespaces) }.joined(separator: "\n")
         return Aanestys(id: r.luku(0) ?? 0, tunnus: r.teksti(1) ?? "", aika: r.teksti(2),
                         otsikko: r.teksti(3) ?? "", asia: asia, vaihe: r.teksti(5),
-                        asiakirja: r.teksti(6), tulos: aanet(r, 7))
+                        asiakirja: r.teksti(6), tulos: aanet(r, 7),
+                        onTulossivu: r.luku(11) == 1)
     }
 
     private static func aanet(_ r: Rivi, _ i: Int32) -> Aanimaarat {

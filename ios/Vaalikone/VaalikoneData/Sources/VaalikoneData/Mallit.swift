@@ -118,15 +118,26 @@ public struct Aanestys: Sendable, Hashable, Identifiable {
     public let vaihe: String?
     public let asiakirja: String?
     public let tulos: Aanimaarat
+    /// false: eduskunnan tulossivu avaisi saman asian toisen äänestyksen.
+    public let onTulossivu: Bool
 
     public var paiva: String { Paivays.suomeksi(aika) ?? "Päivä puuttuu" }
 
     /// Tämän äänestyksen tulossivu eduskunnan sivustolla.
-    public var lahde: URL? { Self.lahde(tunnus: tunnus) }
+    public var lahde: URL? { onTulossivu ? Self.lahde(tunnus: tunnus) : nil }
+
+    /// Numero, jolla äänestys löytyy eduskunnan sivuilta: numero/istunto/vuosi.
+    public var istuntonumero: String { tunnus.split(separator: "-").reversed().joined(separator: "/") }
+
+    /// Äänestettiin koko esityksen hyväksymisestä tai hylkäämisestä.
+    public var onLopullinen: Bool {
+        let otsikko = otsikko.lowercased()
+        return otsikko.contains("hylkäämi") && !otsikko.contains("lausumaehdotu")
+    }
 
     /// Tunnus on vuosi-istunto-numero. Osoitemalli on eduskunnan linkitysohjeesta (27.12.2026):
     /// /aanestystulos/numero/istunto/vuosi.
-    public static func lahde(tunnus: String) -> URL? {
+    static func lahde(tunnus: String) -> URL? {
         guard let osat = tunnus.wholeMatch(of: /(\d{4})-(\d+)-(\d+)/) else { return nil }
         return URL(string: "https://www.eduskunta.fi/aanestystulos/\(osat.3)/\(osat.2)/\(osat.1)")
     }

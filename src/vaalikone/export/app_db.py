@@ -61,7 +61,8 @@ CREATE VIRTUAL TABLE documents_fts USING fts5(
 CREATE TABLE votings (
     id INTEGER PRIMARY KEY, voting_id TEXT NOT NULL UNIQUE, voted_at TEXT, title TEXT,
     item_title TEXT, stage TEXT, document_ref TEXT,
-    jaa INTEGER, ei INTEGER, tyhja INTEGER, poissa INTEGER
+    jaa INTEGER, ei INTEGER, tyhja INTEGER, poissa INTEGER,
+    has_result_page INTEGER NOT NULL
 );
 CREATE INDEX ix_votings_voted_at ON votings(voted_at);
 CREATE VIRTUAL TABLE votings_fts USING fts5(
@@ -217,16 +218,20 @@ def _copy(src: sqlite3.Connection, out: sqlite3.Connection) -> dict[str, int]:
 
     votings = src.execute(
         """SELECT voting_id, voted_at, title, item_title, stage, document_ref, result,
-                  group_results, government_opposition
-           FROM votings WHERE NOT cancelled ORDER BY voted_at, voting_id"""
+                  group_results, government_opposition,
+                  -- Eduskunnan tulossivu avaa väärän äänestyksen, jos samassa asiassa on
+                  -- myöhemmin mitätöity äänestys (tarkistettu selaimessa 27.12.2026)
+                  NOT EXISTS (SELECT 1 FROM votings c WHERE c.cancelled
+                              AND c.document_ref = v.document_ref AND c.voted_at > v.voted_at)
+           FROM votings v WHERE NOT cancelled ORDER BY voted_at, voting_id"""
     )
-    for number, (*columns, result, groups, sides) in enumerate(votings, start=1):
+    for number, (*columns, result, groups, sides, page) in enumerate(votings, start=1):
         totals = (json.loads(result) if result else None) or {}
         groups = (json.loads(groups) if groups else None) or {}
         _check_government(*columns[:2], groups, (json.loads(sides) if sides else None) or {})
         out.execute(
-            "INSERT INTO votings VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-            (number, *columns, *(totals.get(c) for c in _CHOICES)),
+            "INSERT INTO votings VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (number, *columns, *(totals.get(c) for c in _CHOICES), page),
         )
         out.executemany(
             "INSERT INTO voting_groups VALUES (?, ?, ?, ?, ?, ?, ?, ?)",

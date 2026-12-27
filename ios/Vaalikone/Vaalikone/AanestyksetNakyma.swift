@@ -59,7 +59,7 @@ struct AanestysNakyma: View {
                 if let asiakirja = aanestys.asiakirja { LabeledContent("Asiakirja", value: asiakirja) }
                 if let vaihe = aanestys.vaihe { LabeledContent("Käsittelyvaihe", value: vaihe) }
                 LabeledContent("Päivä", value: aanestys.paiva)
-                Eduskuntalinkki(tunnus: aanestys.tunnus)
+                Eduskuntalinkki(aanestys: aanestys)
             }
             Section {
                 if let v = aanestys.vaihtoehdot {

@@ -190,6 +190,35 @@ struct LouhintaTests {
     }
 }
 
+/// Laadun käsin tarkistus: VAALIKONE_KANTA=… VAALIKONE_VEDOS=/polku/vedos.json swift test --filter VedosTests
+@Suite(.enabled(if: ProcessInfo.processInfo.environment["VAALIKONE_VEDOS"] != nil))
+struct VedosTests {
+    @Test func kirjoita() async throws {
+        let ymparisto = ProcessInfo.processInfo.environment
+        let kanta = try Kanta(url: URL(filePath: try #require(ymparisto["VAALIKONE_KANTA"])))
+        var rivit: [[String: String]] = []
+        for aihe in try Aihelista.mukana().aiheet {
+            for kausi in Vaalikausi.allCases {
+                for puolue in ["KD", "KESK", "KOK", "LIIK", "PS", "RKP", "SDP", "VAS", "VIHR"] {
+                    let perus = ["aihe": aihe.id, "kausi": kausi.rawValue, "puolue": puolue]
+                    for o in try await kanta.lupaukset(puolue, ehto: aihe.ohjelmahaku, kausi: kausi) {
+                        rivit.append(perus.merging(["laji": "ohjelma", "teksti": o.ohjelma.otsikko]) { $1 })
+                        rivit += o.otteet.map { ote in
+                            perus.merging(["laji": "ote", "teksti": ote.map(\.teksti).joined()]) { $1 }
+                        }
+                    }
+                    guard puolue == "KD" else { continue }
+                    rivit += try await kanta.aiheenAanestykset(puolue, ehto: aihe.aanestyshaku, kausi: kausi).map { a in
+                        perus.merging(["laji": a.aanestys.onLopullinen ? "lopullinen" : "muu",
+                                       "teksti": "\(a.aanestys.otsikko) # \(a.aanestys.asia)"]) { $1 }
+                    }
+                }
+            }
+        }
+        try JSONSerialization.data(withJSONObject: rivit).write(to: URL(filePath: ymparisto["VAALIKONE_VEDOS"]!))
+    }
+}
+
 /// Nopeus oikealla kannalla: VAALIKONE_KANTA=/polku/vaalikone-app.db swift test -c release
 @Suite(.enabled(if: ProcessInfo.processInfo.environment["VAALIKONE_KANTA"] != nil), .serialized)
 struct NopeusTests {

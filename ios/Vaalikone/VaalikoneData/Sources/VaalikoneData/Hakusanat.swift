@@ -95,9 +95,16 @@ public enum Hakusanat {
     /// Kohdat, joissa sana alkaa jollakin hakusanalla (sama ehto kuin FTS5:n etuliitehaussa).
     public static func osumat(_ teksti: String, termit: [String]) -> [Range<String.Index>] {
         guard !termit.isEmpty else { return [] }
-        return sanat(teksti).filter { alue in
-            let sana = teksti[alue].lowercased().precomposedStringWithCanonicalMapping
-            return termit.contains { sana.hasPrefix($0) }
+        let alueet = sanat(teksti)
+        let sanat = alueet.map { teksti[$0].lowercased().precomposedStringWithCanonicalMapping }
+        // Usean sanan termi on fraasi: sanat peräkkäin, viimeisestä riittää alku
+        let fraasit = termit.map { $0.split(separator: " ").map(String.init) }.filter { !$0.isEmpty }
+        return alueet.indices.compactMap { i in
+            let pituudet = fraasit.filter { f in
+                i + f.count <= sanat.count && sanat[i + f.count - 1].hasPrefix(f[f.count - 1])
+                    && zip(sanat[i...], f.dropLast()).allSatisfy(==)
+            }.map(\.count)
+            return pituudet.max().map { alueet[i].lowerBound..<alueet[i + $0 - 1].upperBound }
         }
     }
 }

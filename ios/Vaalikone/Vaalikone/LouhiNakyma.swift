@@ -3,13 +3,15 @@ import SwiftUI
 import VaalikoneData
 
 struct LouhiNakyma: View {
-    private enum Kohde: String, Hashable { case aihe, parit, hajonta, rintamat }
+    private enum Kohde: String, Hashable { case aihe, parit, hajonta, rintamat, lupaus }
     @State private var polku = NavigationPath(Kaynnistys.arvo("louhi").flatMap(Kohde.init).map { [$0] } ?? [])
 
     var body: some View {
         NavigationStack(path: $polku) {
             List {
                 Section {
+                    linkki(.lupaus, "Lupaus ja äänestys", "Mitä puolue sanoi ohjelmassaan ja miten sen ryhmä äänesti samasta aiheesta",
+                           "text.quote")
                     linkki(.aihe, "Aihe ajassa", "Kuinka usein aihe on esillä ryhmäpuheenvuoroissa, vuosittain ja puolueittain",
                            "chart.bar.xaxis")
                     linkki(.parit, "Ketkä äänestävät samoin", "Kuinka usein kahden puolueen enemmistöt olivat samalla kannalla",
@@ -29,6 +31,7 @@ struct LouhiNakyma: View {
                 case .parit: ParitNakyma()
                 case .hajonta: HajontaNakyma()
                 case .rintamat: RintamatNakyma()
+                case .lupaus: LupausNakyma()
                 }
             }
             .navigationDestination(for: Puheenvuorokohde.self) { PuheenvuorotNakyma(kohde: $0) }

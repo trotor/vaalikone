@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "version": 1,
+  "topics": [
+    {
+      "id": "ydinvoima",
+      "title": "Ydinvoima",
+      "program_terms": [
+        "ydinvoim",
+        "ydinenergi",
+        "pienydin",
+        "ydinreaktor",
+        "pienreaktor"
+      ],
+      "voting_terms": [
+        "ydinenergia"
+      ]
+    },
+    {
+      "id": "ilmasto",
+      "title": "Ilmastolaki ja hiilineutraalius",
+      "program_terms": [
+        "ilmastolak",
+        "ilmastolai",
+        "hiilineutraal"
+      ],
+      "voting_terms": [
+        "ilmastolain",
+        "ilmastolaiksi"
+      ]
+    },
+    {
+      "id": "polttoainevero",
+      "title": "Polttoaineiden verotus",
+      "program_terms": [
+        "polttoainever",
+        "polttoaineen vero",
+        "polttoaineiden vero",
+        "polttoaineveroa"
+      ],
+      "voting_terms": [
+        "polttoaineiden valmisteverosta",
+        "polttoaineiden valmisteveron"
+      ]
+    },
+    {
+      "id": "tulovero",
+      "title": "Tuloverotus",
+      "program_terms": [
+        "tulovero",
+        "ansiotulovero",
+        "työn verotu",
+        "ansiotulojen vero",
+        "palkkavero"
+      ],
+      "voting_terms": [
+        "tuloverolain",
+        "tuloveroasteikosta"
+      ]
+    },
+    {
+      "id": "tyottomyysturva",
+      "title": "Työttömyysturva",
+      "program_terms": [
+        "työttömyysturva",
+        "ansiosidonnaista päiväraha",
+        "ansiosidonnaisen päiväraha",
+        "ansiopäiväraha",
+        "työttömyyskorvau",
+        "työttömyysetuu",
+        "työmarkkinatu"
+      ],
+      "voting_terms": [
+        "työttömyysturvalain",
+        "työttömyysetuu",
+        "yleistukea",
+        "yleistukilain"
+      ]
+    },
+    {
+      "id": "toimeentulotuki",
+      "title": "Toimeentulotuki",
+      "program_terms": [
+        "toimeentulotu"
+      ],
+      "voting_terms": [
+        "toimeentulotuesta"
+      ]
+    },
+    {
+      "id": "hyvinvointialueet",
+      "title": "Hyvinvointialueet",
+      "program_terms": [
+        "hyvinvointialue",
+        "sote uudistu",
+        "maakuntauudistu"
+      ],
+      "voting_terms": [
+        "hyvinvointialue"
+      ]
+    },
+    {
+      "id": "hoitajamitoitus",
+      "title": "Vanhusten hoiva ja hoitajamitoitus",
+      "program_terms": [
+        "hoitajamitoitu",
+        "hoivan henkilöstömitoitu",
+        "hoidon henkilöstömitoitu",
+        "kotihoidon henkilöstömitoitu",
+        "vanhuspalvelu",
+        "vanhustenhoidon",
+        "vanhustenhoitoon",
+        "vanhusten hoi",
+        "vanhustenhoivan henkilö",
+        "ikääntyneiden hoi",
+        "ikääntyneiden palvelu",
+        "ikäihmisten palvelu",
+        "ikäihmisten hoi",
+        "iäkkäiden palvelu",
+        "iäkkäiden hoi",
+        "ympärivuorokautisen hoi",
+        "ympärivuorokautiseen hoi",
+        "ympärivuorokautista hoi"
+      ],
+      "voting_terms": [
+        "ikääntyneen väestön"
+      ]
+    },
+    {
+      "id": "varhaiskasvatus",
+      "title": "Varhaiskasvatus",
+      "program_terms": [
+        "varhaiskasvatuksen laa",
+        "varhaiskasvatuksen ryhm",
+        "varhaiskasvatuksen henkilö",
+        "varhaiskasvatuksen maks",
+        "varhaiskasvatuksen asiakasm",
+        "varhaiskasvatuksen tulee",
+        "varhaiskasvatuksessa",
+        "varhaiskasvatukseen",
+        "varhaiskasvatusoikeu",
+        "varhaiskasvatuslak",
+        "varhaiskasvatusma",
+        "maksuton varhaiskasvatu",
+        "maksutonta varhaiskasvatu",
+        "laadukas varhaiskasvatu",
+        "päivähoitoma"
+      ],
+      "voting_terms": [
+        "varhaiskasvatu"
+      ]
+    },
+    {
+      "id": "ammatillinen",
+      "title": "Ammatillinen koulutus",
+      "program_terms": [
+        "ammatillinen koulutus",
+        "ammatillisen koulutuks",
+        "ammatillista koulutus",
+        "ammatillisessa koulutuks",
+        "ammatilliseen koulutuks",
+        "ammatillisesta koulutuks",
+        "ammattikoulu"
+      ],
+      "voting_terms": [
+        "ammatillisesta koulutuksesta",
+        "ammatillisen koulutuksen"
+      ]
+    },
+    {
+      "id": "ulkomaalaislaki",
+      "title": "Turvapaikat ja oleskeluluvat",
+      "program_terms": [
+        "turvapaik",
+        "oleskelulu",
+        "kansainvälistä suojelu",
+        "kansainvälisen suojelu"
+      ],
+      "voting_terms": [
+        "ulkomaalaislain",
+        "kansainvälistä suojelua"
+      ]
+    },
+    {
+      "id": "alkoholi",
+      "title": "Alkoholi",
+      "program_terms": [
+        "alkohol"
+      ],
+      "voting_terms": [
+        "alkoholilain",
+        "alkoholi ja alkoholijuomaverosta"
+      ]
+    }
+  ]
+}

@@ -225,11 +225,12 @@ struct Osuuspalkki: View {
 
 /// Lyhyt selitys siitä, miten näkymän luvut on laskettu.
 struct Laskutapa: View {
+    var otsikko = "Näin luku on laskettu"
     let teksti: String
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
-            Label("Näin luku on laskettu", systemImage: "function").font(.footnote.weight(.semibold))
+            Label(otsikko, systemImage: "function").font(.footnote.weight(.semibold))
             Text(teksti).font(.footnote).foregroundStyle(.secondary)
         }
         .accessibilityElement(children: .combine)
@@ -284,26 +285,15 @@ extension View {
     }
 }
 
-/// Äänestyksen tulossivu eduskunnan sivustolla, tai pelkkä tunnus, jos osoitetta ei voi muodostaa.
+/// Äänestyksen tulossivu eduskunnan sivustolla. Jos sivu avaisi väärän äänestyksen, vain numero.
 struct Eduskuntalinkki: View {
-    let tunnus: String
+    let aanestys: Aanestys
 
     var body: some View {
-        if let lahde = Aanestys.lahde(tunnus: tunnus) {
-            // Numero näkyviin: eduskunnan sivu avaa joskus saman asian viereisen äänestyksen
-            Link(destination: lahde) {
-                Label {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Avaa eduskunnan tulossivu")
-                        Text("Istunnon äänestys \(lahde.pathComponents.suffix(3).joined(separator: "/"))")
-                            .font(.caption).foregroundStyle(.secondary)
-                    }
-                } icon: {
-                    Image(systemName: "arrow.up.right.square")
-                }
-            }
+        if let lahde = aanestys.lahde {
+            Link(destination: lahde) { Label("Avaa eduskunnan tulossivu", systemImage: "arrow.up.right.square") }
         } else {
-            LabeledContent("Äänestyksen tunnus", value: tunnus)
+            LabeledContent("Eduskunnan äänestysnumero", value: aanestys.istuntonumero)
         }
     }
 }
@@ -342,7 +332,7 @@ struct TietojaNakyma: View {
                     }
                 }
                 Section("Tarkistettavuus") {
-                    Text("Jokaisesta dokumentista on linkki alkuperäiseen lähteeseen ja jokaisesta äänestyksestä eduskunnan tulossivulle. Voit siis tarkistaa itse, mihin tieto perustuu.")
+                    Text("Dokumenteista on linkki alkuperäiseen lähteeseen ja äänestyksistä eduskunnan tulossivulle, joten voit tarkistaa itse, mihin tieto perustuu. Noin joka kymmenennestä äänestyksestä näkyy vain asiakirjan tunnus ja äänestysnumero, koska eduskunnan sivu avaisi niistä väärän äänestyksen.")
                 }
                 Section("Rajoitukset") {
                     Text("Aineisto ei ole täydellinen. Kun puolueelta ei löydy osumaa, se ei tarkoita, ettei puolueella ole kantaa.")

@@ -256,7 +256,6 @@ private struct PerusteluNakyma: View {
                         Text(k.selitys).font(.footnote).foregroundStyle(.secondary)
                     }
                     Aanestyslinkki(kohta: k)
-                    Eduskuntalinkki(tunnus: k.aanestystunnus).font(.footnote)
                 }
             }
         }
@@ -283,6 +282,7 @@ private struct Aanestyslinkki: View {
         Lataus(avain: kohta.aanestystunnus) { try await $0.aanestys(tunnus: $1) } sisalto: { aanestys in
             if let aanestys {
                 NavigationLink(value: aanestys) { nimi }
+                Eduskuntalinkki(aanestys: aanestys).font(.footnote)
             } else if let lahde = kohta.lahde {
                 Link(destination: lahde) { nimi }
             } else {

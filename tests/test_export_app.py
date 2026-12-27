@@ -100,6 +100,17 @@ def test_no_personal_data_tables(app_db):
     )
 
 
+async def test_no_result_page_before_a_cancelled_voting(source_db, tmp_path):
+    with sqlite3.connect(source_db) as db:
+        db.execute("UPDATE votings SET document_ref = 'HE 1/2026 vp', voted_at = '2026-02-0'"
+                   " || substr(voting_id, -1) || ' 10:00:00'")
+    export_app_db(source_db, tmp_path / "app.db")
+    with sqlite3.connect(tmp_path / "app.db") as db:  # 2026-1-2 on mitätöity ja myöhempi
+        assert db.execute("SELECT voting_id, has_result_page FROM votings").fetchall() == [
+            ("2026-1-1", 0)
+        ]
+
+
 async def test_export_stops_when_government_list_is_outdated(source_db, tmp_path):
     with sqlite3.connect(source_db) as db:
         db.execute("""UPDATE votings SET voted_at = '2026-05-01 10:00:00',
