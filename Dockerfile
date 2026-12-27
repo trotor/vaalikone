@@ -7,7 +7,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* \
     && groupadd -r app && useradd -r -g app -d /app -s /usr/sbin/nologin app
 
-COPY pyproject.toml .
+COPY pyproject.toml LICENSE .
 COPY src/ src/
 COPY config/ config/
 COPY alembic/ alembic/

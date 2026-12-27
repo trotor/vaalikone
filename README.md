@@ -7,7 +7,7 @@ Rakennettu kevään 2027 eduskuntavaaleja varten.
 ## Ominaisuudet
 
 - **22 puoluetta** — kaikki 20 Oikeusministeriön puoluerekisterissä olevaa puoluetta + rekisteristä poistetut PIR ja FP (`config/parties.yaml`)
-- **2 639 dokumenttia** — 57 eduskuntavaaliohjelmaa, 22 eurovaaliohjelmaa, 45 kunta- ja aluevaaliohjelmaa, 129 puolue-/periaate-/erityisohjelmaa, 11 varjobudjettia, 1 421 ryhmäpuheenvuoroa, 712 äänestysdokumenttia (asia + eduskuntaryhmien kannat), hallitusohjelmat 2015–2023; kaikki embedattu (bge-m3)
+- **2 650 dokumenttia** — 57 eduskuntavaaliohjelmaa, 22 eurovaaliohjelmaa, 45 kunta- ja aluevaaliohjelmaa, 129 puolue-/periaate-/erityisohjelmaa, 11 varjobudjettia, 1 421 ryhmäpuheenvuoroa, 712 äänestysdokumenttia (asia + eduskuntaryhmien kannat), hallitusohjelmat 2015–2023; kaikki embedattu (bge-m3)
 - **Ryhmäpuheenvuorot 2019→** — eduskuntaryhmien viralliset kannat täysistunnoissa (välikysymykset, budjetit, lakiesitykset), puolue puheenvuoron hetken ryhmästä (`vaalikone ingest group-speeches`)
 - **Eduskuntavaalit 2027 -aineistot** — vaihtoehtobudjetit 2027 (SDP, VIHR, VAS, LIIK), SDP:n poliittinen ohjelma 2026, Vihreiden puolueohjelma 2027–2031, Vasemmistoliiton tavoiteohjelma 2025–2028, RKP:n puolueohjelma 2025, LIB/SML/VAPL-vaaliohjelmat 2027, KD:n ja Kokoomuksen 2026 erityisohjelmat
 - **Puoluerekisterin yleisohjelmat** — puolueiden rekisteriin toimittamat viralliset yleisohjelmat (PDF) suoraan puoluerekisteri.fi:stä (`vaalikone ingest party-register`)
@@ -20,7 +20,7 @@ Rakennettu kevään 2027 eduskuntavaaleja varten.
 - **29 950 ehdokasta kuntavaaleista 2025** — kaikki 12 vaalipiiriä, äänimäärät ja valintatieto (`vaalikone ingest candidates --election kuntavaalit --year 2025`)
 - **232 ehdokasta europarlamenttivaaleista 2024** — äänimäärät, vertausluku, valintatieto (15 valittua)
 - **Presidentinvaali 2024** — 9 ehdokasta × 2 kierrosta, koko maan äänet (valittu: Stubb)
-- **3 249 vaalirahoitusriviä** — eduskuntavaalit 2023, eurovaalit 2024, presidentinvaali 2024, kuntavaalit 2025: tukija, summa, ehdokas, puolue (vaalirahoitusvalvonta.fi; lopullinen ilmoitus korvaa ennakkoilmoituksen)
+- **3 249 vaalirahoitusriviä** — eduskuntavaalit 2023, eurovaalit 2024, presidentinvaali 2024, kuntavaalit 2025: tukija, summa, ehdokas, puolue. Yksityishenkilöiden nimet ja kotikunnat on anonymisoitu, ja jokaiselta riviltä on linkki alkuperäiseen aineistoon (vaalirahoitusvalvonta.fi; lopullinen ilmoitus korvaa ennakkoilmoituksen)
 - **Hallitusohjelmat 2015, 2019 (Rinne), 2019 (Marin), 2023 (Orpo)** — PDF:t valtioneuvostosta (ei puoluesidonnaisia)
 - **Hybrid-haku** — SQLite full-text/LIKE + semanttinen vektorihaku (sqlite-vec); PostgreSQL+pgvector valinnainen
 - **MCP-serveri** — 11 työkalua agentille: haku, dokumentin lukeminen, vertailu, äänestykset, ehdokkaat, tilastot
@@ -130,7 +130,7 @@ alembic upgrade head
 
 ### 4. Lataa valmis tietokanta (valinnainen)
 
-Jos haluat aloittaa valmiilla datalla (2 639 dokumenttia, 22 puoluetta, 6 521 äänestystä + 1,3 milj. edustajan ääntä, 32 000+ ehdokasta, 3 249 vaalirahoitusriviä):
+Jos haluat aloittaa valmiilla datalla (2 650 dokumenttia, 22 puoluetta, 6 521 äänestystä + 1,3 milj. edustajan ääntä, 32 000+ ehdokasta, 3 249 vaalirahoitusriviä):
 
 ```bash
 git lfs pull
@@ -419,6 +419,10 @@ vaalikone ingest embed --model ollama/bge-m3 --force
 
 > Huom: Eduskunnan nykyinen API (avoindata.eduskunta.fi) poistuu käytöstä vuoden 2026 lopussa.
 
+## Tekijä ja julkaisija
+
+Tekijä: Tero Rönkkö. Julkaisija: [Inetor](https://inetor.fi).
+
 ## Lisenssi
 
-MIT
+Ohjelmakoodi: [MIT](LICENSE). Lisenssi ei koske tietokannan aineistoja: ohjelmien, puheenvuorojen ja muiden lähteiden oikeudet kuuluvat niiden alkuperäisille julkaisijoille.

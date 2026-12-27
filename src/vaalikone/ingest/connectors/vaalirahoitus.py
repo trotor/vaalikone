@@ -6,6 +6,9 @@ UTF-8, puolipiste-erotin, kentät heittomerkeissä ('Tukija';'...').
 Tiedostot haetaan listaussivulta, koska URL:n ``?dl=``-versioparametri vaihtuu
 aina kun aineistoa päivitetään. ``E_VI`` = vaalirahoitusilmoitus (vaalien jälkeen),
 ``E_EI`` = ennakkoilmoitus.
+
+Yksityishenkilöiden nimiä ja kotikuntia ei tallenneta: rivillä lukee "Yksityishenkilö", ja
+``source_url`` vie alkuperäiseen aineistoon.
 """
 
 import csv
@@ -22,6 +25,9 @@ VAALIRAHOITUS_BASE = (
     "haetietoavaalirahoitusilmoituksista/tutkitietoaineistoja"
 )
 LISTING_URL = f"{VAALIRAHOITUS_BASE}.html"
+# Tukilähteen lomakekohta 2.3 = yksityishenkilöltä saatu tuki
+PRIVATE_DONOR_FORM = "2.3"
+PRIVATE_DONOR_LABEL = "Yksityishenkilö"
 FILE_LABELS = {"VI": "vaalirahoitusilmoitus", "EI": "ennakkoilmoitus"}
 
 
@@ -62,14 +68,18 @@ def parse_finance_csv(text: str, source_url: str = "") -> list[dict]:
         if not raw or all(not c.strip() for c in raw):
             continue
         row = {k: (v or "").strip() for k, v in zip(header, raw)}
+        form = row.get("Tukilahteen lomakenumerot") or None
+        private = form == PRIVATE_DONOR_FORM or bool(row.get("Tukijan sukunimi"))
         rows.append({
-            "donor_name": row.get("Tukija") or None,
+            "donor_name": PRIVATE_DONOR_LABEL if private else row.get("Tukija") or None,
             "donor_business_id": row.get("Tukijan y-tunnus/yhdistysrekisterinumero jos on") or None,
-            "donor_first_names": row.get("Tukijan etunimet") or None,
-            "donor_last_name": row.get("Tukijan sukunimi") or None,
-            "donor_municipality": row.get("Tukijan kotikunta jos on") or None,
-            "form_numbers": row.get("Tukilahteen lomakenumerot") or None,
-            "loan_name": row.get("Lainan nimi") or None,
+            "donor_first_names": None,
+            "donor_last_name": None,
+            "donor_municipality": (
+                None if private else row.get("Tukijan kotikunta jos on") or None
+            ),
+            "form_numbers": form,
+            "loan_name": None,  # vapaa teksti, jossa on myös yksityishenkilöiden nimiä
             "loan_term": row.get("Lainan takaisinmaksuaika/laina-aika") or None,
             "amount": _amount(row.get("Tuen maara", "")),
             "recipient_first_name": row.get("Tuen saajan etunimet") or None,

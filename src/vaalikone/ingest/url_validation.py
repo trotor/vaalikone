@@ -9,6 +9,9 @@ import ipaddress
 import socket
 from urllib.parse import urlparse
 
+# Uutismedian tekstejä ei saa jakaa kannassa ilman lupaa
+BLOCKED_SITES = ("yle.fi",)
+
 
 class UnsafeURLError(ValueError):
     """Raised when a URL is not safe to fetch (SSRF risk)."""
@@ -43,6 +46,9 @@ def validate_public_url(url: str, resolve_dns: bool = True) -> str:
     hostname = parsed.hostname.lower()
     if hostname in ("localhost", "localhost.localdomain") or hostname.endswith(".localhost"):
         raise UnsafeURLError("localhost is not allowed")
+
+    if any(hostname == s or hostname.endswith(f".{s}") for s in BLOCKED_SITES):
+        raise UnsafeURLError(f"{hostname}: sivuston tekstejä ei saa tallentaa kantaan")
 
     # Literal IP?
     try:
