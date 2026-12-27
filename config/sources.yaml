@@ -744,3 +744,82 @@ sources:
     url: "https://sfp.fi/fi/politiikka/paatokset-ja-poliittiset-ohjelmat/rkpn-aluevaaliohjelma-2022/"
     title: "RKP:n aluevaaliohjelma 2022"
     year: 2021
+
+  # --- Ohjelmahaun löydöt 27.12.2026, vuodet tarkistettu lähteistä ---
+  # Hyväksytty eduskuntaryhmässä 23.2.2023
+  - party: KD
+    kind: puolueohjelma
+    type: pdf
+    url: "https://www.kd.fi/app/uploads/2023/03/KD_yrittajyysohjelma_2023.pdf"
+    title: "KD:n yrittäjyysohjelma 2023"
+    year: 2023
+  # Hyväksytty puoluehallituksessa 25.10.2025, julkaistu maaliskuussa 2026
+  - party: KD
+    kind: puolueohjelma
+    type: pdf
+    url: "https://www.kd.fi/app/uploads/2026/03/maahanmuuttopoliittinen_ohjelma_2026.pdf"
+    title: "KD:n maahanmuuttopoliittinen ohjelma 2026"
+    year: 2026
+  # Hyväksytty puoluehallituksessa 25.10.2025, julkaistu maaliskuussa 2026
+  - party: KD
+    kind: puolueohjelma
+    type: pdf
+    url: "https://www.kd.fi/app/uploads/2026/03/yksinasuvien_ohjelma_2026.pdf"
+    title: "KD:n yksin asuvien ohjelma 2026"
+    year: 2026
+  # Hyväksytty puoluehallituksessa 3.6.2026
+  - party: KD
+    kind: puolueohjelma
+    type: pdf
+    url: "https://www.kd.fi/app/uploads/2026/06/LIIKUNTAPOLIITTINEN-OHJELMA-pieni.pdf"
+    title: "KD:n liikuntapoliittinen ohjelma 2026"
+    year: 2026
+  # Hyväksytty puoluehallituksessa 5.6.2026. Laji puolueohjelma, koska vaaliohjelma tarkoittaa eduskuntavaaleja
+  - party: KOK
+    kind: puolueohjelma
+    type: pdf
+    url: "https://www.kokoomus.fi/wp-content/uploads/2026/06/Kokoomuksen-seurakuntavaaliohjelma-2026.pdf"
+    title: "Kokoomuksen seurakuntavaaliohjelma 2026"
+    year: 2026
+  # Laji puolueohjelma, koska vaaliohjelma tarkoittaa eduskuntavaaleja
+  - party: SDP
+    kind: puolueohjelma
+    type: pdf
+    url: "https://www.sdp.fi/app/uploads/sites/2/2026/06/sdp_seurakuntavaaliohjelma-2026.pdf"
+    title: "SDP:n seurakuntavaaliohjelma 2026"
+    year: 2026
+  # Vuosi puolueen ohjelmaluettelosta, suomennos julkaistu 2026. Ruotsinkielinen (2025/02) on kannassa lajilla MUU eikä näy sovelluksessa
+  - party: RKP
+    kind: puolueohjelma
+    type: pdf
+    url: "https://sfp.fi/wp-content/uploads/2026/02/Kulturpolitiskt-program_FIN_LR.pdf"
+    title: "RKP:n kulttuuripoliittinen ohjelma 2024"
+    year: 2024
+  # Vuosi puolueen ohjelmaluettelosta
+  - party: VAS
+    kind: puolueohjelma
+    type: pdf
+    url: "https://vasemmisto.fi/wp-content/uploads/2026/12/kulttuuripoliittinen-ohjelma.pdf"
+    title: "Vasemmistoliiton taide- ja kulttuuripoliittinen ohjelma 2026"
+    year: 2026
+  # Hyväksytty puoluevaltuustossa 22.11.2026
+  - party: VIHR
+    kind: puolueohjelma
+    type: pdf
+    url: "https://www.vihreat.fi/wp-content/uploads/2026/12/Ilmasto-energiapoliittinen-ohjelma-2026.pdf"
+    title: "Vihreiden ilmasto- ja energiapoliittinen ohjelma 2026"
+    year: 2026
+  # Hyväksytty puoluevaltuustossa 22.11.2026
+  - party: VIHR
+    kind: puolueohjelma
+    type: pdf
+    url: "https://www.vihreat.fi/wp-content/uploads/2026/12/Luonto-ja-ymparistopoliittinen-ohjelma-2026.pdf"
+    title: "Vihreiden luonto- ja ympäristöpoliittinen ohjelma 2026"
+    year: 2026
+  # Julkaistu 29.11.2018 (puolueen oma uutinen, samat toimenpiteet kuin PDF:ssä), tiedosto viety sivuille uudelleen 2026
+  - party: VAS
+    kind: puolueohjelma
+    type: pdf
+    url: "https://vasemmisto.fi/wp-content/uploads/2026/12/Vas-koulutuspoliittinen-ohjelma.pdf"
+    title: "Vasemmistoliiton koulutus- ja tiedepoliittinen ohjelma 2018"
+    year: 2018

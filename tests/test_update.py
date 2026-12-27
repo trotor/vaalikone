@@ -30,6 +30,7 @@ def test_sitemap_index_and_pages():
     ("https://x.fi/vaihtoehtobudjetti2028.pdf", "varjobudjetti", "2028"),
     ("https://x.fi/eu-vaaliohjelma/", "eurovaaliohjelma", "?"),
     ("https://x.fi/energiaohjelma/", "ohjelma?", "?"),
+    ("https://x.fi/seurakuntavaaliohjelma-2026.pdf", "puolueohjelma", "2026"),
 ])
 def test_candidate_guess(url, kind, year):
     found = Candidate("SDP", url, "", "sivusto")

@@ -2,6 +2,12 @@
 
 Versiot ovat muotoa major.minor.patch, suluissa buildinumero. Uusin on ylimpänä.
 
+## 0.2.2 (7), 27.12.2026
+
+- Aineisto täydentyi 11 ohjelmalla: KD (maahanmuutto, yksin asuvat, liikunta, yrittäjyys), vihreät (ilmasto ja energia, luonto ja ympäristö), vasemmistoliitto (kulttuuri, koulutus ja tiede), RKP (kulttuuri) sekä kokoomuksen ja SDP:n seurakuntavaaliohjelmat 2026.
+- SDP:n seurakuntavaaliohjelma 2022 ei ole enää merkitty eduskuntavaaliohjelmaksi.
+- Seurakunta- ja presidentinvaalien ohjelmat eivät tule Lupaus ja äänestys -näkymään.
+
 ## 0.2.1 (6), 27.12.2026
 
 - Aineisto täydentyi: 20 puuttunutta vaihtoehtobudjettia vuosilta 2020–2026, joten mukana ovat nyt kaikki, jotka oppositiopuolueilta löytyi.

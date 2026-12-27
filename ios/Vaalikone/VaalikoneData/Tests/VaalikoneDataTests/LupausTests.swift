@@ -99,6 +99,17 @@ struct LupausTests {
         #expect(tyhja.count == 1 && tyhja[0].teemaohjelma && tyhja[0].otteet.isEmpty)
     }
 
+    @Test func muidenVaalienOhjelmatEivätOleLupauksiaEduskuntavaaleissa() async throws {
+        let rivit = ["SDP:n seurakuntavaaliohjelma 2022", "Presidentinvaaliohjelma 2022", "Församlingsvalet 2022"].map {
+            "('\($0)', 'AAA', 'puolueohjelma', 2022, 'fi', 'Haluamme lisää ydinvoimaa Suomeen (\($0)) heti.')"
+        }
+        let k = try Kanta(url: Testikanta.luo(lisaa: "INSERT INTO documents (title, party, type, year, language, body) VALUES "
+            + rivit.joined(separator: ",") + ";"))
+        for muut in [false, true] {
+            #expect(try await k.lupaukset("AAA", ehto: ydinvoima, kausi: .nykyinen, muutOhjelmat: muut).isEmpty)
+        }
+    }
+
     @Test func julkaisukuukausiOsoitteestaTaiTekstinLopusta() {
         func ohjelma(_ url: String) -> Dokumentti {
             Dokumentti(id: 1, otsikko: "Koulu", puolue: "AAA", tyyppi: "puolueohjelma", vuosi: 2023, julkaistu: nil, lahde: URL(string: url))

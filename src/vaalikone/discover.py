@@ -29,7 +29,7 @@ _YEAR = re.compile(r"(?<!\d)20[1-3]\d(?!\d)")
 _KINDS = (
     (re.compile(r"vaihtoehtobudjet|varjobudjet|budjettivaihtoeh|alternativ\w*.?budget", re.I),
      "varjobudjetti"),
-    (re.compile(r"seurakuntavaali", re.I), "muu"),
+    (re.compile(r"seurakuntavaali", re.I), "puolueohjelma"),
     (re.compile(r"(?<!edus)(kunta|kunnallis|alue)\w*.?(ja.?\w+)?vaali|kommunal\w*.*program", re.I),
      "kuntavaaliohjelma"),
     (re.compile(r"\beu.?vaali|eurovaali|europa?.?val", re.I), "eurovaaliohjelma"),

@@ -229,6 +229,8 @@ def update(say: Callable[[str], None], backups: Path = BACKUPS, allow_decrease: 
             lines += ["## Mitä tuli lisää", *(f"- {line}" for line in additions(old, new))]
         else:
             lines.append("## Ei uutta aineistoa, uutta versiota ei tarvita")
+        if fewer:
+            lines += ["", "## Määrät, jotka pienenivät luvalla", *(f"- {line}" for line in fewer)]
         lines += ["", f"Uusin äänestys: {latest_voting(new)} (ennen {latest_voting(old)})"]
         lines += ["", "## Mitä puuttuu tai on varmistamatta"]
         lines += [f"- {r.party} {r.year} {r.kind}: {r.reason}" for r in report.results

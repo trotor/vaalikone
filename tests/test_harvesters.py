@@ -133,7 +133,8 @@ def test_classify():
     )
     # "yhteiskunta" ei saa tulkita kuntavaaliksi
     assert classify("Reilu yhteiskunta kaikille", "vaaliohjelma")[1] == "eduskuntavaalit"
-    assert classify("SDP:n seurakuntavaaliohjelma 2022", "vaaliohjelma")[1] == "seurakuntavaalit"
+    assert classify("SDP:n seurakuntavaaliohjelma 2022", "vaaliohjelma") == (
+        ContentType.PUOLUEOHJELMA, "seurakuntavaalit")
     assert classify("Vihreiden periaateohjelma", "yleisohjelma") == (
         ContentType.PUOLUEOHJELMA, None,
     )

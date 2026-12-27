@@ -281,7 +281,8 @@ public actor Kanta {
                 + [.luku(kausi.vaalivuosi), .luku(kausi.vaalivuosi)]) {
             (Self.dokumentti($0), $0.teksti(7) ?? "")
         }.filter { dokumentti, teksti in
-            dokumentti.onVaaliohjelma || dokumentti.vuosi != kausi.vaalivuosi || dokumentti.onAlkuvuodelta(teksti)
+            !dokumentti.onMuidenVaalienOhjelma
+                && (dokumentti.onVaaliohjelma || dokumentti.vuosi != kausi.vaalivuosi || dokumentti.onAlkuvuodelta(teksti))
         }
         let onYleinen = rivit.contains { $0.0.onVaaliohjelma && !$0.0.onTeemaohjelma }
         let kaikki = rivit.filter { dokumentti, _ in
@@ -469,6 +470,11 @@ public actor Kanta {
 
 extension Dokumentti {
     var onVaaliohjelma: Bool { tyyppi == Dokumenttityyppi.vaaliohjelma.rawValue }
+
+    /// Seurakunta- ja presidentinvaalien ohjelmat ovat kannassa puolueohjelmina, mutta ne eivät ole lupauksia eduskuntatyöstä.
+    var onMuidenVaalienOhjelma: Bool {
+        otsikko.lowercased().contains(/seurakuntavaal|församlingsval|presidentinvaal|presidentval/)
+    }
 
     /// Nimi kertoo yhden aihealueen, esimerkiksi "Talouspoliittinen ohjelma". "Poliittinen ohjelma" on yleinen.
     var onTeemaohjelma: Bool { otsikko.lowercased().contains(/[a-zåäö]poliittinen ohjelma/) }

@@ -134,14 +134,15 @@ def classify(title: str, pohtiva_type: str) -> tuple[ContentType, str | None]:
     """Pohtivan ohjelmatyyppi + otsikko -> (ContentType, vaalityyppi).
 
     Pohtivan "vaaliohjelma" kattaa eduskunta-, kunta-, alue-, EU-, seurakunta-
-    ja presidentinvaalit, joten vaalityyppi päätellään otsikosta.
+    ja presidentinvaalit, joten vaalityyppi päätellään otsikosta. VAALIOHJELMA on
+    vain eduskuntavaaleille: sovellus näyttää sen eduskuntavaaliohjelmana.
     """
     if pohtiva_type != "vaaliohjelma":
         return ContentType.PUOLUEOHJELMA, None
     if _PARISH_RE.search(title):
-        return ContentType.VAALIOHJELMA, "seurakuntavaalit"
+        return ContentType.PUOLUEOHJELMA, "seurakuntavaalit"
     if _PRESIDENT_RE.search(title):
-        return ContentType.VAALIOHJELMA, "presidentinvaali"
+        return ContentType.PUOLUEOHJELMA, "presidentinvaali"
     if _EU_RE.search(title):
         return ContentType.EUROVAALIOHJELMA, "europarlamenttivaalit"
     if _LOCAL_RE.search(title):
