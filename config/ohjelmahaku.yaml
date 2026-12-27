@@ -1,0 +1,17 @@
+# Mistä `vaalikone update` etsii uusia vaaliohjelmia ja vaihtoehtobudjetteja.
+# Lisäksi se käy läpi Pohtivan luettelot ja eduskunnan vaihtoehtobudjettialoitteet (KA), jotka
+# kattavat myös puolueet, joiden sivuja ei voi hakea.
+#
+# sivukartta: sivuston julkinen sivukartta (sivut, ei tiedostoja)
+# liitteet:   true = haetaan myös PDF-liitteet WordPressin julkisesta rajapinnasta
+# estetty:    sivustoa ei haeta, syy näytetään yhteenvedossa ja sivu tarkistetaan käsin
+sivustot:
+  - {puolue: KOK, osoite: "https://www.kokoomus.fi/", sivukartta: sitemap_index.xml, liitteet: true}
+  - {puolue: PS, osoite: "https://www.perussuomalaiset.fi/", sivukartta: sitemap_index.xml, liitteet: false}
+  - {puolue: SDP, osoite: "https://www.sdp.fi/", sivukartta: sitemap_index.xml, liitteet: true}
+  - {puolue: KESK, osoite: "https://keskusta.fi/", estetty: "sivusto torjuu automaattisen haun (403)"}
+  - {puolue: VIHR, osoite: "https://www.vihreat.fi/", sivukartta: sitemap_index.xml, liitteet: true}
+  - {puolue: VAS, osoite: "https://vasemmisto.fi/", sivukartta: sitemap_index.xml, liitteet: true}
+  - {puolue: RKP, osoite: "https://sfp.fi/", sivukartta: sitemap_index.xml, liitteet: true}
+  - {puolue: KD, osoite: "https://www.kd.fi/", sivukartta: sitemap_index.xml, liitteet: true}
+  - {puolue: LIIK, osoite: "https://www.liikenyt.fi/", sivukartta: sitemap.xml, liitteet: false}

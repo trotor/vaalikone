@@ -87,7 +87,8 @@ vaalikone compare-embeddings
 # Kevyt kanta mobiilisovellukselle (ei upotuksia, edustajien ääniä, ehdokkaita eikä lahjoittajia)
 vaalikone export app                       # → vaalikone-app.db
 vaalikone coverage --online                # onko odotettu aineisto kannassa ja sovelluksessa (virhe, jos puuttuu)
-scripts/paivita_sovelluskanta.sh           # molemmat + kopio iOS-projektiin, kun data on päivittynyt
+vaalikone update                           # koko päivitys yhdellä komennolla, ohje: docs/aineiston-paivitys.md
+scripts/paivita_sovelluskanta.sh           # vain koonti, tarkastus ja kopio iOS-projektiin
 ```
 
 The public MCP service must always hold the same data as the app: whenever the app DB is released, run `scripts/vie_palvelimelle.sh` too (data only; the target comes from `VAALIKONE_SSH`, never from the repo).

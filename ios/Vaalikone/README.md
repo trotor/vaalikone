@@ -27,6 +27,8 @@ Ilman tiedostoa sovellus kääntyy, mutta näyttää vain ilmoituksen "Aineisto 
 kannan `schema_version`-arvon: kun `SCHEMA_VERSION` muuttuu tiedostossa `src/vaalikone/export/app_db.py`,
 päivitä myös `Kanta.rakenneversio` ja kyselyt.
 
+Säännöllinen päivitys ja julkaisu: `docs/aineiston-paivitys.md`.
+
 ### Sama aineisto palvelimelle
 
 Aina kun sovelluksen aineisto päivittyy, sama aineisto viedään julkiseen MCP-palveluun samalla kertaa:

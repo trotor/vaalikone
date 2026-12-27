@@ -9,6 +9,7 @@ from vaalikone.cli.search import search
 from vaalikone.cli.seed import seed
 from vaalikone.cli.sources import sources
 from vaalikone.cli.stats import stats
+from vaalikone.cli.update import update
 
 
 @click.group()
@@ -26,6 +27,7 @@ cli.add_command(documents)
 cli.add_command(compare_embeddings)
 cli.add_command(export)
 cli.add_command(coverage)
+cli.add_command(update)
 
 
 if __name__ == "__main__":
