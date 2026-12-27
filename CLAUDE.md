@@ -83,6 +83,9 @@ vaalikone search "verotus"
 vaalikone stats
 vaalikone documents
 vaalikone compare-embeddings
+
+# Kevyt kanta mobiilisovellukselle (ei upotuksia, edustajien ääniä, ehdokkaita eikä lahjoittajia)
+vaalikone export app                       # → vaalikone-app.db
 ```
 
 ## Architecture
