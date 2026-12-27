@@ -86,7 +86,11 @@ vaalikone compare-embeddings
 
 # Kevyt kanta mobiilisovellukselle (ei upotuksia, edustajien ääniä, ehdokkaita eikä lahjoittajia)
 vaalikone export app                       # → vaalikone-app.db
+vaalikone coverage --online                # onko odotettu aineisto kannassa ja sovelluksessa (virhe, jos puuttuu)
+scripts/paivita_sovelluskanta.sh           # molemmat + kopio iOS-projektiin, kun data on päivittynyt
 ```
+
+Expected material is in `config/kattavuus.yaml` (party, year, kind, expectation, reason, source). Never derive expectations from the database; add rows from the original source. Budgets carry `year` (published) and `budget_year` in `config/sources.yaml`.
 
 ## Architecture
 

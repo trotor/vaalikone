@@ -697,6 +697,8 @@ async def _ingest_programs(
         meta = {"kind": kind, "program_source": "config/sources.yaml"}
         if entry.get("year"):
             meta["year"] = entry["year"]
+        if entry.get("budget_year"):
+            meta["budget_year"] = entry["budget_year"]
 
         try:
             validate_public_url(url)
@@ -713,6 +715,12 @@ async def _ingest_programs(
                         await session.execute(select(Source.id).where(Source.url == url).limit(1))
                     ).first()
                     if exists:
+                        # Crawlerin MUU-tyypillä tallentama ohjelma saa tyypin ja metatiedot
+                        await _store_document(
+                            session, source_type=SourceType.WEBSITE, url=url, title=title,
+                            text="", content_type=content_type, metadata=meta,
+                        )
+                        await session.commit()
                         click.echo(f"  [skip exists] {party_abbr}: {title}")
                         stats["skipped"] += 1
                         await engine.dispose()

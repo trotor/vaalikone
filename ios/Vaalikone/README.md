@@ -14,13 +14,14 @@ Kotinäytön nimi on Louhi. Bundle id on `fi.inetor.vaalikone`. Kehittäjätiimi
 
 ## Aineisto
 
-Kantaa ei ole gitissä. Luo se repon juuressa täydestä kannasta (`vaalikone.db`) ja kopioi sovelluksen
-kansioon, josta Xcode ottaa sen mukaan pakettiin:
+Kantaa ei ole gitissä. Luo se täydestä kannasta (`vaalikone.db`):
 
 ```bash
-vaalikone export app --out vaalikone-app.db
-cp vaalikone-app.db ios/Vaalikone/Vaalikone/
+scripts/paivita_sovelluskanta.sh
 ```
+
+Skripti kokoaa kannan, ajaa kattavuustarkastuksen (`vaalikone coverage --online`) ja kopioi kannan sovelluksen
+kansioon, josta Xcode ottaa sen mukaan pakettiin. Jos aineistoa puuttuu, kantaa ei kopioida.
 
 Ilman tiedostoa sovellus kääntyy, mutta näyttää vain ilmoituksen "Aineisto puuttuu". Sovellus tarkistaa
 kannan `schema_version`-arvon: kun `SCHEMA_VERSION` muuttuu tiedostossa `src/vaalikone/export/app_db.py`,

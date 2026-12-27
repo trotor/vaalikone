@@ -1,0 +1,701 @@
+# Odotettu aineisto. Tarkastus: vaalikone coverage (ks. src/vaalikone/coverage.py).
+#
+# Älä kirjaa rivejä sen perusteella, mitä kannassa on, vaan alkuperäislähteen perusteella.
+#   odotus: mukana          asiakirja on julkaistu, joten sen pitää olla kannassa ja sovelluksessa
+#           ei_kuulu        ei kuulu olla (esim. hallituspuolue ei tee vaihtoehtobudjettia)
+#           ei_julkaistu    ei vielä julkaistu, kun lähde tarkistettiin
+#           ei_varmistettu  ei löytynyt, mutta mikään lähde ei myöskään vahvista, ettei sitä ole
+#   vuosi: vaaliohjelmalla vaalivuosi, vaihtoehtobudjetilla budjettivuosi (julkaistaan edellisenä syksynä)
+#   asiakirja: tekstin lähdeosoite kannassa. lahde: mistä odotus on tarkistettu.
+#   vahintaan: hyväksytty vähimmäispituus, jos asiakirja on oikeasti lyhyt
+#
+# Hallitus ja oppositio syksyisin (hallitukset: valtioneuvosto.fi, eduskunnan äänestystiedot):
+#   2019–2022  hallitus SDP, KESK, VIHR, VAS, RKP   oppositio KOK, PS, KD, LIIK
+#   2023–2026  hallitus KOK, PS, RKP, KD            oppositio SDP, KESK, VIHR, VAS, LIIK
+# Yksikään puolue ei lähtenyt hallituksesta kesken kauden. Testi vertaa rivejä samaan
+# hallituslistaan, jota sovelluskannan vienti vertaa eduskunnan äänestystietoihin.
+#
+# Vaihtoehtobudjettien riippumaton lähde on eduskunnan luettelo keskustelualoitteista (KA):
+# oppositioryhmä pyytää joka syksy keskustelun budjetistaan ja liittää asiakirjan aloitteeseen.
+tarkistettu: 2026-12-27
+
+aineisto:
+  # --- Eduskuntavaaliohjelmat ---
+  - puolue: KOK
+    vuosi: 2019
+    laji: vaaliohjelma
+    odotus: mukana
+    perustelu: "Puolueen eduskuntavaaliohjelma (Pohtiva luettelee ohjelman)"
+    lahde: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/KOK"
+    asiakirja: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/KOK/1361"
+  - puolue: KOK
+    vuosi: 2023
+    laji: vaaliohjelma
+    odotus: mukana
+    perustelu: "Puolueen eduskuntavaaliohjelma (Pohtiva luettelee ohjelman)"
+    lahde: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/KOK"
+    asiakirja: "https://www.kokoomus.fi/wp-content/uploads/2023/02/vaaliohjelma_2023_11.pdf"
+  - puolue: PS
+    vuosi: 2019
+    laji: vaaliohjelma
+    odotus: mukana
+    perustelu: "Puolueen eduskuntavaaliohjelma (Pohtiva luettelee ohjelman)"
+    lahde: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/PS"
+    asiakirja: "https://www.perussuomalaiset.fi/wp-content/uploads/2019/02/Eduskuntavaaliohjelma-2019.pdf"
+  - puolue: SDP
+    vuosi: 2019
+    laji: vaaliohjelma
+    odotus: mukana
+    perustelu: "Puolueen eduskuntavaaliohjelma (Pohtiva luettelee ohjelman)"
+    lahde: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/SDP"
+    asiakirja: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/SDP/1350"
+  - puolue: SDP
+    vuosi: 2023
+    laji: vaaliohjelma
+    odotus: mukana
+    perustelu: "Puolueen eduskuntavaaliohjelma (Pohtiva luettelee ohjelman)"
+    lahde: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/SDP"
+    asiakirja: "https://www.sdp.fi/uploads/sites/2/2023/02/rohkeutta-olla-sinun-puolellasi-sdpn-eduskuntavaaliohjelma-2023.pdf"
+  - puolue: KESK
+    vuosi: 2019
+    laji: vaaliohjelma
+    odotus: mukana
+    perustelu: "Puolueen eduskuntavaaliohjelma (Pohtiva luettelee ohjelman)"
+    lahde: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/KESK"
+    asiakirja: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/KESK/1353"
+  - puolue: KESK
+    vuosi: 2023
+    laji: vaaliohjelma
+    odotus: mukana
+    perustelu: "Puolueen eduskuntavaaliohjelma (Pohtiva luettelee ohjelman)"
+    lahde: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/KESK"
+    asiakirja: "https://keskusta.fi/wp-content/uploads/2023/01/Keskustan-eduskuntavaaliohjelma-2023.pdf"
+  - puolue: VIHR
+    vuosi: 2019
+    laji: vaaliohjelma
+    odotus: mukana
+    perustelu: "Puolueen eduskuntavaaliohjelma (Pohtiva luettelee ohjelman)"
+    lahde: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/VIHR"
+    asiakirja: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/VIHR/1364"
+  - puolue: VIHR
+    vuosi: 2023
+    laji: vaaliohjelma
+    odotus: mukana
+    perustelu: "Puolueen eduskuntavaaliohjelma (Pohtiva luettelee ohjelman)"
+    lahde: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/VIHR"
+    asiakirja: "https://www.vihreat.fi/wp-content/uploads/2023/02/Vihrea%CC%88t_eduskuntavaaliohjelma_2023_final.pdf"
+  - puolue: VAS
+    vuosi: 2019
+    laji: vaaliohjelma
+    odotus: mukana
+    perustelu: "Puolueen eduskuntavaaliohjelma (Pohtiva luettelee ohjelman)"
+    lahde: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/VAS"
+    asiakirja: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/VAS/1351"
+  - puolue: VAS
+    vuosi: 2023
+    laji: vaaliohjelma
+    odotus: mukana
+    perustelu: "Puolueen eduskuntavaaliohjelma (Pohtiva luettelee ohjelman)"
+    lahde: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/VAS"
+    asiakirja: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/VAS/1472"
+  - puolue: RKP
+    vuosi: 2019
+    laji: vaaliohjelma
+    odotus: mukana
+    perustelu: "Puolueen eduskuntavaaliohjelma (puolueen oma luettelo)"
+    lahde: "https://sfp.fi/fi/politiikka/paatokset-ja-poliittiset-ohjelmat/"
+    asiakirja: "https://sfp.fi/fi/politiikka/paatokset-ja-poliittiset-ohjelmat/eduskuntavaaliohjelma-2019/"
+  - puolue: RKP
+    vuosi: 2023
+    laji: vaaliohjelma
+    odotus: mukana
+    perustelu: "Puolueen eduskuntavaaliohjelma (Pohtiva luettelee ohjelman)"
+    lahde: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/SFP"
+    asiakirja: "https://sfp.fi/wp-content/uploads/2024/01/RKP-Vaaliohjelma-2023.pdf"
+  - puolue: KD
+    vuosi: 2019
+    laji: vaaliohjelma
+    odotus: mukana
+    perustelu: "Puolueen eduskuntavaaliohjelma (Pohtiva luettelee ohjelman)"
+    lahde: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/KD"
+    asiakirja: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/KD/1357"
+  - puolue: KD
+    vuosi: 2023
+    laji: vaaliohjelma
+    odotus: mukana
+    perustelu: "Puolueen eduskuntavaaliohjelma (Pohtiva luettelee ohjelman)"
+    lahde: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/KD"
+    asiakirja: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/KD/1471"
+  - puolue: LIIK
+    vuosi: 2019
+    laji: vaaliohjelma
+    odotus: mukana
+    perustelu: "Puolueen eduskuntavaaliohjelma (Pohtiva luettelee ohjelman)"
+    lahde: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/LIIK"
+    asiakirja: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/LIIK/1380"
+  - puolue: LIIK
+    vuosi: 2023
+    laji: vaaliohjelma
+    odotus: mukana
+    perustelu: "Puolueen eduskuntavaaliohjelma (Pohtiva luettelee ohjelman)"
+    lahde: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/LIIK"
+    asiakirja: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/LIIK/1512"
+  - puolue: PS
+    vuosi: 2023
+    laji: vaaliohjelma
+    odotus: ei_varmistettu
+    perustelu: "Yleistä vaaliohjelmaa ei löytynyt: puolueen oma ohjelmaluettelo ja Pohtiva luettelevat vuosilta 2022–2023 vain teemaohjelmia. Teemaohjelmat ovat kannassa puolueohjelmina."
+    lahde: "https://www.perussuomalaiset.fi/tietoa-meista/puolueohjelma/"
+  - puolue: KOK
+    vuosi: 2027
+    laji: vaaliohjelma
+    odotus: ei_julkaistu
+    perustelu: "Puolueen sivuilla on tavoiteohjelma 2026, ei vaaliohjelmaa 2027"
+    lahde: "https://www.kokoomus.fi/tavoiteohjelma/"
+  - puolue: PS
+    vuosi: 2027
+    laji: vaaliohjelma
+    odotus: ei_julkaistu
+    perustelu: "Vaaliohjelmasivulla on teemaohjelmia (talous, maahanmuutto, koulutus, sopeutus), ei yleistä vaaliohjelmaa"
+    lahde: "https://www.perussuomalaiset.fi/ohjelmat-eduskuntavaalit-2027/"
+  - puolue: SDP
+    vuosi: 2027
+    laji: vaaliohjelma
+    odotus: ei_julkaistu
+    perustelu: "Puolue kertoo valmistelevansa kevään 2027 vaaliohjelmaa"
+    lahde: "https://www.sdp.fi/tutustu/politiikka/ohjelmatyo/"
+  - puolue: VIHR
+    vuosi: 2027
+    laji: vaaliohjelma
+    odotus: ei_julkaistu
+    perustelu: "Vaalisivulla on puolueohjelma 2027–2031 ja vaihtoehtobudjetti, ei vaaliohjelmaa"
+    lahde: "https://www.vihreat.fi/eduskuntavaalit-2027/"
+  - puolue: VAS
+    vuosi: 2027
+    laji: vaaliohjelma
+    odotus: ei_julkaistu
+    perustelu: "Ohjelmaluettelossa ei ole vaaliohjelmaa 2027"
+    lahde: "https://vasemmisto.fi/ohjelmat/"
+  - puolue: RKP
+    vuosi: 2027
+    laji: vaaliohjelma
+    odotus: ei_julkaistu
+    perustelu: "Ohjelmaluettelossa ei ole vaaliohjelmaa 2027"
+    lahde: "https://sfp.fi/fi/politiikka/paatokset-ja-poliittiset-ohjelmat/"
+  - puolue: KD
+    vuosi: 2027
+    laji: vaaliohjelma
+    odotus: ei_julkaistu
+    perustelu: "Puolue kertoo julkaisevansa vaaliohjelman lähempänä vaaleja"
+    lahde: "https://www.kd.fi/eduskuntavaalit/"
+  - puolue: LIIK
+    vuosi: 2027
+    laji: vaaliohjelma
+    odotus: ei_julkaistu
+    perustelu: "Ohjelmasivulla on puolueohjelma ja kasvuohjelma, ei vaaliohjelmaa"
+    lahde: "https://www.liikenyt.fi/ohjelmat"
+  - puolue: KESK
+    vuosi: 2027
+    laji: vaaliohjelma
+    odotus: ei_varmistettu
+    perustelu: "Puolueen sivusto estää haun (403), eikä omaa lähdettä voitu tarkistaa. Vaaliohjelmahakemistossa ei ole Keskustan ohjelmaa."
+    lahde: "https://suomalaisetvaalit.fi/puolueiden-vaaliohjelmat-2027/"
+
+  # --- Vaihtoehtobudjetit: hallituspuolueet ---
+  - puolue: SDP
+    vuosi: 2020
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2019"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: KESK
+    vuosi: 2020
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2019"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: VIHR
+    vuosi: 2020
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2019"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: VAS
+    vuosi: 2020
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2019"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: RKP
+    vuosi: 2020
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2019"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: SDP
+    vuosi: 2021
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2020"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: KESK
+    vuosi: 2021
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2020"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: VIHR
+    vuosi: 2021
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2020"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: VAS
+    vuosi: 2021
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2020"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: RKP
+    vuosi: 2021
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2020"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: SDP
+    vuosi: 2022
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2021"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: KESK
+    vuosi: 2022
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2021"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: VIHR
+    vuosi: 2022
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2021"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: VAS
+    vuosi: 2022
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2021"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: RKP
+    vuosi: 2022
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2021"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: SDP
+    vuosi: 2023
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2022"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: KESK
+    vuosi: 2023
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2022"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: VIHR
+    vuosi: 2023
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2022"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: VAS
+    vuosi: 2023
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2022"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: RKP
+    vuosi: 2023
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2022"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: KOK
+    vuosi: 2024
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2023"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: PS
+    vuosi: 2024
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2023"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: RKP
+    vuosi: 2024
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2023"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: KD
+    vuosi: 2024
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2023"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: KOK
+    vuosi: 2025
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2024"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: PS
+    vuosi: 2025
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2024"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: RKP
+    vuosi: 2025
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2024"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: KD
+    vuosi: 2025
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2024"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: KOK
+    vuosi: 2026
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2025"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: PS
+    vuosi: 2026
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2025"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: RKP
+    vuosi: 2026
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2025"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: KD
+    vuosi: 2026
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2025"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: KOK
+    vuosi: 2027
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2026"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: PS
+    vuosi: 2027
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2026"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: RKP
+    vuosi: 2027
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2026"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+  - puolue: KD
+    vuosi: 2027
+    laji: varjobudjetti
+    odotus: ei_kuulu
+    perustelu: "Hallituksessa syksyllä 2026"
+    lahde: "https://valtioneuvosto.fi/tietoa/historiaa/hallitukset-ja-ministerit"
+
+  # --- Vaihtoehtobudjetit: oppositio ---
+  - puolue: KOK
+    vuosi: 2020
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2019, budjetti liitetty aloitteeseen KA 4/2019 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+4/2019"
+    asiakirja: "https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2019-AK-274715/pdf"
+  - puolue: PS
+    vuosi: 2020
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2019, budjetti liitetty aloitteeseen KA 3/2019 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+3/2019"
+    asiakirja: "https://www.perussuomalaiset.fi/wp-content/uploads/2019/11/Perussuomalaiset-vaihtoehtobudjetti-2020.pdf"
+  - puolue: KD
+    vuosi: 2020
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2019, budjetti liitetty aloitteeseen KA 5/2019 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+5/2019"
+    asiakirja: "https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2019-AK-274292/pdf"
+  - puolue: KOK
+    vuosi: 2021
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2020, budjetti liitetty aloitteeseen KA 10/2020 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+10/2020"
+    asiakirja: "https://www.kokoomus.fi/toivon-polku-kokoomuksen-vaihtoehtobudjetti/"
+  - puolue: PS
+    vuosi: 2021
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2020, budjetti liitetty aloitteeseen KA 9/2020 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+9/2020"
+    asiakirja: "https://www.perussuomalaiset.fi/wp-content/uploads/2020/12/PerusS-vaihtoehtobudjetti-2021.pdf"
+  - puolue: KD
+    vuosi: 2021
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2020, budjetti liitetty aloitteeseen KA 8/2020 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+8/2020"
+    asiakirja: "https://www.kd.fi/app/uploads/2020/11/KDn-vaihtoehtobudjetti-2021web.pdf"
+  - puolue: KOK
+    vuosi: 2022
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2021, budjetti liitetty aloitteeseen KA 10/2021 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+10/2021"
+    asiakirja: "https://www.kokoomus.fi/kestavan-tulevaisuuden-vaihtoehto/"
+  - puolue: PS
+    vuosi: 2022
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2021, budjetti liitetty aloitteeseen KA 9/2021 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+9/2021"
+    asiakirja: "https://www.perussuomalaiset.fi/wp-content/uploads/2021/12/Perussuomalaisten-vaihtoehtobudjetti-2022.pdf"
+  - puolue: KD
+    vuosi: 2022
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2021, budjetti liitetty aloitteeseen KA 11/2021 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+11/2021"
+    asiakirja: "https://www.kd.fi/app/uploads/2021/11/KD-vaihtoehtobudjetti2022web.pdf"
+  - puolue: KOK
+    vuosi: 2023
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2022, budjetti liitetty aloitteeseen KA 16/2022 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+16/2022"
+    asiakirja: "https://www.kokoomus.fi/kokoomuksen-vaihtoehtobudjetti-2023-kestavan-tulevaisuuden-valintoja/"
+  - puolue: PS
+    vuosi: 2023
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2022, budjetti liitetty aloitteeseen KA 18/2022 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+18/2022"
+    asiakirja: "https://www.perussuomalaiset.fi/wp-content/uploads/2022/11/Perussuomalaisten-vaihtoehtobudjetti_-2023_Netti.pdf"
+  - puolue: KD
+    vuosi: 2023
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2022, budjetti liitetty aloitteeseen KA 17/2022 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+17/2022"
+    asiakirja: "https://www.kd.fi/app/uploads/2022/11/KD_vaihtoehtobudjetti_2023_nettiin.pdf"
+  - puolue: SDP
+    vuosi: 2024
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2023, budjetti liitetty aloitteeseen KA 4/2023 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+4/2023"
+    asiakirja: "https://www.sdp.fi/uploads/sites/2/2023/11/sdp-vaihtoehtobudjetti-2024-4-verkkoon.pdf"
+  - puolue: KESK
+    vuosi: 2024
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2023, budjetti liitetty aloitteeseen KA 5/2023 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+5/2023"
+    asiakirja: "https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2023-AK-42468/pdf"
+  - puolue: VIHR
+    vuosi: 2024
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2023, budjetti liitetty aloitteeseen KA 1/2023 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+1/2023"
+    asiakirja: "https://www.vihreat.fi/wp-content/uploads/2023/11/vaihtoehtobudjetti2024.pdf"
+  - puolue: VAS
+    vuosi: 2024
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2023, budjetti liitetty aloitteeseen KA 2/2023 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+2/2023"
+    asiakirja: "https://vasemmisto.fi/wp-content/uploads/2023/11/Vaihtoehtobudjetti2024.pdf"
+  - puolue: LIIK
+    vuosi: 2024
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2023, budjetti liitetty aloitteeseen KA 3/2023 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+3/2023"
+    asiakirja: "https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2023-AK-43390/pdf"
+  - puolue: SDP
+    vuosi: 2025
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2024, budjetti liitetty aloitteeseen KA 25/2024 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+25/2024"
+    asiakirja: "https://www.sdp.fi/uploads/sites/2/2024/11/vaihtoehtobudjetti-2025-suunnanmuutos-sdp.pdf"
+  - puolue: KESK
+    vuosi: 2025
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2024, budjetti liitetty aloitteeseen KA 27/2024 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+27/2024"
+    asiakirja: "https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-55509/pdf"
+  - puolue: VIHR
+    vuosi: 2025
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2024, budjetti liitetty aloitteeseen KA 29/2024 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+29/2024"
+    asiakirja: "https://www.vihreat.fi/wp-content/uploads/2024/11/vaihtoehtobudjetti2025-.pdf"
+  - puolue: VAS
+    vuosi: 2025
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2024, budjetti liitetty aloitteeseen KA 28/2024 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+28/2024"
+    asiakirja: "https://vasemmisto.fi/wp-content/uploads/2024/11/Vaihtoehtobudjetti2025.pdf"
+  - puolue: SDP
+    vuosi: 2026
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2025, budjetti liitetty aloitteeseen KA 9/2025 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+9/2025"
+    asiakirja: "https://www.sdp.fi/app/uploads/sites/2/2025/11/sdp-vaihtoehtobudjetti-2026-2-web.pdf"
+  - puolue: KESK
+    vuosi: 2026
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2025, budjetti liitetty aloitteeseen KA 12/2025 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+12/2025"
+    asiakirja: "https://keskusta.fi/wp-content/uploads/2025/11/Keskusta-Parempi-vaihtoehto-uusi-suunta-Suomelle-2025.pdf"
+  - puolue: VIHR
+    vuosi: 2026
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2025, budjetti liitetty aloitteeseen KA 11/2025 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+11/2025"
+    asiakirja: "https://www.vihreat.fi/wp-content/uploads/2025/11/Vihreat_Vaihtoehtobudjetti_2026_Master_WEBFINAL.pdf"
+  - puolue: VAS
+    vuosi: 2026
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2025, budjetti liitetty aloitteeseen KA 8/2025 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+8/2025"
+    asiakirja: "https://vasemmisto.fi/ohjelmat/vasemmistoliiton-vaihtoehtobudjetti-2026/"
+  - puolue: LIIK
+    vuosi: 2026
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2025, budjetti liitetty aloitteeseen KA 10/2025 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+10/2025"
+    asiakirja: "https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-57049/pdf"
+  - puolue: SDP
+    vuosi: 2027
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2026, budjetti liitetty aloitteeseen KA 9/2026 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+9/2026"
+    asiakirja: "https://www.sdp.fi/app/uploads/sites/2/2026/11/sdp-vaihtoehtobudjetti-2027.pdf"
+  - puolue: KESK
+    vuosi: 2027
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2026, budjetti liitetty aloitteeseen KA 12/2026 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+12/2026"
+    asiakirja: "https://keskusta.fi/wp-content/uploads/2026/11/Keskustan-vaihtoehtobudjetti-2027.pdf"
+  - puolue: VIHR
+    vuosi: 2027
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2026, budjetti liitetty aloitteeseen KA 10/2026 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+10/2026"
+    asiakirja: "https://www.vihreat.fi/wp-content/uploads/2026/11/Vihreat_Vaihtoehtobudjetti_2027_WEB.pdf"
+  - puolue: VAS
+    vuosi: 2027
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2026, budjetti liitetty aloitteeseen KA 13/2026 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+13/2026"
+    asiakirja: "https://vasemmisto.fi/ohjelmat/vasemmistoliiton-vaihtoehtobudjetti-2027/"
+  - puolue: LIIK
+    vuosi: 2027
+    laji: varjobudjetti
+    odotus: mukana
+    perustelu: "Oppositiossa syksyllä 2026, budjetti liitetty aloitteeseen KA 11/2026 vp"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+11/2026"
+    asiakirja: "https://www.liikenyt.fi/s/Liike-Nyt-Vaihtoehtobudjetti-2027"
+  - puolue: LIIK
+    vuosi: 2020
+    laji: varjobudjetti
+    odotus: ei_varmistettu
+    perustelu: "Aloite KA 6/2019 vp kertoo vaihtoehtobudjetista, mutta budjettiasiakirjaa ei ole liitteenä eikä sitä löytynyt puolueen sivuilta"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+6/2019"
+  - puolue: LIIK
+    vuosi: 2021
+    laji: varjobudjetti
+    odotus: ei_varmistettu
+    perustelu: "Aloite KA 11/2020 vp kertoo vaihtoehtobudjetista, mutta budjettiasiakirjaa ei ole liitteenä eikä sitä löytynyt puolueen sivuilta"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+11/2020"
+  - puolue: LIIK
+    vuosi: 2025
+    laji: varjobudjetti
+    odotus: ei_varmistettu
+    perustelu: "Aloite KA 26/2024 vp kertoo vaihtoehtobudjetista, mutta budjettiasiakirjaa ei ole liitteenä eikä sitä löytynyt puolueen sivuilta"
+    lahde: "https://www.eduskunta.fi/valtiopaivaasiat/KA+26/2024"
+  - puolue: LIIK
+    vuosi: 2022
+    laji: varjobudjetti
+    odotus: ei_varmistettu
+    perustelu: "Eduskunnan aloiteluettelossa ei ole ryhmän vaihtoehtobudjettia syksyltä 2021, eikä asiakirjaa löytynyt puolueen sivuilta"
+    lahde: "https://www.liikenyt.fi/ohjelmat"
+  - puolue: LIIK
+    vuosi: 2023
+    laji: varjobudjetti
+    odotus: ei_varmistettu
+    perustelu: "Eduskunnan aloiteluettelossa ei ole ryhmän vaihtoehtobudjettia syksyltä 2022, eikä asiakirjaa löytynyt puolueen sivuilta"
+    lahde: "https://www.liikenyt.fi/ohjelmat"
+
+# Vuosi, jona useimmilla puolueilla on ohjelma mutta tällä ei (vuosi: null = kaikki vuodet)
+aukot:
+  - puolue: LIIK
+    laji: puheenvuoro
+    vuosi: null
+    perustelu: "Yhden edustajan ryhmä, joka ei käytä ryhmäpuheenvuoroa jokaisessa keskustelussa"
+  - puolue: LIIK
+    laji: eurovaaliohjelma
+    vuosi: 2019
+    perustelu: "Liike Nyt rekisteröitiin puolueeksi vasta marraskuussa 2019, vaalit olivat toukokuussa"
+
+# Sisältötarkastuksen hyväksytyt poikkeukset
+hyvaksytyt:
+  - osoite: "https://vasemmisto.fi/wp-content/uploads/2025/11/Vaihtoehtobudjetti2026_V1.2.pdf"
+    perustelu: "Sama budjetti on sovelluksessa verkkosivun tekstinä"
+  - osoite: "https://www.liikenyt.fi/periaatteet"
+    perustelu: "Koko teksti: kuusi lyhyttä periaatetta"
+  - osoite: "https://puoluerekisteri.fi/publicapi/attachment/50/4/platform.pdf"
+    perustelu: "Liberaalipuolueen koko yleisohjelma puoluerekisterissä"
+  - osoite: "https://puoluerekisteri.fi/publicapi/attachment/60/4/platform.pdf"
+    perustelu: "Hamppupuolueen koko yleisohjelma puoluerekisterissä"
+  - osoite: "https://vapaudenliitto.fi/eduskuntavaaliehdokkaat_2027/"
+    perustelu: "Puolueen itse julkaisema tiivistelmä"
+  - osoite: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/AP/1545"
+    perustelu: "Lyhyt jo Pohtivassa"
+  - osoite: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/VAPL/1519"
+    perustelu: "Lyhyt jo Pohtivassa"
+  - osoite: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/VAPL/1492"
+    perustelu: "Lyhyt jo Pohtivassa"
+  - osoite: "https://www.fsd.tuni.fi/pohtiva/ohjelmalistat/VKK/1576"
+    perustelu: "Lyhyt jo Pohtivassa"

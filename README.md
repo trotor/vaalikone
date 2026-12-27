@@ -193,6 +193,9 @@ vaalikone ingest pohtiva --party VAS --since 2023  # yksi puolue, uudemmat
 vaalikone ingest pohtiva --party RKP --lang sv     # ruotsinkieliset ohjelmat
 vaalikone ingest pohtiva --type yleisohjelma --since 1990   # periaateohjelmien historia
 
+# Kattavuus: puuttuuko odotettuja ohjelmia, budjetteja tai äänestyksiä (odotukset: config/kattavuus.yaml)
+vaalikone export app && vaalikone coverage --online
+
 # Kaikki komennot voi myös jonottaa taustalle (--queue, vaatii workerin):
 vaalikone ingest url "https://..." --party SDP --queue
 

@@ -42,4 +42,6 @@ def test_party_sources_point_to_party_domain():
         if not party:
             continue
         host = urlparse(e["url"]).netloc.removeprefix("www.")
+        if e["kind"] == "varjobudjetti" and host == "api.eduskunta.fi":
+            continue  # budjetti eduskunnan keskustelualoitteen virallisena liitteenä
         assert host.endswith(domains[party]), (party, e["url"])

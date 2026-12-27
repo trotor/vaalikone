@@ -132,32 +132,38 @@ sources:
     type: pdf
     url: "https://www.sdp.fi/app/uploads/sites/2/2025/11/sdp-vaihtoehtobudjetti-2026-2-web.pdf"
     title: "SDP:n vaihtoehtobudjetti 2026"
+    year: 2025
+    budget_year: 2026
   - party: VIHR
     kind: varjobudjetti
     type: pdf
     url: "https://www.vihreat.fi/wp-content/uploads/2025/11/Vihreat_Vaihtoehtobudjetti_2026_Master_WEBFINAL.pdf"
     title: "Vihreiden vaihtoehtobudjetti 2026"
+    year: 2025
+    budget_year: 2026
   - party: KESK
     kind: varjobudjetti
     type: pdf
     url: "https://keskusta.fi/wp-content/uploads/2025/11/Keskusta-Parempi-vaihtoehto-uusi-suunta-Suomelle-2025.pdf"
     title: "Keskustan vaihtoehtobudjetti 2026"
+    year: 2025
+    budget_year: 2026
   - party: VAS
     kind: varjobudjetti
     type: web
     url: "https://vasemmisto.fi/ohjelmat/vasemmistoliiton-vaihtoehtobudjetti-2026/"
     title: "Vasemmistoliiton vaihtoehtobudjetti 2026"
+    year: 2025
+    budget_year: 2026
   - party: KOK
     kind: varjobudjetti
     type: web
     url: "https://www.kokoomus.fi/kestavan-tulevaisuuden-vaihtoehto/"
-    title: "Kokoomuksen vaihtoehtobudjetti"
+    title: "Kestävän tulevaisuuden vaihtoehto – Kokoomuksen vaihtoehtobudjetti 2022"
+    year: 2021
+    budget_year: 2022
   # RKP: hallituspuolueena ei vaihtoehtobudjettia 2026 (sfp.fi/politik/alternativbudget/ on tyhjä)
-  - party: PS
-    kind: varjobudjetti
-    type: pdf
-    url: "https://www.perussuomalaiset.fi/wp-content/uploads/2025/12/PS-runkolehti-4_2025_netti.pdf"
-    title: "Perussuomalaisten vaihtoehtoinen budjetti 2026"
+  # PS: hallituspuolueena ei vaihtoehtobudjettia 2026 (puoluelehti 4/2025 oli tässä virheellisesti)
 
   # --- Löytöajo 2026-11-26: puolueiden sivukartat (lastmod ≥ 9/2025), vaihtoehtobudjetit 2027, 2026-ohjelmat ---
   # Keskusta (keskusta.fi) estää harvesterin 11/2026 (403) — Keskustan ohjelmat tulevat Pohtivasta.
@@ -173,12 +179,14 @@ sources:
     url: "https://www.sdp.fi/app/uploads/sites/2/2026/11/sdp-vaihtoehtobudjetti-2027.pdf"
     title: "SDP:n vaihtoehtobudjetti 2027"
     year: 2026
+    budget_year: 2027
   - party: SDP
     kind: varjobudjetti
     type: pdf
     url: "https://www.sdp.fi/app/uploads/sites/2/2026/11/laskelmia-sdp-n-vaihtoehtobudjetin-reformien-vaikutuksista.pdf"
     title: "Laskelmia SDP:n vaihtoehtobudjetin 2027 reformien vaikutuksista"
     year: 2026
+    budget_year: 2027
     min_chars: 500
   - party: KESK
     kind: varjobudjetti
@@ -186,6 +194,7 @@ sources:
     url: "https://keskusta.fi/wp-content/uploads/2026/11/Keskustan-vaihtoehtobudjetti-2027.pdf"
     title: "Keskustan vaihtoehtobudjetti 2027"
     year: 2026
+    budget_year: 2027
   - party: KOK
     kind: puolueohjelma
     type: web
@@ -249,6 +258,7 @@ sources:
     url: "https://www.kokoomus.fi/toivon-polku-kokoomuksen-vaihtoehtobudjetti/"
     title: "Toivon polku – Kokoomuksen vaihtoehtobudjetti 2021"
     year: 2020
+    budget_year: 2021
   - party: PS
     kind: puolueohjelma
     type: pdf
@@ -307,6 +317,7 @@ sources:
     url: "https://www.vihreat.fi/wp-content/uploads/2026/11/Vihreat_Vaihtoehtobudjetti_2027_WEB.pdf"
     title: "Vihreiden vaihtoehtobudjetti 2027"
     year: 2026
+    budget_year: 2027
   - party: VIHR
     kind: puolueohjelma
     type: pdf
@@ -337,6 +348,7 @@ sources:
     url: "https://vasemmisto.fi/ohjelmat/vasemmistoliiton-vaihtoehtobudjetti-2027/"
     title: "Vasemmistoliiton vaihtoehtobudjetti 2027"
     year: 2026
+    budget_year: 2027
   - party: VAS
     kind: puolueohjelma
     type: web
@@ -517,6 +529,7 @@ sources:
     url: "https://www.liikenyt.fi/s/Liike-Nyt-Vaihtoehtobudjetti-2027"
     title: "Liike Nytin vaihtoehtobudjetti 2027"
     year: 2026
+    budget_year: 2027
 
 
   # --- Hallitusohjelmat (ei puoluesidonnainen) ---
@@ -567,3 +580,174 @@ sources:
     type: pdf
     url: "https://valtioneuvosto.fi/documents/10184/1427398/Ratkaisujen+Suomi_FI_YHDISTETTY_netti.pdf"
     title: "Pääministeri Juha Sipilän hallitusohjelma 'Ratkaisujen Suomi' 27.5.2015"
+
+  # --- Vaihtoehtobudjetit 2020–2026 (kattavuustarkastus 27.12.2026) ---
+  # year = julkaisuvuosi, budget_year = vuosi, jota budjetti koskee. Puolueen oma sivu ensin;
+  # muuten eduskunnan avoimen rajapinnan PDF (budjetti on keskustelualoitteen liite).
+  - party: KOK
+    kind: varjobudjetti
+    type: pdf
+    url: "https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2019-AK-274715/pdf"
+    title: "Todellisia tulevaisuustekoja – Kokoomuksen vaihtoehtobudjetti 2020"
+    year: 2019
+    budget_year: 2020
+  - party: PS
+    kind: varjobudjetti
+    type: pdf
+    url: "https://www.perussuomalaiset.fi/wp-content/uploads/2019/11/Perussuomalaiset-vaihtoehtobudjetti-2020.pdf"
+    title: "Perusasiat kuntoon – Perussuomalaisten vaihtoehtobudjetti 2020"
+    year: 2019
+    budget_year: 2020
+  - party: KD
+    kind: varjobudjetti
+    type: pdf
+    url: "https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2019-AK-274292/pdf"
+    title: "Suomi, johon voit luottaa – Kristillisdemokraattien vaihtoehtobudjetti 2020"
+    year: 2019
+    budget_year: 2020
+  - party: PS
+    kind: varjobudjetti
+    type: pdf
+    url: "https://www.perussuomalaiset.fi/wp-content/uploads/2020/12/PerusS-vaihtoehtobudjetti-2021.pdf"
+    title: "Perussuomalainen vaihtoehto 2021 – Perussuomalaisten vaihtoehtobudjetti 2021"
+    year: 2020
+    budget_year: 2021
+  - party: KD
+    kind: varjobudjetti
+    type: pdf
+    url: "https://www.kd.fi/app/uploads/2020/11/KDn-vaihtoehtobudjetti-2021web.pdf"
+    title: "Suomi liikkeelle turvallisesti – Kristillisdemokraattien vaihtoehtobudjetti 2021"
+    year: 2020
+    budget_year: 2021
+  - party: PS
+    kind: varjobudjetti
+    type: pdf
+    url: "https://www.perussuomalaiset.fi/wp-content/uploads/2021/12/Perussuomalaisten-vaihtoehtobudjetti-2022.pdf"
+    title: "Perussuomalaisten vaihtoehtobudjetti 2022"
+    year: 2021
+    budget_year: 2022
+  - party: KD
+    kind: varjobudjetti
+    type: pdf
+    url: "https://www.kd.fi/app/uploads/2021/11/KD-vaihtoehtobudjetti2022web.pdf"
+    title: "Enemmän hyvinvointia – Kristillisdemokraattien vaihtoehtobudjetti 2022"
+    year: 2021
+    budget_year: 2022
+  - party: KOK
+    kind: varjobudjetti
+    type: web
+    url: "https://www.kokoomus.fi/kokoomuksen-vaihtoehtobudjetti-2023-kestavan-tulevaisuuden-valintoja/"
+    title: "Kestävän tulevaisuuden valintoja – Kokoomuksen vaihtoehtobudjetti 2023"
+    year: 2022
+    budget_year: 2023
+  - party: PS
+    kind: varjobudjetti
+    type: pdf
+    url: "https://www.perussuomalaiset.fi/wp-content/uploads/2022/11/Perussuomalaisten-vaihtoehtobudjetti_-2023_Netti.pdf"
+    title: "Perussuomalaisten vaihtoehtobudjetti 2023"
+    year: 2022
+    budget_year: 2023
+  - party: KD
+    kind: varjobudjetti
+    type: pdf
+    url: "https://www.kd.fi/app/uploads/2022/11/KD_vaihtoehtobudjetti_2023_nettiin.pdf"
+    title: "Suomeen suunnanmuutos – Kristillisdemokraattien vaihtoehtobudjetti 2023"
+    year: 2022
+    budget_year: 2023
+  - party: SDP
+    kind: varjobudjetti
+    type: pdf
+    url: "https://www.sdp.fi/uploads/sites/2/2023/11/sdp-vaihtoehtobudjetti-2024-4-verkkoon.pdf"
+    title: "SDP:n vaihtoehtobudjetti 2024"
+    year: 2023
+    budget_year: 2024
+  - party: KESK
+    kind: varjobudjetti
+    type: pdf
+    url: "https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2023-AK-42468/pdf"
+    title: "Revitäänkö vai rakennetaanko? – Keskustan vaihtoehtobudjetti 2024"
+    year: 2023
+    budget_year: 2024
+  - party: VIHR
+    kind: varjobudjetti
+    type: pdf
+    url: "https://www.vihreat.fi/wp-content/uploads/2023/11/vaihtoehtobudjetti2024.pdf"
+    title: "Vihreiden vaihtoehtobudjetti 2024"
+    year: 2023
+    budget_year: 2024
+  - party: VAS
+    kind: varjobudjetti
+    type: pdf
+    url: "https://vasemmisto.fi/wp-content/uploads/2023/11/Vaihtoehtobudjetti2024.pdf"
+    title: "Vasemmistoliiton vaihtoehtobudjetti 2024"
+    year: 2023
+    budget_year: 2024
+  - party: LIIK
+    kind: varjobudjetti
+    type: pdf
+    url: "https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2023-AK-43390/pdf"
+    title: "Radikaali kasvuohjelma – Liike Nytin vaihtoehtobudjetti 2024"
+    year: 2023
+    budget_year: 2024
+  - party: SDP
+    kind: varjobudjetti
+    type: pdf
+    url: "https://www.sdp.fi/uploads/sites/2/2024/11/vaihtoehtobudjetti-2025-suunnanmuutos-sdp.pdf"
+    title: "Suunnanmuutos – SDP:n vaihtoehtobudjetti 2025"
+    year: 2024
+    budget_year: 2025
+  - party: KESK
+    kind: varjobudjetti
+    type: pdf
+    url: "https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2024-AK-55509/pdf"
+    title: "Tuplataan talouskasvu, pelastetaan palvelut – Keskustan vaihtoehtobudjetti 2025"
+    year: 2024
+    budget_year: 2025
+  - party: VIHR
+    kind: varjobudjetti
+    type: pdf
+    url: "https://www.vihreat.fi/wp-content/uploads/2024/11/vaihtoehtobudjetti2025-.pdf"
+    title: "Toivoa tulevaan – Vihreiden vaihtoehtobudjetti 2025"
+    year: 2024
+    budget_year: 2025
+  - party: VAS
+    kind: varjobudjetti
+    type: pdf
+    url: "https://vasemmisto.fi/wp-content/uploads/2024/11/Vaihtoehtobudjetti2025.pdf"
+    title: "Vasemmistoliiton vaihtoehtobudjetti 2025"
+    year: 2024
+    budget_year: 2025
+  - party: LIIK
+    kind: varjobudjetti
+    type: pdf
+    url: "https://api.eduskunta.fi/api/v1/asiakirjat/edktunnus/EDK-2025-AK-57049/pdf"
+    title: "Jotta sinulla on varaa elää – Liike Nytin vaihtoehtobudjetti 2026"
+    year: 2025
+    budget_year: 2026
+  - party: LIB
+    kind: varjobudjetti
+    type: web
+    url: "https://liberaalipuolue.fi/rohkeuttapriorisoida/"
+    title: "Rohkeutta priorisoida – Liberaalipuolueen vaihtoehtobudjetti 2026"
+    year: 2025
+    budget_year: 2026
+
+  # --- Muut kattavuustarkastuksen löytämät ---
+  - party: PS
+    kind: puolueohjelma
+    type: pdf
+    url: "https://www.perussuomalaiset.fi/wp-content/uploads/2026/12/Talouspolitiikka2027webfinal.pdf"
+    title: "Perussuomalaisten talouspoliittinen ohjelma 2026"
+    year: 2026
+  - party: RKP
+    kind: eurovaaliohjelma
+    type: web
+    url: "https://sfp.fi/fi/politiikka/paatokset-ja-poliittiset-ohjelmat/rkpn-vaaliohjelma-ep-vaaleissa-2019/"
+    title: "RKP:n eurovaaliohjelma 2019"
+    year: 2019
+  - party: RKP
+    kind: kuntavaaliohjelma
+    type: web
+    url: "https://sfp.fi/fi/politiikka/paatokset-ja-poliittiset-ohjelmat/rkpn-aluevaaliohjelma-2022/"
+    title: "RKP:n aluevaaliohjelma 2022"
+    year: 2021

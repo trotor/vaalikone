@@ -31,5 +31,10 @@ PRAGMA journal_mode=DELETE;
 VACUUM;
 SQL
 
+# Vajaata aineistoa ei jaeta: sama tarkastus kuin scripts/paivita_sovelluskanta.sh:ssä
+PATH="$PWD/.venv/bin:$PATH"
+vaalikone export app --source "$TMP/vaalikone.db" --out "$TMP/app.db"
+vaalikone coverage --db "$TMP/vaalikone.db" --app "$TMP/app.db"
+
 gzip -9 -c "$TMP/vaalikone.db" > data/vaalikone.db.gz
 ls -lh data/vaalikone.db.gz
