@@ -284,6 +284,30 @@ extension View {
     }
 }
 
+/// Äänestyksen tulossivu eduskunnan sivustolla, tai pelkkä tunnus, jos osoitetta ei voi muodostaa.
+struct Eduskuntalinkki: View {
+    let tunnus: String
+
+    var body: some View {
+        if let lahde = Aanestys.lahde(tunnus: tunnus) {
+            // Numero näkyviin: eduskunnan sivu avaa joskus saman asian viereisen äänestyksen
+            Link(destination: lahde) {
+                Label {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Avaa eduskunnan tulossivu")
+                        Text("Istunnon äänestys \(lahde.pathComponents.suffix(3).joined(separator: "/"))")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                } icon: {
+                    Image(systemName: "arrow.up.right.square")
+                }
+            }
+        } else {
+            LabeledContent("Äänestyksen tunnus", value: tunnus)
+        }
+    }
+}
+
 struct Dokumenttikohde: Hashable {
     let dokumentti: Dokumentti
     var termit: [String] = []
@@ -318,7 +342,7 @@ struct TietojaNakyma: View {
                     }
                 }
                 Section("Tarkistettavuus") {
-                    Text("Jokaisesta dokumentista on linkki alkuperäiseen lähteeseen. Äänestyksistä näkyvät päivä ja asiakirjan tunnus, joilla voit etsiä ne eduskunnan sivuilta.")
+                    Text("Jokaisesta dokumentista on linkki alkuperäiseen lähteeseen ja jokaisesta äänestyksestä eduskunnan tulossivulle. Voit siis tarkistaa itse, mihin tieto perustuu.")
                 }
                 Section("Rajoitukset") {
                     Text("Aineisto ei ole täydellinen. Kun puolueelta ei löydy osumaa, se ei tarkoita, ettei puolueella ole kantaa.")

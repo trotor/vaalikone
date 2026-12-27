@@ -2,7 +2,7 @@ import Foundation
 
 /// Sovelluskanta (`vaalikone export app`). Kaikki kyselyt ajetaan pois pääsäikeestä.
 public actor Kanta {
-    public static let rakenneversio = "1"
+    public static let rakenneversio = "2"
 
     private let yhteys: Yhteys
     public nonisolated let tiedot: Aineistotiedot
@@ -228,7 +228,41 @@ public actor Kanta {
             })
     }
 
+    /// Äänestykset, joissa hallituksen (tai opposition) ryhmistä ainakin yhden enemmistö oli jaa ja
+    /// ainakin yhden ei. Hallitus on äänestyspäivän hallitus. Uusin ensin.
+    public func rintamat(_ rajaus: Aanestysrajaus, puoli: Puoli, raja: Int = 50) throws -> Tulossivu<Rintama> {
+        guard let (ehto, arvot) = try aanestysehto(rajaus) else { return Tulossivu(yhteensa: 0, tulokset: []) }
+        let omalla = "g.party IS NOT NULL AND h.party IS \(puoli == .hallitus ? "NOT NULL" : "NULL")"
+        func summat(_ h: String) -> String {
+            ["jaa", "ei", "tyhja", "poissa"].map { "sum(iif(h.party IS \(h), g.\($0), 0))" }.joined(separator: ", ")
+        }
+        let mista = """
+            FROM votings v JOIN voting_groups g ON g.voting = v.id
+            LEFT JOIN government_parties h
+                ON h.party = g.party AND v.voted_at >= h.first_day AND v.voted_at < h.end_day
+            WHERE \(ehto) AND EXISTS (SELECT 1 FROM government_parties k
+                WHERE v.voted_at >= k.first_day AND v.voted_at < k.end_day)
+            GROUP BY v.id
+            HAVING sum(\(omalla) AND g.jaa > g.ei) > 0 AND sum(\(omalla) AND g.ei > g.jaa) > 0
+            """
+        return Tulossivu(
+            yhteensa: try yhteys.luku("SELECT count(*) FROM (SELECT v.id \(mista))", arvot),
+            tulokset: try yhteys.rivit("""
+                SELECT \(Self.aanestyssarakkeet), \(summat("NOT NULL")), \(summat("NULL")),
+                    group_concat(iif(\(omalla) AND g.jaa > g.ei, g.party, NULL)),
+                    group_concat(iif(\(omalla) AND g.ei > g.jaa, g.party, NULL))
+                \(mista) ORDER BY v.voted_at DESC, v.id DESC LIMIT ?
+                """, arvot + [.luku(raja)]) {
+                Rintama(aanestys: Self.aanestys($0), hallitus: Self.aanet($0, 11), oppositio: Self.aanet($0, 15),
+                        jaa: Self.lista($0.teksti(19)), ei: Self.lista($0.teksti(20)))
+            })
+    }
+
     // MARK: - Apurit
+
+    private static func lista(_ teksti: String?) -> [String] {
+        (teksti ?? "").split(separator: ",").map(String.init).sorted()
+    }
 
     private static let dokumenttisarakkeet = "d.id, d.title, d.party, d.type, d.year, d.published_at, d.url"
     private static let aanestyssarakkeet = """

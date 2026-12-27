@@ -14,8 +14,8 @@ struct KantaTests {
     @Test func puuttuvaTaiVääräKantaKerrotaan() throws {
         #expect(throws: KantaVirhe.puuttuu) { try Kanta(url: nil) }
         #expect(throws: KantaVirhe.puuttuu) { try Kanta(url: URL(filePath: "/ei/ole.db")) }
-        let vanha = try Testikanta.luo(versio: "2")
-        #expect(throws: KantaVirhe.vaaraVersio("2")) { try Kanta(url: vanha) }
+        let vanha = try Testikanta.luo(versio: "1")
+        #expect(throws: KantaVirhe.vaaraVersio("1")) { try Kanta(url: vanha) }
     }
 
     @Test func hakuNäyttääOsumakohdan() async throws {
@@ -52,6 +52,7 @@ struct KantaTests {
         _ = try await kanta.vertaa(kysely, puolueet: ["AAA", "BBB"])
         _ = try await kanta.puolueparit(.init(kysely: kysely))
         _ = try await kanta.hajonnat(.init(kysely: kysely))
+        _ = try await kanta.rintamat(.init(kysely: kysely), puoli: .oppositio)
         #expect(try await kanta.hae("ydinvoima").sivu.yhteensa == 4)
     }
 
@@ -168,6 +169,25 @@ struct LouhintaTests {
         #expect(try await kanta.hajonnat(.init(), puolue: "CCC").tulokset.map(\.id) == ["3-CCC", "5-CCC"])
         #expect(try await kanta.hajonnat(.init(kausi: .edellinen)).yhteensa == 0)
     }
+
+    @Test func rintamatÄänestyspäivänHallituksenMukaan() async throws {
+        // 1: edellinen hallitus AAA + BBB. 2, 4, 5: nykyinen AAA + CCC. 3: CCC:n tasatilanne ei ole kanta.
+        let hallitus = try await kanta.rintamat(.init(kausi: .kaikki), puoli: .hallitus)
+        #expect(hallitus.tulokset.map(\.id) == [5, 4, 2, 1])
+        #expect(hallitus.yhteensa == 4)
+        #expect(hallitus.tulokset[0].jaa == ["CCC"] && hallitus.tulokset[0].ei == ["AAA"])
+        #expect(hallitus.tulokset[3].jaa == ["AAA"] && hallitus.tulokset[3].ei == ["BBB"])
+        // Summissa on myös puolueeton ryhmä Z, kuten eduskunnan omissa luvuissa
+        #expect(hallitus.tulokset[0].hallitus == Aanimaarat(jaa: 5, ei: 10, tyhja: 2, poissa: 4))
+        #expect(hallitus.tulokset[0].oppositio == Aanimaarat(jaa: 1, ei: 11, tyhja: 1, poissa: 2))
+        #expect(try await kanta.rintamat(.init(kausi: .kaikki, budjetti: false), puoli: .hallitus).yhteensa == 3)
+        #expect(try await kanta.rintamat(.init(kausi: .kaikki), puoli: .oppositio).yhteensa == 0)
+    }
+
+    @Test func äänestyksenLähdeosoite() {
+        #expect(Aanestys.lahde(tunnus: "2022-84-3")?.absoluteString == "https://www.eduskunta.fi/aanestystulos/3/84/2022")
+        #expect(Aanestys.lahde(tunnus: "t1") == nil)
+    }
 }
 
 /// Nopeus oikealla kannalla: VAALIKONE_KANTA=/polku/vaalikone-app.db swift test -c release
@@ -188,6 +208,9 @@ struct NopeusTests {
         try await aika("aihe vuosittain") { try await kanta.aiheVuosittain(kanta.aiheenEhto("suomessa")!).count }
         try await aika("puolueparit") { try await kanta.puolueparit(.init(kausi: .kaikki)).count }
         try await aika("hajonnat") { try await kanta.hajonnat(.init(kausi: .kaikki)).yhteensa }
+        for puoli in Puoli.allCases {
+            try await aika("rintamat \(puoli)") { try await kanta.rintamat(.init(kausi: .kaikki), puoli: puoli).yhteensa }
+        }
         try await aika("äänestykset laki") { try await kanta.aanestykset(.init(kausi: .kaikki, kysely: "laki")).yhteensa }
     }
 }

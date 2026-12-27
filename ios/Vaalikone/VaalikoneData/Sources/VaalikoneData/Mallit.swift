@@ -121,6 +121,16 @@ public struct Aanestys: Sendable, Hashable, Identifiable {
 
     public var paiva: String { Paivays.suomeksi(aika) ?? "Päivä puuttuu" }
 
+    /// Tämän äänestyksen tulossivu eduskunnan sivustolla.
+    public var lahde: URL? { Self.lahde(tunnus: tunnus) }
+
+    /// Tunnus on vuosi-istunto-numero. Osoitemalli on eduskunnan linkitysohjeesta (27.12.2026):
+    /// /aanestystulos/numero/istunto/vuosi.
+    public static func lahde(tunnus: String) -> URL? {
+        guard let osat = tunnus.wholeMatch(of: /(\d{4})-(\d+)-(\d+)/) else { return nil }
+        return URL(string: "https://www.eduskunta.fi/aanestystulos/\(osat.3)/\(osat.2)/\(osat.1)")
+    }
+
     /// Mitä jaa ja ei tarkoittavat, jos otsikko kertoo sen muodossa "X JAA / Y EI".
     public var vaihtoehdot: (jaa: String, ei: String)? {
         guard otsikko.hasSuffix(" EI"),
@@ -215,6 +225,23 @@ public struct Hajonta: Sendable, Hashable, Identifiable {
     public var id: String { "\(aanestys.id)-\(puolue)" }
     /// Ryhmän vähemmistöön jääneiden äänten määrä.
     public var vahemmisto: Int { min(aanet.jaa, aanet.ei) }
+}
+
+public enum Puoli: String, Sendable, CaseIterable, Identifiable {
+    case hallitus, oppositio
+    public var id: String { rawValue }
+    public var nimi: String { self == .hallitus ? "Hallitus" : "Oppositio" }
+}
+
+/// Äänestys, jossa saman puolen ryhmien enemmistöt olivat vastakkain.
+public struct Rintama: Sendable, Hashable, Identifiable {
+    public let aanestys: Aanestys
+    public let hallitus: Aanimaarat
+    public let oppositio: Aanimaarat
+    /// Valitun puolen puolueet ryhmän enemmistön mukaan.
+    public let jaa: [String]
+    public let ei: [String]
+    public var id: Int { aanestys.id }
 }
 
 public enum Paivays {

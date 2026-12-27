@@ -22,7 +22,15 @@ from vaalikone.query.links import public_url
 logger = logging.getLogger(__name__)
 
 # Kasvata, kun taulut tai sarakkeet muuttuvat: sovellus tarkistaa tämän ennen käyttöä
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
+
+# Hallituspuolueet: ensimmäinen päivä, päättymispäivä (ei mukana) ja puolueet. Vienti vertaa
+# näitä eduskunnan omiin hallitus–oppositio-lukuihin, joten uusi hallitus pitää lisätä tähän.
+# Pääministerin valinnasta 6.6.2019 eduskunta ei anna jakoa, joten alku on seuraava päivä.
+GOVERNMENTS = (
+    ("2019-06-07", "2023-06-20", ("SDP", "KESK", "VIHR", "VAS", "RKP")),
+    ("2023-06-20", "9999", ("KOK", "PS", "RKP", "KD")),
+)
 
 DOCUMENT_TYPES = (
     ContentType.VAALIOHJELMA,
@@ -65,6 +73,10 @@ CREATE TABLE voting_groups (
     group_name TEXT, party TEXT,
     jaa INTEGER NOT NULL, ei INTEGER NOT NULL, tyhja INTEGER NOT NULL, poissa INTEGER NOT NULL,
     PRIMARY KEY (voting, group_code)
+) WITHOUT ROWID;
+CREATE TABLE government_parties (
+    first_day TEXT NOT NULL, end_day TEXT NOT NULL, party TEXT NOT NULL,
+    PRIMARY KEY (first_day, party)
 ) WITHOUT ROWID;
 """
 
@@ -156,6 +168,21 @@ def export_app_db(source: Path, target: Path) -> dict[str, int]:
     return counts
 
 
+def _check_government(voting_id: str, voted_at: str | None, groups: dict, sides: dict) -> None:
+    """Hallitusryhmien äänet laskettuna GOVERNMENTS-listasta = eduskunnan ilmoittama summa."""
+    official = sides.get("Hallitusryhmät")
+    if not official or not voted_at:
+        return
+    parties = next((p for first, end, p in GOVERNMENTS if first <= voted_at < end), ())
+    for choice in _CHOICES:
+        votes = sum(g.get(choice, 0) for g in groups.values() if g.get("party") in parties)
+        if votes != (official.get(choice) or 0):
+            raise ValueError(
+                f"Äänestys {voting_id} ({voted_at[:10]}): hallitusryhmien äänet eivät täsmää. "
+                "Tarkista GOVERNMENTS."
+            )
+
+
 def _copy(src: sqlite3.Connection, out: sqlite3.Connection) -> dict[str, int]:
     out.executescript(SCHEMA)
     out.executemany(
@@ -189,11 +216,14 @@ def _copy(src: sqlite3.Connection, out: sqlite3.Connection) -> dict[str, int]:
     )
 
     votings = src.execute(
-        """SELECT voting_id, voted_at, title, item_title, stage, document_ref, result, group_results
+        """SELECT voting_id, voted_at, title, item_title, stage, document_ref, result,
+                  group_results, government_opposition
            FROM votings WHERE NOT cancelled ORDER BY voted_at, voting_id"""
     )
-    for number, (*columns, result, groups) in enumerate(votings, start=1):
+    for number, (*columns, result, groups, sides) in enumerate(votings, start=1):
         totals = (json.loads(result) if result else None) or {}
+        groups = (json.loads(groups) if groups else None) or {}
+        _check_government(*columns[:2], groups, (json.loads(sides) if sides else None) or {})
         out.execute(
             "INSERT INTO votings VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (number, *columns, *(totals.get(c) for c in _CHOICES)),
@@ -202,9 +232,14 @@ def _copy(src: sqlite3.Connection, out: sqlite3.Connection) -> dict[str, int]:
             "INSERT INTO voting_groups VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
             (
                 (number, code, g.get("name"), g.get("party"), *(g.get(c, 0) for c in _CHOICES))
-                for code, g in ((json.loads(groups) if groups else None) or {}).items()
+                for code, g in groups.items()
             ),
         )
+
+    out.executemany(
+        "INSERT INTO government_parties VALUES (?, ?, ?)",
+        ((first, end, party) for first, end, parties in GOVERNMENTS for party in parties),
+    )
 
     for table in ("documents_fts", "votings_fts"):
         out.execute(f"INSERT INTO {table}({table}) VALUES ('rebuild')")

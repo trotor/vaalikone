@@ -6,7 +6,7 @@ Kotinäytön nimi on Louhi. Bundle id on `fi.inetor.vaalikone`. Kehittäjätiimi
 
 | Välilehti | Sisältö |
 |---|---|
-| Tutki | Aihe ajassa, ketkä äänestävät samoin, rivit hajosivat |
+| Tutki | Aihe ajassa, ketkä äänestävät samoin, rivit hajosivat, hallitus ja oppositio |
 | Haku | Dokumenttihaku, rajaus puolueen ja tyypin mukaan, lukunäkymä ja lähdelinkki |
 | Puolueet | Puolueen dokumentit, 2–3 puolueen vertailu aiheesta |
 | Kysely | Väitteet palvelimelta (`Kyselylahde`), vertailu puolueiden äänestyksiin. Vastauksia ei tallenneta eikä lähetetä |
@@ -55,5 +55,5 @@ VAALIKONE_KANTA=$PWD/vaalikone-app.db swift test --package-path ios/Vaalikone/Va
 Testikanta luodaan ajon aikana `app_db.py`:n skeemasta, joten testit huomaavat rakenteen muutokset.
 
 Kehitysversion voi avata suoraan näkymään: `-valilehti louhi|haku|puolueet|aanestykset|kysely`,
-`-louhi aihe|parit|hajonta`, `-kysely ydinvoima`, `-vertaa SDP,KOK`, `-valilehti kysely -vastaa 20`,
+`-louhi aihe|parit|hajonta|rintamat`, `-kysely ydinvoima`, `-vertaa SDP,KOK`, `-valilehti kysely -vastaa 20`,
 `-palvelin http://localhost:8004/mcp`.

@@ -256,6 +256,7 @@ private struct PerusteluNakyma: View {
                         Text(k.selitys).font(.footnote).foregroundStyle(.secondary)
                     }
                     Aanestyslinkki(kohta: k)
+                    Eduskuntalinkki(tunnus: k.aanestystunnus).font(.footnote)
                 }
             }
         }

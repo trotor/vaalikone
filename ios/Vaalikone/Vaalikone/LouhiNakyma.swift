@@ -3,7 +3,7 @@ import SwiftUI
 import VaalikoneData
 
 struct LouhiNakyma: View {
-    private enum Kohde: String, Hashable { case aihe, parit, hajonta }
+    private enum Kohde: String, Hashable { case aihe, parit, hajonta, rintamat }
     @State private var polku = NavigationPath(Kaynnistys.arvo("louhi").flatMap(Kohde.init).map { [$0] } ?? [])
 
     var body: some View {
@@ -16,6 +16,8 @@ struct LouhiNakyma: View {
                            "arrow.triangle.merge")
                     linkki(.hajonta, "Rivit hajosivat", "Äänestykset, joissa sama ryhmä äänesti sekä jaa että ei",
                            "arrow.triangle.branch")
+                    linkki(.rintamat, "Hallitus ja oppositio", "Äänestykset, joissa hallituksen tai opposition ryhmät olivat eri kannoilla",
+                           "rectangle.split.2x1")
                 } footer: {
                     AineistonPaiva()
                 }
@@ -26,6 +28,7 @@ struct LouhiNakyma: View {
                 case .aihe: AiheNakyma()
                 case .parit: ParitNakyma()
                 case .hajonta: HajontaNakyma()
+                case .rintamat: RintamatNakyma()
                 }
             }
             .navigationDestination(for: Puheenvuorokohde.self) { PuheenvuorotNakyma(kohde: $0) }
@@ -374,5 +377,69 @@ struct HajontaNakyma: View {
         .textInputAutocapitalization(.never)
         .onChange(of: rajaus) { raja = 50 }
         .onChange(of: puolue) { raja = 50 }
+    }
+}
+
+// MARK: - Hallitus ja oppositio
+
+struct RintamatNakyma: View {
+    private struct Avain: Equatable, Sendable {
+        var rajaus: Aanestysrajaus
+        var puoli: Puoli
+        var raja: Int
+    }
+
+    @State private var rajaus = Aanestysrajaus(kysely: Kaynnistys.arvo("kysely") ?? "", budjetti: false)
+    @State private var puoli = Puoli.hallitus
+    @State private var raja = 50
+
+    var body: some View {
+        List {
+            Section {
+                Picker("Kumpi rikkoutui", selection: $puoli) {
+                    ForEach(Puoli.allCases) { Text($0.nimi).tag($0) }
+                }
+                .pickerStyle(.segmented)
+                RajausOsio(rajaus: $rajaus)
+            }
+            Lataus(avain: Avain(rajaus: rajaus, puoli: puoli, raja: raja), viive: .milliseconds(250)) { kanta, a in
+                (try await kanta.rintamat(a.rajaus, puoli: a.puoli, raja: a.raja),
+                 try await kanta.aanestykset(a.rajaus, raja: 0).yhteensa,
+                 try await kanta.aanestyshaunKuvaus(a.rajaus.kysely))
+            } sisalto: { sivu, kaikki, ehto in
+                if sivu.tulokset.isEmpty {
+                    ContentUnavailableView("Ei äänestyksiä", systemImage: "rectangle.split.2x1",
+                                           description: Text("Näillä rajauksilla ryhmät eivät olleet eri kannoilla."))
+                } else {
+                    Section {
+                        ForEach(sivu.tulokset) { r in
+                            NavigationLink(value: r.aanestys) {
+                                AanestysRivi(aanestys: r.aanestys) {
+                                    Text("\(puoli.nimi): jaa \(r.jaa.joined(separator: ", ")), ei \(r.ei.joined(separator: ", "))")
+                                        .font(.footnote)
+                                    Aanipalkki(r.hallitus, nimi: "Hallitus")
+                                    Aanipalkki(r.oppositio, nimi: "Oppositio")
+                                }
+                            }
+                        }
+                        LisaaPainike(naytetty: sivu.tulokset.count, yhteensa: sivu.yhteensa, raja: $raja)
+                    } header: {
+                        Text("\(sivu.yhteensa.ryhmitelty) / \(kaikki.ryhmitelty) äänestystä, uusin ensin\(ehto.map { ", haku \($0)" } ?? "")")
+                            .textCase(nil)
+                    }
+                    Section {
+                        Laskutapa(teksti: "Rintama rikkoutui, kun saman puolen ryhmistä ainakin yksi äänesti enemmän jaa ja ainakin yksi enemmän ei. Ryhmän sisäiset yksittäiset poikkeamat eivät riitä: ne näkyvät kohdassa Rivit hajosivat. Hallituspuolueet ovat äänestyspäivän hallituksen puolueet: 20.6.2023 alkaen KOK, PS, RKP ja KD, sitä ennen 7.6.2019 alkaen SDP, KESK, VIHR, VAS ja RKP. Aiemmat äänestykset eivät ole mukana. Oppositiopuolueilla ei ole yhteistä ohjelmaa, joten niiden eri kannat ovat tavallisia. Luku ei kerro, miksi ryhmät äänestivät eri tavoin.")
+                    }
+                }
+            }
+        }
+        .navigationTitle("Hallitus ja oppositio")
+        .navigationBarTitleDisplayMode(.inline)
+        .searchable(text: $rajaus.kysely, placement: .navigationBarDrawer(displayMode: .always),
+                    prompt: "Rajaa aiheeseen")
+        .autocorrectionDisabled()
+        .textInputAutocapitalization(.never)
+        .onChange(of: rajaus) { raja = 50 }
+        .onChange(of: puoli) { raja = 50 }
     }
 }

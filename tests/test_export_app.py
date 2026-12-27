@@ -100,6 +100,15 @@ def test_no_personal_data_tables(app_db):
     )
 
 
+async def test_export_stops_when_government_list_is_outdated(source_db, tmp_path):
+    with sqlite3.connect(source_db) as db:
+        db.execute("""UPDATE votings SET voted_at = '2026-05-01 10:00:00',
+                      government_opposition = '{"Hallitusryhmät": {"jaa": 40, "ei": 1}}'
+                      WHERE voting_id = '2026-1-1'""")
+    with pytest.raises(ValueError, match="GOVERNMENTS"):  # SDP ei ole hallituksessa 2026
+        export_app_db(source_db, tmp_path / "app.db")
+
+
 def test_failed_export_keeps_old_file(tmp_path):
     broken = tmp_path / "broken.db"
     broken.write_bytes(b"")

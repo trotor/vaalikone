@@ -15,7 +15,7 @@ enum Testikanta {
         ("AAA", 2025, "Eläkkeet."),
     ]
 
-    static func luo(versio: String = "1") throws -> URL {
+    static func luo(versio: String = "2") throws -> URL {
         let juuri = URL(filePath: #filePath).deletingLastPathComponent()
             .appending(path: "../../../../../src/vaalikone/export/app_db.py").standardizedFileURL
         let viejä = try String(contentsOf: juuri, encoding: .utf8)
@@ -58,6 +58,8 @@ enum Testikanta {
         }
         // Puolueeton yhden edustajan ryhmä ei saa näkyä puoluevertailuissa
         sql += """
+            INSERT INTO government_parties VALUES ('2019-06-07', '2023-06-20', 'AAA'), ('2019-06-07', '2023-06-20', 'BBB'),
+                ('2023-06-20', '9999', 'AAA'), ('2023-06-20', '9999', 'CCC');
             INSERT INTO voting_groups VALUES (5, 'zz', 'Ryhmä Z', NULL, 1, 1, 0, 0);
             INSERT INTO documents_fts(documents_fts) VALUES ('rebuild');
             INSERT INTO votings_fts(votings_fts) VALUES ('rebuild');
