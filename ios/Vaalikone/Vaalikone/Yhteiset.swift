@@ -1,0 +1,290 @@
+import SwiftUI
+import VaalikoneData
+
+extension Color {
+    /// Jaa ja ei ovat tarkoituksella sininen ja oranssi: vihreä ja punainen näyttäisivät arvioilta.
+    static let jaa = Color(vaalea: 0x2A78D6, tumma: 0x3987E5)
+    static let ei = Color(vaalea: 0xEB6834, tumma: 0xD95926)
+
+    init(vaalea: UInt32, tumma: UInt32) {
+        self.init(uiColor: UIColor { piirteet in
+            let v = piirteet.userInterfaceStyle == .dark ? tumma : vaalea
+            return UIColor(red: CGFloat(v >> 16 & 0xFF) / 255, green: CGFloat(v >> 8 & 0xFF) / 255,
+                           blue: CGFloat(v & 0xFF) / 255, alpha: 1)
+        })
+    }
+}
+
+extension Osuus {
+    var prosentti: String { arvo.formatted(.percent.precision(.fractionLength(0)).locale(.suomi)) }
+    var luvut: String { "\(osumat.ryhmitelty) / \(kaikki.ryhmitelty)" }
+}
+
+extension Int {
+    var ryhmitelty: String { formatted(.number.locale(.suomi)) }
+}
+
+extension Locale {
+    static let suomi = Locale(identifier: "fi_FI")
+}
+
+/// Teksti, jossa osumat on lihavoitu ja taustavärjätty.
+func korostettu(_ palat: [Pala]) -> AttributedString {
+    palat.reduce(into: AttributedString()) { tulos, pala in
+        var osa = AttributedString(pala.teksti)
+        if pala.osuma { osa.korosta() }
+        tulos += osa
+    }
+}
+
+func korostettu(_ teksti: String, termit: [String]) -> AttributedString {
+    var tulos = AttributedString()
+    var kohta = teksti.startIndex
+    for osuma in Hakusanat.osumat(teksti, termit: termit) {
+        tulos += AttributedString(teksti[kohta..<osuma.lowerBound])
+        var osa = AttributedString(teksti[osuma])
+        osa.korosta()
+        tulos += osa
+        kohta = osuma.upperBound
+    }
+    return tulos + AttributedString(teksti[kohta...])
+}
+
+private extension AttributedString {
+    mutating func korosta() {
+        self.inlinePresentationIntent = .stronglyEmphasized
+        self.backgroundColor = .yellow.opacity(0.35)
+    }
+}
+
+/// Lataa arvon aina, kun avain vaihtuu. Vanha tulos jää näkyviin, kunnes uusi on valmis.
+struct Lataus<Avain: Equatable & Sendable, Tulos: Sendable, Sisalto: View>: View {
+    @Environment(\.kanta) private var kanta
+    let avain: Avain
+    /// Kirjoitettaessa odotetaan hetki, ettei jokaisesta kirjaimesta tule omaa hakua.
+    var viive: Duration = .zero
+    let hae: @Sendable (Kanta, Avain) async throws -> Tulos
+    @ViewBuilder let sisalto: (Tulos) -> Sisalto
+
+    @State private var tulos: Result<Tulos, any Error>?
+
+    var body: some View {
+        Group {
+            switch tulos {
+            case .success(let arvo): sisalto(arvo)
+            case .failure(let virhe):
+                Label(virhe.localizedDescription, systemImage: "exclamationmark.triangle")
+            case nil:
+                ProgressView().frame(maxWidth: .infinity)
+            }
+        }
+        .task(id: avain) {
+            guard let kanta else { return }
+            do {
+                if tulos != nil { try await Task.sleep(for: viive) }
+                let arvo = try await hae(kanta, avain)
+                try Task.checkCancellation()
+                tulos = .success(arvo)
+            } catch is CancellationError {
+            } catch {
+                tulos = .failure(error)
+            }
+        }
+    }
+}
+
+struct DokumenttiRivi: View {
+    let dokumentti: Dokumentti
+    var kohta: [Pala] = []
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(tiedot).font(.caption).foregroundStyle(.secondary)
+            Text(dokumentti.otsikko).font(.subheadline.weight(.semibold)).lineLimit(4)
+            if !kohta.isEmpty {
+                Text(korostettu(kohta)).font(.subheadline)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private var tiedot: String {
+        [dokumentti.puolue, dokumentti.tyypinNimi, dokumentti.vuosi.map(String.init)]
+            .compactMap { $0 }.joined(separator: " · ")
+    }
+}
+
+struct AanestysRivi<Lisa: View>: View {
+    let aanestys: Aanestys
+    @ViewBuilder var lisa: Lisa
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text([aanestys.paiva, aanestys.asiakirja].compactMap { $0 }.joined(separator: " · "))
+                .font(.caption).foregroundStyle(.secondary)
+            Text(aanestys.otsikko).font(.subheadline.weight(.semibold)).lineLimit(5)
+            Text(aanestys.asia).font(.footnote).foregroundStyle(.secondary).lineLimit(3)
+            lisa
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Jaa- ja ei-äänet palkkina ja aina myös lukuina.
+struct Aanipalkki: View {
+    let nimi: String?
+    let aanet: Aanimaarat
+    @ScaledMetric private var korkeus = 8.0
+
+    init(_ aanet: Aanimaarat, nimi: String? = nil) {
+        self.aanet = aanet
+        self.nimi = nimi
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                if let nimi { Text(nimi).fontWeight(.semibold) }
+                Spacer(minLength: 0)
+                Text("Jaa \(aanet.jaa)").monospacedDigit()
+                Text("Ei \(aanet.ei)").monospacedDigit()
+            }
+            .font(.footnote)
+            GeometryReader { tila in
+                let summa = aanet.jaa + aanet.ei
+                HStack(spacing: aanet.jaa > 0 && aanet.ei > 0 ? 2 : 0) {
+                    if summa == 0 {
+                        Rectangle().fill(.quaternary)
+                    } else {
+                        Rectangle().fill(Color.jaa)
+                            .frame(width: max(0, tila.size.width - 2) * Double(aanet.jaa) / Double(summa))
+                        if aanet.ei > 0 { Rectangle().fill(Color.ei) }
+                    }
+                }
+                .clipShape(.rect(cornerRadius: 3))
+            }
+            .frame(height: korkeus)
+            .accessibilityHidden(true)
+        }
+    }
+}
+
+struct Osuuspalkki: View {
+    let osuus: Double
+    /// Palkin täysi pituus vastaa tätä osuutta.
+    var enintaan = 1.0
+    @ScaledMetric private var korkeus = 8.0
+
+    var body: some View {
+        GeometryReader { tila in
+            ZStack(alignment: .leading) {
+                Capsule().fill(.quaternary)
+                Capsule().fill(Color.jaa)
+                    .frame(width: enintaan > 0 ? tila.size.width * min(1, osuus / enintaan) : 0)
+            }
+        }
+        .frame(height: korkeus)
+        .accessibilityHidden(true)
+    }
+}
+
+/// Lyhyt selitys siitä, miten näkymän luvut on laskettu.
+struct Laskutapa: View {
+    let teksti: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Label("Näin luku on laskettu", systemImage: "function").font(.footnote.weight(.semibold))
+            Text(teksti).font(.footnote).foregroundStyle(.secondary)
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// "Näytä lisää", kun osumia on enemmän kuin ladattu.
+struct LisaaPainike: View {
+    let naytetty: Int
+    let yhteensa: Int
+    @Binding var raja: Int
+
+    var body: some View {
+        if naytetty < yhteensa {
+            Button("Näytä lisää (\((yhteensa - naytetty).ryhmitelty) jäljellä)") { raja += 50 }
+        }
+    }
+}
+
+struct AineistonPaiva: View {
+    @Environment(\.kanta) private var kanta
+
+    var body: some View {
+        if let t = kanta?.tiedot {
+            Text("Aineisto: äänestykset \(t.viimeisinAanestys) asti. Sovellus ei anna äänestyssuositusta.")
+        }
+    }
+}
+
+/// Tietoja-painike jokaisen välilehden yläreunaan.
+struct TietojaPainike: ViewModifier {
+    @State private var auki = false
+
+    func body(content: Content) -> some View {
+        content
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Tietoja", systemImage: "info.circle") { auki = true }
+                }
+            }
+            .sheet(isPresented: $auki) { TietojaNakyma() }
+    }
+}
+
+extension View {
+    func tietojaPainike() -> some View { modifier(TietojaPainike()) }
+
+    /// Kaikkien välilehtien yhteiset kohdenäkymät.
+    func kohteet() -> some View {
+        navigationDestination(for: Dokumenttikohde.self) { DokumenttiNakyma(kohde: $0) }
+            .navigationDestination(for: Aanestys.self) { AanestysNakyma(aanestys: $0) }
+    }
+}
+
+struct Dokumenttikohde: Hashable {
+    let dokumentti: Dokumentti
+    var termit: [String] = []
+}
+
+struct TietojaNakyma: View {
+    @Environment(\.kanta) private var kanta
+    @Environment(\.dismiss) private var sulje
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section("Mikä tämä on") {
+                    Text("Kokeiluversio, jolla voit louhia suomalaista poliittista aineistoa: puolueiden ohjelmia, vaihtoehtobudjetteja, ryhmäpuheenvuoroja ja eduskunnan äänestyksiä.")
+                    Text("Sovellus ei anna äänestyssuositusta eikä arvioi puolueita. Se näyttää lähteet ja laskelmia niistä. Tulkinta jää sinulle.")
+                        .fontWeight(.semibold)
+                }
+                if let t = kanta?.tiedot {
+                    Section("Aineisto") {
+                        LabeledContent("Äänestykset asti", value: t.viimeisinAanestys)
+                        LabeledContent("Aineisto koottu", value: t.luotu)
+                        LabeledContent("Dokumentteja", value: t.dokumentteja.ryhmitelty)
+                        LabeledContent("Äänestyksiä", value: t.aanestyksia.ryhmitelty)
+                    }
+                }
+                Section("Rajoitukset") {
+                    Text("Aineisto ei ole täydellinen. Kun puolueelta ei löydy osumaa, se ei tarkoita, ettei puolueella ole kantaa.")
+                    Text("Haku etsii sanojen alkuja, joten yhdyssanan jälkiosa ei osu: ”voima” ei löydä sanaa ”ydinvoima”. PDF-tiedostoista luetuissa teksteissä tavutetut sanat voivat jäädä löytymättä.")
+                }
+                Section("Tietosuoja") {
+                    Text("Haut ja laskelmat tehdään puhelimessa. Sovellus ei lähetä tietoja. Lähdelinkit avautuvat selaimeen.")
+                }
+            }
+            .navigationTitle("Tietoja")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { Button("Valmis") { sulje() } }
+        }
+    }
+}
