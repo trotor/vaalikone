@@ -93,6 +93,7 @@ struct VertailuNakyma: View {
     @State private var aineisto = Aineisto.kaikki
     @Environment(\.dynamicTypeSize) private var tekstikoko
     @Environment(\.horizontalSizeClass) private var leveys
+    @State private var alue: CGFloat = 0
 
     var body: some View {
         ScrollView {
@@ -115,6 +116,7 @@ struct VertailuNakyma: View {
             }
             .padding()
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { alue = $0 }
         .navigationTitle("Vertailu")
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $kysely, placement: .navigationBarDrawer(displayMode: .always), prompt: "Aihe")
@@ -159,8 +161,7 @@ struct VertailuNakyma: View {
                 // Kolme saraketta ei mahdu luettavasti: vierekkäin, vieritys sivulle
                 ScrollView(.horizontal) {
                     HStack(alignment: .top, spacing: 12) {
-                        sarakkeet(vertailu)
-                            .containerRelativeFrame(.horizontal, alignment: .topLeading) { w, _ in w * 0.46 }
+                        sarakkeet(vertailu, leveys: alue * 0.46)
                     }
                 }
                 .scrollClipDisabled()
@@ -172,34 +173,41 @@ struct VertailuNakyma: View {
         }
     }
 
-    private func sarakkeet(_ vertailu: Vertailu) -> some View {
+    /// leveys nil: sarakkeet jakavat tilan tasan.
+    private func sarakkeet(_ vertailu: Vertailu, leveys: CGFloat? = nil) -> some View {
         ForEach(vertailu.sivut, id: \.puolue) { puolue, sivu in
-            VStack(alignment: .leading, spacing: 10) {
-                VStack(alignment: .leading) {
-                    Text(puolue).font(.headline)
-                    Text("\(sivu.yhteensa.ryhmitelty) dokumenttia").font(.caption).foregroundStyle(.secondary)
-                }
-                if sivu.tulokset.isEmpty {
-                    Text("Ei osumia tässä aineistossa.").font(.footnote).foregroundStyle(.secondary)
-                }
-                ForEach(sivu.tulokset) { t in
-                    NavigationLink(value: Dokumenttikohde(dokumentti: t.dokumentti,
-                                                          termit: vertailu.ehto?.termit ?? [])) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text([t.dokumentti.tyypinNimi, t.dokumentti.vuosi.map(String.init)]
-                                .compactMap { $0 }.joined(separator: " "))
-                                .font(.caption).foregroundStyle(.secondary)
-                            Text(korostettu(t.kohta)).font(.footnote)
-                        }
-                        .multilineTextAlignment(.leading)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(10)
-                        .background(.quinary, in: .rect(cornerRadius: 10))
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            sarake(puolue, sivu, termit: vertailu.ehto?.termit ?? [])
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(width: leveys)
         }
+    }
+
+    private func sarake(_ puolue: String, _ sivu: Tulossivu<Hakutulos>, termit: [String]) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading) {
+                Text(puolue).font(.headline)
+                Text("\(sivu.yhteensa.ryhmitelty) dokumenttia").font(.caption).foregroundStyle(.secondary)
+            }
+            if sivu.tulokset.isEmpty {
+                Text("Ei osumia tässä aineistossa.").font(.footnote).foregroundStyle(.secondary)
+            }
+            ForEach(sivu.tulokset) { t in
+                NavigationLink(value: Dokumenttikohde(dokumentti: t.dokumentti, termit: termit)) { kortti(t) }
+                    .buttonStyle(.plain)
+            }
+        }
+    }
+
+    private func kortti(_ t: Hakutulos) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text([t.dokumentti.tyypinNimi, t.dokumentti.vuosi.map(String.init)]
+                .compactMap { $0 }.joined(separator: " "))
+                .font(.caption).foregroundStyle(.secondary)
+            Text(korostettu(t.kohta)).font(.footnote)
+        }
+        .multilineTextAlignment(.leading)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(10)
+        .background(.quinary, in: .rect(cornerRadius: 10))
     }
 }

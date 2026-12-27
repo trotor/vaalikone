@@ -135,11 +135,34 @@ struct AanestysRivi<Lisa: View>: View {
     }
 }
 
+/// Nimi, lukumäärät ja prosentti: rinnakkain, suurella tekstillä allekkain.
+struct Lukurivi: View {
+    let nimi: String
+    let osuus: Osuus
+    var korosta = false
+    @Environment(\.dynamicTypeSize) private var tekstikoko
+
+    var body: some View {
+        let suuri = tekstikoko.isAccessibilitySize
+        let asettelu = suuri ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
+        asettelu {
+            Text(nimi).fontWeight(korosta ? .semibold : nil)
+            if !suuri { Spacer() }
+            Text(osuus.luvut).font(.footnote).foregroundStyle(.secondary)
+            Text(osuus.prosentti).fontWeight(.semibold)
+        }
+        .monospacedDigit()
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
 /// Jaa- ja ei-äänet palkkina ja aina myös lukuina.
 struct Aanipalkki: View {
     let nimi: String?
     let aanet: Aanimaarat
     @ScaledMetric private var korkeus = 8.0
+    @Environment(\.dynamicTypeSize) private var tekstikoko
 
     init(_ aanet: Aanimaarat, nimi: String? = nil) {
         self.aanet = aanet
@@ -148,9 +171,14 @@ struct Aanipalkki: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
+            if tekstikoko.isAccessibilitySize, let nimi {
+                Text(nimi).font(.footnote.weight(.semibold))
+            }
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                if let nimi { Text(nimi).fontWeight(.semibold) }
-                Spacer(minLength: 0)
+                if !tekstikoko.isAccessibilitySize {
+                    if let nimi { Text(nimi).fontWeight(.semibold) }
+                    Spacer(minLength: 0)
+                }
                 Text("Jaa \(aanet.jaa)").monospacedDigit()
                 Text("Ei \(aanet.ei)").monospacedDigit()
             }

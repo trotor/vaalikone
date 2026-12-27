@@ -103,7 +103,7 @@ struct AiheNakyma: View {
             // Samat luvut taulukkona: pienikin vuosi näkyy, ja rivistä pääsee puheenvuoroihin
             ForEach(tulos.vuodet.reversed()) { v in
                 NavigationLink(value: Puheenvuorokohde(ehto: tulos.ehto, vuosi: v.vuosi)) {
-                    lukurivi(String(v.vuosi), v.osuus)
+                    Lukurivi(nimi: String(v.vuosi), osuus: v.osuus)
                 }
                 .disabled(v.osuus.osumat == 0)
             }
@@ -115,7 +115,7 @@ struct AiheNakyma: View {
             ForEach(tulos.puolueet) { p in
                 NavigationLink(value: Puheenvuorokohde(ehto: tulos.ehto, puolue: p.puolue, vuosi: vuosi)) {
                     VStack(spacing: 4) {
-                        lukurivi(p.puolue, p.osuus)
+                        Lukurivi(nimi: p.puolue, osuus: p.osuus)
                         Osuuspalkki(osuus: p.osuus.arvo, enintaan: suurin)
                     }
                 }
@@ -131,16 +131,6 @@ struct AiheNakyma: View {
         Section {
             Laskutapa(teksti: "Puheenvuorot, joissa jokin sana alkaa hakuehdolla \(tulos.ehto.kuvaus), jaettuna kaikilla saman vuoden ryhmäpuheenvuoroilla. Puolueittain jakajana ovat puolueen omat ryhmäpuheenvuorot. Vuosien aineistot ovat erikokoisia, joten vertaa osuuksia ja katso myös lukumäärä. Maininta ei kerro, kannattaako puolue asiaa.")
         }
-    }
-
-    private func lukurivi(_ nimi: String, _ osuus: Osuus) -> some View {
-        HStack(alignment: .firstTextBaseline) {
-            Text(nimi)
-            Spacer()
-            Text(osuus.luvut).font(.footnote).foregroundStyle(.secondary)
-            Text(osuus.prosentti).fontWeight(.semibold)
-        }
-        .monospacedDigit()
     }
 }
 
@@ -228,11 +218,14 @@ struct Parikohde: Hashable {
 /// Kauden ja talousarvioäänestysten rajaus; aihe kirjoitetaan hakukenttään.
 struct RajausOsio: View {
     @Binding var rajaus: Aanestysrajaus
+    @Environment(\.dynamicTypeSize) private var tekstikoko
 
     var body: some View {
-        Picker("Aika", selection: $rajaus.kausi) {
+        let aika = Picker("Aika", selection: $rajaus.kausi) {
             ForEach(Kausi.allCases) { Text($0.nimi).tag($0) }
         }
+        // Valikko katkaisisi kauden nimen suurella tekstillä
+        if tekstikoko.isAccessibilitySize { aika.pickerStyle(.inline) } else { aika }
         Toggle("Talousarvion kohdat mukana", isOn: $rajaus.budjetti)
     }
 }
@@ -284,13 +277,7 @@ struct ParitNakyma: View {
 
     private func rivi(_ pari: Puoluepari) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("\(pari.a) – \(pari.b)").fontWeight(.semibold)
-                Spacer()
-                Text(pari.samaa.luvut).font(.footnote).foregroundStyle(.secondary)
-                Text(pari.samaa.prosentti).fontWeight(.semibold)
-            }
-            .monospacedDigit()
+            Lukurivi(nimi: "\(pari.a) – \(pari.b)", osuus: pari.samaa, korosta: true)
             Osuuspalkki(osuus: pari.samaa.arvo)
         }
         .accessibilityElement(children: .combine)
