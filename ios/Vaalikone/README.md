@@ -1,7 +1,7 @@
 # Vaalikone (kokeilu), iOS
 
 Natiivi SwiftUI-sovellus, jolla vaalikoneen aineistoa louhitaan puhelimessa ilman verkkoa. Ei ulkoisia
-riippuvuuksia, kielimallia eikä palvelinta. Sovellus ei anna äänestyssuositusta. Nimi ja bundle id
+riippuvuuksia eikä kielimallia. Vain Kysely käyttää verkkoa: se hakee väitteet julkisesta MCP-palvelusta. Sovellus ei anna äänestyssuositusta. Nimi ja bundle id
 (`fi.inetor.vaalikone.kokeilu`) ovat väliaikaisia.
 
 | Välilehti | Sisältö |
@@ -9,7 +9,7 @@ riippuvuuksia, kielimallia eikä palvelinta. Sovellus ei anna äänestyssuositus
 | Louhi | Aihe ajassa, ketkä äänestävät samoin, rivit hajosivat |
 | Haku | Dokumenttihaku, rajaus puolueen ja tyypin mukaan, lukunäkymä ja lähdelinkki |
 | Puolueet | Puolueen dokumentit, 2–3 puolueen vertailu aiheesta |
-| Kysely | Luonnos: 20 väitettä, vertailu puolueiden äänestyksiin. Vastauksia ei tallenneta |
+| Kysely | Väitteet palvelimelta (`Kyselylahde`), vertailu puolueiden äänestyksiin. Vastauksia ei tallenneta eikä lähetetä |
 | Äänestykset | Haku otsikoista tai tunnuksella (HE 113/2025), tulos ja ryhmien äänet |
 
 ## Aineisto
@@ -36,13 +36,17 @@ sanoista viimeinen kirjain pois ja etuliitehaku, kaikki sanat vaaditaan, (2) sam
 `search_terms`-katkaisulla, (3) portaan 1 sanoista riittää yksi. Kolmatta ei käytetä laskelmissa. Käytetty
 ehto näkyy aina näkymässä.
 
+Mukana tuleva kysely `Resources/puoluekysely.json` on palvelimen kyselytiedosto äänestystietoineen:
+`vaalikone-mcp-http check-kysely puoluekysely.json --json`. Sitä käytetään, jos palvelinta ei tavoiteta eikä
+välimuistissa ole aiemmin haettua.
+
 ## Testit
 
 ```bash
 swift test --package-path ios/Vaalikone/VaalikoneData
 
-# Kyselyn äänestykset ja tarkistusluvut oikealla kannalla
-VAALIKONE_KANTA=$PWD/vaalikone-app.db swift test --package-path ios/Vaalikone/VaalikoneData --filter KyselynAineisto
+# Kyselyn haku oikealta palvelimelta (paikallinen kontti: docs/https-mcp.md)
+VAALIKONE_PALVELIN=http://127.0.0.1:8004/mcp swift test --package-path ios/Vaalikone/VaalikoneData --filter KyselynPalvelin
 
 # Hakujen kesto oikealla kannalla
 VAALIKONE_KANTA=$PWD/vaalikone-app.db swift test --package-path ios/Vaalikone/VaalikoneData --filter NopeusTests
@@ -51,4 +55,5 @@ VAALIKONE_KANTA=$PWD/vaalikone-app.db swift test --package-path ios/Vaalikone/Va
 Testikanta luodaan ajon aikana `app_db.py`:n skeemasta, joten testit huomaavat rakenteen muutokset.
 
 Kehitysversion voi avata suoraan näkymään: `-valilehti louhi|haku|puolueet|aanestykset|kysely`,
-`-louhi aihe|parit|hajonta`, `-kysely ydinvoima`, `-vertaa SDP,KOK`, `-valilehti kysely -vastaa 20`.
+`-louhi aihe|parit|hajonta`, `-kysely ydinvoima`, `-vertaa SDP,KOK`, `-valilehti kysely -vastaa 20`,
+`-palvelin http://localhost:8004/mcp`.

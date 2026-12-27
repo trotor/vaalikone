@@ -291,6 +291,14 @@ struct TietojaNakyma: View {
     @Environment(\.kanta) private var kanta
     @Environment(\.dismiss) private var sulje
 
+    /// Inetorin yhteinen palautelomake, sama kuin muissa Inetorin sovelluksissa.
+    private static let palaute = URL(string: "https://inetor.fi/feedback/")!.appending(queryItems: [
+        URLQueryItem(name: "app", value: "vaalikone"),
+        URLQueryItem(name: "v", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? ""),
+        URLQueryItem(name: "p", value: "ios"),
+        URLQueryItem(name: "lang", value: "fi"),
+    ])
+
     var body: some View {
         NavigationStack {
             List {
@@ -312,7 +320,12 @@ struct TietojaNakyma: View {
                     Text("Haku etsii sanojen alkuja, joten yhdyssanan jälkiosa ei osu: ”voima” ei löydä sanaa ”ydinvoima”. PDF-tiedostoista luetuissa teksteissä tavutetut sanat voivat jäädä löytymättä.")
                 }
                 Section("Tietosuoja") {
-                    Text("Haut ja laskelmat tehdään puhelimessa. Sovellus ei lähetä tietoja. Lähdelinkit avautuvat selaimeen.")
+                    Text("Haut ja laskelmat tehdään puhelimessa. Sovellus hakee kyselyn väitteet Inetorin palvelimelta, mutta vastauksesi ja tuloksesi eivät lähde puhelimesta. Lähdelinkit avautuvat selaimeen.")
+                }
+                Section {
+                    Link(destination: Self.palaute) { Label("Anna palautetta", systemImage: "bubble.left.and.text.bubble.right") }
+                } footer: {
+                    Text("Avaa Inetorin palautelomakkeen selaimeen. Osoitteessa on vain sovelluksen nimi ja versio, alusta ja kieli.")
                 }
             }
             .navigationTitle("Tietoja")

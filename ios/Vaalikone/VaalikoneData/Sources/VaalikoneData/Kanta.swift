@@ -132,19 +132,10 @@ public actor Kanta {
         }
     }
 
-    /// Kyselyn väitteet äänestyksineen. Puuttuva äänestys on virhe: väite ei saa kadota hiljaa.
-    public func kyselykohdat(_ vaitteet: [Vaite]) throws -> [Kyselykohta] {
-        try vaitteet.map { vaite in
-            guard let aanestys = try yhteys.rivit(
-                "SELECT \(Self.aanestyssarakkeet) FROM votings v WHERE v.voting_id = ?",
-                [.teksti(vaite.aanestystunnus)], Self.aanestys).first
-            else { throw KantaVirhe.aanestysPuuttuu(vaite.aanestystunnus) }
-            let aanet = try yhteys.rivit("""
-                SELECT party, sum(jaa), sum(ei), sum(tyhja), sum(poissa) FROM voting_groups
-                WHERE voting = ? AND party IS NOT NULL GROUP BY party
-                """, [.luku(aanestys.id)]) { ($0.teksti(0) ?? "", Self.aanet($0, 1)) }
-            return Kyselykohta(vaite: vaite, aanestys: aanestys, aanet: Dictionary(uniqueKeysWithValues: aanet))
-        }
+    /// nil, jos äänestys on uudempi kuin sovelluksen aineisto.
+    public func aanestys(tunnus: String) throws -> Aanestys? {
+        try yhteys.rivit("SELECT \(Self.aanestyssarakkeet) FROM votings v WHERE v.voting_id = ?",
+                         [.teksti(tunnus)], Self.aanestys).first
     }
 
     // MARK: - Louhinta

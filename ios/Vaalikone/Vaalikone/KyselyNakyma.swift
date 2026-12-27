@@ -1,93 +1,141 @@
 import SwiftUI
 import VaalikoneData
 
-/// Väitteet yksi kerrallaan. Vastaukset ovat vain muistissa: niitä ei tallenneta eikä lähetetä.
+/// Kysely ja vastaukset. Vastaukset ovat vain muistissa: niitä ei tallenneta eikä lähetetä.
+@MainActor @Observable
+private final class KyselyMalli {
+    private(set) var kysely: Puoluekysely?
+    private(set) var alkupera = Kyselylahde.Alkupera.palvelin
+    private(set) var virhe: String?
+    var vastaukset: [Int: Vastaus] = [:]
+    var nyt = 0
+
+    @ObservationIgnored private let lahde = Kyselylahde(
+        osoite: Kaynnistys.arvo("palvelin").flatMap(URL.init(string:)) ?? Kyselylahde.palvelin)
+
+    /// Kysely ei vaihdu, kun vastaaminen on kesken tai tulos on näkyvissä.
+    func paivita() async {
+        guard vastaukset.isEmpty else { return }
+        do {
+            let (uusi, mista) = try await lahde.hae()
+            guard vastaukset.isEmpty, !Task.isCancelled else { return }
+            if uusi != kysely { nyt = 0 }
+            (kysely, alkupera) = (uusi, mista)
+            esitayta()
+        } catch {
+            virhe = error.localizedDescription
+        }
+    }
+
+    func alusta() {
+        vastaukset = [:]
+        nyt = 0
+    }
+
+    /// Simulaattorikokeiluun: `-vastaa 20` vastaa 20 ensimmäiseen väitteeseen "samaa mieltä", loput ohitetaan.
+    private func esitayta() {
+        guard let maara = Kaynnistys.arvo("vastaa").flatMap(Int.init), let kohdat = kysely?.kohdat else { return }
+        vastaukset = Dictionary(uniqueKeysWithValues: kohdat.enumerated().map { ($1.id, $0 < maara ? .samaa : .ohitettu) })
+        nyt = kohdat.count
+    }
+}
+
+/// Väitteet yksi kerrallaan ja lopuksi tulos.
 struct KyselyNakyma: View {
+    @State private var malli = KyselyMalli()
+
     var body: some View {
         NavigationStack {
-            Lataus(avain: 0) { kanta, _ in try await kanta.kyselykohdat(Vaite.kaikki()) } sisalto: {
-                KyselySisalto(kohdat: $0)
+            Group {
+                if let kysely = malli.kysely {
+                    if malli.nyt < kysely.kohdat.count {
+                        let kohta = kysely.kohdat[malli.nyt]
+                        VaiteNakyma(kysely: kysely, alkupera: malli.alkupera, kohta: kohta, numero: malli.nyt + 1,
+                                    aiempi: malli.vastaukset[kohta.id],
+                                    vastaa: { malli.vastaukset[kohta.id] = $0; malli.nyt += 1 },
+                                    edellinen: { malli.nyt -= 1 })
+                            .id(malli.nyt)
+                    } else {
+                        KyselytulosNakyma(kysely: kysely, alkupera: malli.alkupera, vastaukset: malli.vastaukset,
+                                          nyt: $malli.nyt) {
+                            malli.alusta()
+                            Task { await malli.paivita() }
+                        }
+                    }
+                } else if let virhe = malli.virhe {
+                    ContentUnavailableView("Kyselyä ei voi avata", systemImage: "exclamationmark.triangle",
+                                           description: Text(virhe))
+                } else {
+                    ProgressView("Haetaan kyselyä")
+                }
             }
-            .navigationTitle("Kysely")
+            .navigationTitle(malli.kysely?.nimi ?? "Kysely")
             .navigationBarTitleDisplayMode(.inline)
             .navigationDestination(for: Puoluekohde.self) { PerusteluNakyma(kohde: $0) }
             .kohteet()
             .tietojaPainike()
         }
+        // Pinossa eikä sisällössä: sisällön vaihtuminen käynnistäisi haun uudelleen
+        .task { await malli.paivita() }
     }
 }
 
-private struct KyselySisalto: View {
-    let kohdat: [Kyselykohta]
-    @State private var vastaukset: [String: Vastaus]
-    @State private var nyt: Int
-
-    /// Simulaattorikokeiluun: `-vastaa 20` vastaa 20 ensimmäiseen väitteeseen "samaa mieltä", loput ohitetaan.
-    init(kohdat: [Kyselykohta]) {
-        self.kohdat = kohdat
-        let maara = Kaynnistys.arvo("vastaa").flatMap(Int.init)
-        _vastaukset = State(initialValue: maara.map { maara in
-            Dictionary(uniqueKeysWithValues: kohdat.enumerated().map { ($1.id, $0 < maara ? .samaa : .ohitettu) })
-        } ?? [:])
-        _nyt = State(initialValue: maara == nil ? 0 : kohdat.count)
-    }
+/// Luonnosmerkintä, päivitysaika ja se, saatiinko kysely palvelimelta.
+private struct KyselynTiedot: View {
+    let kysely: Puoluekysely
+    let alkupera: Kyselylahde.Alkupera
 
     var body: some View {
-        if nyt < kohdat.count {
-            let kohta = kohdat[nyt]
-            VaiteNakyma(kohta: kohta, numero: nyt + 1, yhteensa: kohdat.count, aiempi: vastaukset[kohta.id],
-                        vastaa: { vastaukset[kohta.id] = $0; nyt += 1 }, edellinen: { nyt -= 1 })
-                .id(nyt)
-        } else {
-            KyselytulosNakyma(kohdat: kohdat, vastaukset: vastaukset, nyt: $nyt) {
-                vastaukset = [:]
-                nyt = 0
+        VStack(alignment: .leading, spacing: 4) {
+            if kysely.luonnos {
+                Label("Luonnos: väitteiden sanamuotoja ei ole vielä tarkistettu.", systemImage: "pencil.and.outline")
+            }
+            Text("Päivitetty \(Paivays.suomeksi(kysely.paivitetty) ?? kysely.paivitetty)")
+            if alkupera != .palvelin {
+                Label("Uusinta kyselyä ei saatu haettua. Tämä on \(alkupera == .valimuisti ? "viimeksi haettu" : "sovelluksen mukana tullut") versio.",
+                      systemImage: "wifi.slash")
             }
         }
-    }
-}
-
-private struct Luonnos: View {
-    var body: some View {
-        Label("Luonnos: väitteiden sanamuotoja ei ole vielä tarkistettu.", systemImage: "pencil.and.outline")
-            .font(.footnote).foregroundStyle(.secondary)
+        .font(.footnote).foregroundStyle(.secondary)
     }
 }
 
 private struct VaiteNakyma: View {
+    let kysely: Puoluekysely
+    let alkupera: Kyselylahde.Alkupera
     let kohta: Kyselykohta
     let numero: Int
-    let yhteensa: Int
     /// Näkyy, kun väitteeseen palataan.
     let aiempi: Vastaus?
     let vastaa: (Vastaus) -> Void
     let edellinen: () -> Void
     @Environment(\.dynamicTypeSize) private var tekstikoko
+    @Environment(\.verticalSizeClass) private var korkeus
 
     var body: some View {
-        // Suurella tekstillä painikkeet peittäisivät väitteen, joten ne tulevat sen perään
-        let suuri = tekstikoko.isAccessibilitySize
+        // Suurella tekstillä ja vaaka-asennossa painikkeet peittäisivät väitteen, joten ne tulevat sen perään
+        let perassa = tekstikoko.isAccessibilitySize || korkeus == .compact
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
-                Luonnos()
+                KyselynTiedot(kysely: kysely, alkupera: alkupera)
                 VStack(alignment: .leading, spacing: 6) {
-                    Text("Väite \(numero) / \(yhteensa)").font(.subheadline).monospacedDigit()
+                    Text("Väite \(numero) / \(kysely.kohdat.count)").font(.subheadline).monospacedDigit()
                         .foregroundStyle(.secondary)
-                    ProgressView(value: Double(numero - 1), total: Double(yhteensa)).accessibilityHidden(true)
+                    ProgressView(value: Double(numero - 1), total: Double(kysely.kohdat.count)).accessibilityHidden(true)
                 }
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(kohta.vaite.aihe).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
-                    Text(kohta.vaite.teksti).font(.title2.bold())
+                    Text(kohta.aihe).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                    Text(kohta.teksti).font(.title2.bold())
                 }
                 .accessibilityElement(children: .combine)
                 .accessibilityAddTraits(.isHeader)
-                if suuri { painikkeet }
+                if perassa { painikkeet }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
         }
         .safeAreaInset(edge: .bottom) {
-            if !suuri { painikkeet.padding().background(.bar) }
+            if !perassa { painikkeet.padding().background(.bar) }
         }
     }
 
@@ -122,18 +170,20 @@ private struct VaiteNakyma: View {
 struct Puoluekohde: Hashable {
     let tulos: Kyselytulos
     let kohdat: [Kyselykohta]
-    let vastaukset: [String: Vastaus]
+    let vastaukset: [Int: Vastaus]
 }
 
 private struct KyselytulosNakyma: View {
-    let kohdat: [Kyselykohta]
-    let vastaukset: [String: Vastaus]
+    let kysely: Puoluekysely
+    let alkupera: Kyselylahde.Alkupera
+    let vastaukset: [Int: Vastaus]
     @Binding var nyt: Int
     let alusta: () -> Void
+    private var kohdat: [Kyselykohta] { kysely.kohdat }
 
     var body: some View {
         List {
-            Section { Luonnos() }
+            Section { KyselynTiedot(kysely: kysely, alkupera: alkupera) }
             if let tulokset = Kysely.tulokset(kohdat, vastaukset) {
                 Section {
                     ForEach(tulokset) { t in
@@ -154,8 +204,9 @@ private struct KyselytulosNakyma: View {
                     Text("\(lahimmat(tulokset)) Avaa puolue, niin näet perustelut.")
                 }
                 Section {
-                    Text("Vertailu perustuu eduskunnan äänestyksiin vuosilta 2020–2025, ei puolueiden ohjelmiin. Hallitus ja oppositio äänestävät usein ryhmänä, joten äänestys ei aina kerro puolueen omaa kantaa. Tulos ei ole äänestyssuositus.")
-                    Text("Liike Nytillä on ollut vain yksi edustaja. Puolueet, joilla ei ole edustajia, puuttuvat vertailusta.")
+                    Text("Vertailu perustuu eduskunnan äänestyksiin\(kysely.vuosilta.map { " " + $0 } ?? ""), ei puolueiden ohjelmiin. Hallitus ja oppositio äänestävät usein ryhmänä, joten äänestys ei aina kerro puolueen omaa kantaa. Tulos ei ole äänestyssuositus.")
+                    if tulokset.contains(where: { $0.puolue == "LIIK" }) { Text("Liike Nytillä on ollut vain yksi edustaja.") }
+                    Text("Puolueet, joilla ei ole edustajia, puuttuvat vertailusta.")
                     Laskutapa(teksti: "Jokaisesta väitteestä lasketaan, kuinka suuri osa puolueen jaa- ja ei-äänistä oli sinun kannallasi. Tulos on näiden keskiarvo. Tyhjät, poissaolot ja ohittamasi väitteet eivät ole mukana.")
                 }
                 .font(.subheadline)
@@ -171,7 +222,7 @@ private struct KyselytulosNakyma: View {
                 Button("Palaa väitteisiin") { nyt = kohdat.count - 1 }
                 Button("Aloita alusta", role: .destructive, action: alusta)
             } footer: {
-                Text("Vastaukset ovat vain puhelimen muistissa ja katoavat, kun sovellus suljetaan.")
+                Text("Vastaukset ovat vain puhelimen muistissa. Niitä ei lähetetä mihinkään, ja ne katoavat, kun sovellus suljetaan.")
             }
         }
     }
@@ -193,21 +244,18 @@ private struct PerusteluNakyma: View {
                     .fontWeight(.semibold)
             }
             ForEach(kohde.kohdat) { k in
-                Section(k.vaite.aihe) {
+                Section(k.aihe) {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(k.vaite.teksti).fontWeight(.semibold)
+                        Text(k.teksti).fontWeight(.semibold)
                         Text(vastaus(k))
                         if let a = k.aanet[kohde.tulos.puolue], a.jaa + a.ei > 0 {
                             Aanipalkki(a, nimi: kohde.tulos.puolue)
                         } else {
                             Text("\(kohde.tulos.puolue): ei jaa- eikä ei-ääniä").font(.footnote)
                         }
-                        Text(k.vaite.selitys).font(.footnote).foregroundStyle(.secondary)
+                        Text(k.selitys).font(.footnote).foregroundStyle(.secondary)
                     }
-                    NavigationLink(value: k.aanestys) {
-                        Text([k.aanestys.paiva, k.aanestys.asiakirja].compactMap { $0 }.joined(separator: " · "))
-                            .font(.footnote)
-                    }
+                    Aanestyslinkki(kohta: k)
                 }
             }
         }
@@ -217,9 +265,28 @@ private struct PerusteluNakyma: View {
 
     private func vastaus(_ k: Kyselykohta) -> String {
         switch kohde.vastaukset[k.id] ?? .ohitettu {
-        case .samaa: "Vastasit: samaa mieltä (\(k.vaite.samaaMielta == .jaa ? "jaa" : "ei"))"
-        case .eri: "Vastasit: eri mieltä (\(k.vaite.samaaMielta == .jaa ? "ei" : "jaa"))"
+        case .samaa: "Vastasit: samaa mieltä (\(k.samaaMielta == .jaa ? "jaa" : "ei"))"
+        case .eri: "Vastasit: eri mieltä (\(k.samaaMielta == .jaa ? "ei" : "jaa"))"
         case .ohitettu: "Ohitit tämän, ei mukana tuloksessa"
+        }
+    }
+}
+
+/// Äänestyksen oma näkymä, tai eduskunnan sivu, jos sovelluksen aineisto on kyselyä vanhempi.
+private struct Aanestyslinkki: View {
+    let kohta: Kyselykohta
+
+    var body: some View {
+        let nimi = Text([Paivays.suomeksi(kohta.paiva), kohta.asiakirja].compactMap { $0 }.joined(separator: " · "))
+            .font(.footnote)
+        Lataus(avain: kohta.aanestystunnus) { try await $0.aanestys(tunnus: $1) } sisalto: { aanestys in
+            if let aanestys {
+                NavigationLink(value: aanestys) { nimi }
+            } else if let lahde = kohta.lahde {
+                Link(destination: lahde) { nimi }
+            } else {
+                nimi
+            }
         }
     }
 }

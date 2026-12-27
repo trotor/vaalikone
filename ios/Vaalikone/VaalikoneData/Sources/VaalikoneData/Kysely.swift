@@ -1,42 +1,37 @@
 import Foundation
 
-/// Kyselyn väite ja äänestys, johon sitä verrataan (`Resources/kysymykset.json`).
-public struct Vaite: Decodable, Sendable, Hashable {
+public enum Vastaus: Sendable, Hashable { case samaa, eri, ohitettu }
+
+/// Kyselyn väite ja äänestys, johon sitä verrataan. Äänet tulevat kyselyn mukana, jotta uusi
+/// kysely toimii, vaikka sovelluksen oma aineisto olisi vanhempi.
+public struct Kyselykohta: Decodable, Sendable, Hashable, Identifiable {
     public enum Puoli: String, Decodable, Sendable { case jaa, ei }
 
+    public let numero: Int
     public let aihe: String
     public let teksti: String
     public let aanestystunnus: String
     /// Kumpi ääni tarkoitti samaa mieltä väitteen kanssa.
     public let samaaMielta: Puoli
     public let selitys: String
-
-    private enum CodingKeys: String, CodingKey {
-        case aihe = "topic", teksti = "statement", aanestystunnus = "voting_id"
-        case samaaMielta = "agree_side", selitys = "explanation"
-    }
-
-    public static func kaikki() throws -> [Vaite] {
-        guard let osoite = Bundle.module.url(forResource: "kysymykset", withExtension: "json") else {
-            throw CocoaError(.fileNoSuchFile)
-        }
-        return try JSONDecoder().decode([Vaite].self, from: Data(contentsOf: osoite))
-    }
-}
-
-public enum Vastaus: Sendable, Hashable { case samaa, eri, ohitettu }
-
-public struct Kyselykohta: Sendable, Hashable, Identifiable {
-    public let vaite: Vaite
-    public let aanestys: Aanestys
+    /// Äänestyksen päivä muodossa 2024-06-28.
+    public let paiva: String?
+    public let asiakirja: String?
+    public let osoite: String?
     /// Puolueen ryhmien äänet yhteensä.
     public let aanet: [String: Aanimaarat]
-    public var id: String { vaite.aanestystunnus }
+    public var id: Int { numero }
+    /// Osoite tulee verkosta: vain eduskunnan sivut kelpaavat linkiksi.
+    public var lahde: URL? {
+        guard let url = osoite.flatMap(URL.init(string:)), url.scheme == "https",
+              url.host() == "www.eduskunta.fi" else { return nil }
+        return url
+    }
 
-    public init(vaite: Vaite, aanestys: Aanestys, aanet: [String: Aanimaarat]) {
-        self.vaite = vaite
-        self.aanestys = aanestys
-        self.aanet = aanet
+    private enum CodingKeys: String, CodingKey {
+        case numero = "number", aihe = "topic", teksti = "statement", aanestystunnus = "voting_id"
+        case samaaMielta = "agree_side", selitys = "explanation", paiva = "voted_on"
+        case asiakirja = "document_ref", osoite = "url", aanet = "votes"
     }
 
     /// Osuus puolueen jaa- ja ei-äänistä, jotka olivat vastauksen kannalla.
@@ -44,7 +39,45 @@ public struct Kyselykohta: Sendable, Hashable, Identifiable {
     public func yhteensopivuus(_ puolue: String, _ vastaus: Vastaus) -> Double? {
         guard vastaus != .ohitettu, let a = aanet[puolue], a.jaa + a.ei > 0 else { return nil }
         let jaa = Double(a.jaa) / Double(a.jaa + a.ei)
-        return (vaite.samaaMielta == .jaa) == (vastaus == .samaa) ? jaa : 1 - jaa
+        return (samaaMielta == .jaa) == (vastaus == .samaa) ? jaa : 1 - jaa
+    }
+}
+
+public struct Puoluekysely: Decodable, Sendable, Hashable {
+    public let id: String
+    public let versio: Int
+    public let nimi: String
+    public let luonnos: Bool
+    public let paivitetty: String
+    public let kohdat: [Kyselykohta]
+
+    private enum CodingKeys: String, CodingKey {
+        case rakenne = "schema_version", id, versio = "version", nimi = "title", tila = "status"
+        case paivitetty = "updated_at", kohdat = "questions"
+    }
+
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        guard try c.decode(Int.self, forKey: .rakenne) == 1 else {
+            throw DecodingError.dataCorruptedError(forKey: .rakenne, in: c, debugDescription: "tuntematon rakenne")
+        }
+        id = try c.decode(String.self, forKey: .id)
+        versio = try c.decode(Int.self, forKey: .versio)
+        nimi = try c.decode(String.self, forKey: .nimi)
+        luonnos = try c.decode(String.self, forKey: .tila) != "published"
+        paivitetty = try c.decode(String.self, forKey: .paivitetty)
+        kohdat = try c.decode([Kyselykohta].self, forKey: .kohdat)
+        guard kohdat.count >= Kysely.vahintaan, Set(kohdat.map(\.numero)).count == kohdat.count,
+              kohdat.allSatisfy({ $0.aanet.values.allSatisfy { min($0.jaa, $0.ei, $0.tyhja, $0.poissa) >= 0 } }) else {
+            throw DecodingError.dataCorruptedError(forKey: .kohdat, in: c, debugDescription: "virheelliset väitteet")
+        }
+    }
+
+    /// Vuodet, joilta kyselyn äänestykset ovat, esim. "vuosilta 2020–2025".
+    public var vuosilta: String? {
+        let vuodet = kohdat.compactMap { $0.paiva.map { String($0.prefix(4)) } }
+        guard let alku = vuodet.min(), let loppu = vuodet.max() else { return nil }
+        return alku == loppu ? "vuodelta \(alku)" : "vuosilta \(alku)–\(loppu)"
     }
 }
 
@@ -64,7 +97,7 @@ public enum Kysely {
     public static let pieniEro = 0.05
 
     /// Lähin puolue ensin; nil, jos vastauksia on alle kahdeksan.
-    public static func tulokset(_ kohdat: [Kyselykohta], _ vastaukset: [String: Vastaus]) -> [Kyselytulos]? {
+    public static func tulokset(_ kohdat: [Kyselykohta], _ vastaukset: [Int: Vastaus]) -> [Kyselytulos]? {
         guard vastattuja(vastaukset) >= vahintaan else { return nil }
         return puolueet.compactMap { puolue -> Kyselytulos? in
             let arvot = kohdat.compactMap { $0.yhteensopivuus(puolue, vastaukset[$0.id] ?? .ohitettu) }
@@ -74,7 +107,7 @@ public enum Kysely {
         .sorted { ($1.osuus, $0.puolue) < ($0.osuus, $1.puolue) }
     }
 
-    public static func vastattuja(_ vastaukset: [String: Vastaus]) -> Int {
+    public static func vastattuja(_ vastaukset: [Int: Vastaus]) -> Int {
         vastaukset.values.count { $0 != .ohitettu }
     }
 

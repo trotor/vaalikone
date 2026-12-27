@@ -1,0 +1,1444 @@
+{
+ "schema_version": 1,
+ "id": "puoluekysely",
+ "version": 1,
+ "title": "Puoluekysely",
+ "status": "draft",
+ "updated_at": "2026-12-27",
+ "questions": [
+  {
+   "number": 1,
+   "topic": "Verot",
+   "statement": "Yleistä arvonlisäveroa piti nostaa 24 prosentista 25,5 prosenttiin.",
+   "voting_id": "2024-72-1",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi veron noston.",
+   "voted_on": "2024-06-28",
+   "document_ref": "HE 61/2024 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laeiksi arvonlisäverolain 84 ja 85 b §:n ja eräistä vakuutusmaksuista suoritettavasta verosta annetun lain 3 §:n muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+61/2024",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 12
+    },
+    "KOK": {
+     "jaa": 41,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 41,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "RKP": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 35,
+     "tyhja": 0,
+     "poissa": 8
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 12,
+     "tyhja": 0,
+     "poissa": 1
+    }
+   }
+  },
+  {
+   "number": 2,
+   "topic": "Verot",
+   "statement": "Bensiinin ja dieselin veroa piti laskea vuonna 2024.",
+   "voting_id": "2023-71-30",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi veron alennuksen, noin neljä senttiä litralta.",
+   "voted_on": "2023-12-12",
+   "document_ref": "HE 36/2023 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laiksi nestemäisten polttoaineiden valmisteverosta annetun lain liitteen muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+36/2023",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 20,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KOK": {
+     "jaa": 46,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 43,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "RKP": {
+     "jaa": 8,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 37,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 3,
+   "topic": "Verot",
+   "statement": "Kuntien pitää periä maapohjasta vähintään 1,3 prosentin kiinteistövero.",
+   "voting_id": "2023-53-2",
+   "agree_side": "jaa",
+   "explanation": "Jaa nosti maapohjan veron alarajan 0,93 prosentista 1,30 prosenttiin.",
+   "voted_on": "2023-11-08",
+   "document_ref": "HE 39/2023 vp",
+   "voting_title": "Lakiehdotuksen hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laiksi kiinteistöverolain muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+39/2023",
+   "votes": {
+    "KD": {
+     "jaa": 4,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 0,
+     "ei": 23,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KOK": {
+     "jaa": 48,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 40,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "RKP": {
+     "jaa": 8,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 35,
+     "tyhja": 0,
+     "poissa": 8
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 11,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 4,
+   "topic": "Verot",
+   "statement": "Alkoholiveroa ei olisi pitänyt korottaa vuonna 2021.",
+   "voting_id": "2020-147-3",
+   "agree_side": "ei",
+   "explanation": "Jaa hyväksyi keskimäärin noin viiden prosentin korotuksen.",
+   "voted_on": "2020-11-18",
+   "document_ref": "HE 145/2020 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laiksi alkoholi- ja alkoholijuomaverosta annetun lain liitteen muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+145/2020",
+   "votes": {
+    "KD": {
+     "jaa": 2,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KESK": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 21
+    },
+    "KOK": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 28
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 28
+    },
+    "RKP": {
+     "jaa": 3,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "SDP": {
+     "jaa": 10,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 30
+    },
+    "VAS": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 11
+    },
+    "VIHR": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 15
+    },
+    "VKK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  },
+  {
+   "number": 5,
+   "topic": "Työ",
+   "statement": "Poliittisten lakkojen kestoa ei pidä rajoittaa lailla.",
+   "voting_id": "2024-47-2",
+   "agree_side": "ei",
+   "explanation": "Jaa rajasi poliittiset työnseisaukset enintään 24 tuntiin ja rajoitti myötätuntolakkoja.",
+   "voted_on": "2024-05-08",
+   "document_ref": "HE 12/2024 vp",
+   "voting_title": "Hyväksyminen / Hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laeiksi työehtosopimuslain ja työriitojen sovittelusta annetun lain muuttamisesta sekä niihin liittyviksi laeiksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+12/2024",
+   "votes": {
+    "KD": {
+     "jaa": 4,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 15,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 8
+    },
+    "KOK": {
+     "jaa": 39,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 9
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 39,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "RKP": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 36,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 3
+    }
+   }
+  },
+  {
+   "number": 6,
+   "topic": "Työ",
+   "statement": "Aikuiskoulutustuki ja vuorotteluvapaa piti säilyttää.",
+   "voting_id": "2024-53-1",
+   "agree_side": "ei",
+   "explanation": "Jaa lakkautti aikuiskoulutustuen ja vuorotteluvapaan.",
+   "voted_on": "2024-05-22",
+   "document_ref": "HE 8/2024 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle aikuiskoulutustuen, ammattitutkintostipendin ja vuorotteluvapaan lakkauttamista koskevaksi lainsäädännöksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+8/2024",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 0,
+     "ei": 18,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "KOK": {
+     "jaa": 39,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 9
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 34,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 10
+    },
+    "RKP": {
+     "jaa": 7,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 36,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 8,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 7,
+   "topic": "Koulutus",
+   "statement": "Oppivelvollisuuden pitää jatkua 18-vuotiaaksi asti.",
+   "voting_id": "2020-166-3",
+   "agree_side": "jaa",
+   "explanation": "Jaa laajensi oppivelvollisuuden.",
+   "voted_on": "2020-12-15",
+   "document_ref": "HE 173/2020 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle oppivelvollisuuslaiksi ja eräiksi siihen liittyviksi laeiksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+173/2020",
+   "votes": {
+    "KD": {
+     "jaa": 0,
+     "ei": 2,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KESK": {
+     "jaa": 8,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 22
+    },
+    "KOK": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 28
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 28
+    },
+    "RKP": {
+     "jaa": 3,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "SDP": {
+     "jaa": 10,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 30
+    },
+    "VAS": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 11
+    },
+    "VIHR": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 15
+    },
+    "VKK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  },
+  {
+   "number": 8,
+   "topic": "Koulutus",
+   "statement": "Varhaiskasvatuksen asiakasmaksuja piti alentaa.",
+   "voting_id": "2022-132-6",
+   "agree_side": "jaa",
+   "explanation": "Jaa nosti maksujen tulorajoja, mikä alensi maksuja.",
+   "voted_on": "2022-11-30",
+   "document_ref": "HE 228/2022 vp",
+   "voting_title": "Hyväksyminen / Hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laiksi varhaiskasvatuksen asiakasmaksuista annetun lain 5 §:n muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+228/2022",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 20,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 10
+    },
+    "KOK": {
+     "jaa": 30,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 0,
+     "ei": 28,
+     "tyhja": 0,
+     "poissa": 10
+    },
+    "RKP": {
+     "jaa": 7,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "SDP": {
+     "jaa": 30,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 10
+    },
+    "VAS": {
+     "jaa": 13,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "VIHR": {
+     "jaa": 16,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "VKK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  },
+  {
+   "number": 9,
+   "topic": "Terveys",
+   "statement": "Sote-palvelujen ja pelastustoimen olisi pitänyt jäädä kuntien vastuulle.",
+   "voting_id": "2021-83-1",
+   "agree_side": "ei",
+   "explanation": "Jaa hyväksyi hyvinvointialueiden perustamisen.",
+   "voted_on": "2021-06-23",
+   "document_ref": "HE 241/2020 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle hyvinvointialueiden perustamista ja sosiaali- ja terveydenhuollon sekä pelastustoimen järjestämisen uudistusta koskevaksi lainsäädännöksi sekä Euroopan paikallisen itsehallinnon peruskirjan 12 ja 13 artiklan mukaisen ilmoituksen antamiseksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+241/2020",
+   "votes": {
+    "KD": {
+     "jaa": 0,
+     "ei": 5,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 30,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KOK": {
+     "jaa": 0,
+     "ei": 35,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 0,
+     "ei": 35,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "RKP": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 37,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "VAS": {
+     "jaa": 14,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VIHR": {
+     "jaa": 15,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "VKK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  },
+  {
+   "number": 10,
+   "topic": "Terveys",
+   "statement": "Abortin pitää olla mahdollinen omasta pyynnöstä 12. raskausviikon loppuun asti.",
+   "voting_id": "2022-116-1",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi OmaTahto-kansalaisaloitteen pohjalta tehdyn lain.",
+   "voted_on": "2022-10-26",
+   "document_ref": "KAA 8/2020 vp",
+   "voting_title": "Hyväksyminen/hylkääminen",
+   "matter": "OmaTahto2020 – Päivitetään Suomen aborttilaki 2020-luvulle!",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/KAA+8/2020",
+   "votes": {
+    "KD": {
+     "jaa": 0,
+     "ei": 5,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 19,
+     "ei": 4,
+     "tyhja": 1,
+     "poissa": 6
+    },
+    "KOK": {
+     "jaa": 30,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 3,
+     "ei": 31,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "RKP": {
+     "jaa": 7,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "SDP": {
+     "jaa": 31,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 9
+    },
+    "VAS": {
+     "jaa": 16,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "VIHR": {
+     "jaa": 18,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VKK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  },
+  {
+   "number": 11,
+   "topic": "Terveys",
+   "statement": "Ruokakaupassa pitää saada myydä enintään 8-prosenttisia, käymällä valmistettuja juomia.",
+   "voting_id": "2024-61-3",
+   "agree_side": "jaa",
+   "explanation": "Jaa nosti rajan 5,5 prosentista 8 prosenttiin.",
+   "voted_on": "2024-06-05",
+   "document_ref": "HE 7/2024 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laiksi alkoholilain 17 ja 26 §:n muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+7/2024",
+   "votes": {
+    "KD": {
+     "jaa": 0,
+     "ei": 5,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 3,
+     "ei": 17,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KOK": {
+     "jaa": 47,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 41,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "RKP": {
+     "jaa": 8,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 37,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 2,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    }
+   }
+  },
+  {
+   "number": 12,
+   "topic": "Ympäristö",
+   "statement": "Suomen tavoite olla hiilineutraali vuonna 2035 pitää kirjata lakiin.",
+   "voting_id": "2022-63-1",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi uuden ilmastolain, jossa tavoite on viimeistään vuosi 2035.",
+   "voted_on": "2022-05-25",
+   "document_ref": "HE 27/2022 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle ilmastolaiksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+27/2022",
+   "votes": {
+    "KD": {
+     "jaa": 0,
+     "ei": 4,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KESK": {
+     "jaa": 22,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 8
+    },
+    "KOK": {
+     "jaa": 29,
+     "ei": 3,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 0,
+     "ei": 33,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "RKP": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 34,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 6
+    },
+    "VAS": {
+     "jaa": 12,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "VIHR": {
+     "jaa": 15,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "VKK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  },
+  {
+   "number": 13,
+   "topic": "Ympäristö",
+   "statement": "Verkkokalastus pitää kieltää saimaannorpan elinalueella.",
+   "voting_id": "2022-112-1",
+   "agree_side": "ei",
+   "explanation": "Jaa hylkäsi kiellosta tehdyn kansalaisaloitteen, ei olisi hyväksynyt sen.",
+   "voted_on": "2022-10-19",
+   "document_ref": "KAA 8/2019 vp",
+   "voting_title": "Kansalaisaloitteen hylkääminen / kansalaisaloitteen hyväksyminen",
+   "matter": "Verkkokalastus kiellettävä saimaannorpan levinneisyysalueella",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/KAA+8/2019",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 26,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "KOK": {
+     "jaa": 26,
+     "ei": 3,
+     "tyhja": 0,
+     "poissa": 8
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 27,
+     "ei": 0,
+     "tyhja": 4,
+     "poissa": 7
+    },
+    "RKP": {
+     "jaa": 6,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "SDP": {
+     "jaa": 27,
+     "ei": 5,
+     "tyhja": 0,
+     "poissa": 8
+    },
+    "VAS": {
+     "jaa": 1,
+     "ei": 12,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 13,
+     "tyhja": 0,
+     "poissa": 7
+    },
+    "VKK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  },
+  {
+   "number": 14,
+   "topic": "Maahanmuutto",
+   "statement": "Kansalaisuuden saamiseen pitää vaatia kahdeksan vuoden asuminen Suomessa viiden sijaan.",
+   "voting_id": "2024-74-1",
+   "agree_side": "jaa",
+   "explanation": "Jaa pidensi yleisen asumisajan viidestä kahdeksaan vuoteen.",
+   "voted_on": "2024-07-01",
+   "document_ref": "HE 27/2024 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laiksi kansalaisuuslain muuttamisesta",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+27/2024",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 0,
+     "ei": 20,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KOK": {
+     "jaa": 43,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 42,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "RKP": {
+     "jaa": 7,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "SDP": {
+     "jaa": 0,
+     "ei": 39,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 9,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 15,
+   "topic": "Maahanmuutto",
+   "statement": "Turvapaikkahakemusten vastaanottoa rajalla pitää voida rajoittaa, jos vieras valtio ohjaa tulijoita Suomeen.",
+   "voting_id": "2024-77-2",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi väliaikaisen rajaturvallisuuslain.",
+   "voted_on": "2024-07-12",
+   "document_ref": "HE 53/2024 vp",
+   "voting_title": "Lakiehdotuksen hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laiksi väliaikaisista toimenpiteistä välineellistetyn maahantulon torjumiseksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+53/2024",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 22,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KOK": {
+     "jaa": 48,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 44,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "RKP": {
+     "jaa": 9,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "SDP": {
+     "jaa": 37,
+     "ei": 6,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 11,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "VIHR": {
+     "jaa": 0,
+     "ei": 13,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  },
+  {
+   "number": 16,
+   "topic": "Oikeudet",
+   "statement": "Täysi-ikäisen pitää voida vahvistaa juridinen sukupuolensa omalla selvityksellään.",
+   "voting_id": "2022-159-1",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi uuden translain.",
+   "voted_on": "2023-02-01",
+   "document_ref": "HE 189/2022 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle laiksi sukupuolen vahvistamisesta ja siihen liittyviksi laeiksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+189/2022",
+   "votes": {
+    "KD": {
+     "jaa": 0,
+     "ei": 5,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 12,
+     "ei": 13,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "KOK": {
+     "jaa": 26,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 0,
+     "ei": 39,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "RKP": {
+     "jaa": 10,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "SDP": {
+     "jaa": 35,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "VAS": {
+     "jaa": 12,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "VIHR": {
+     "jaa": 18,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VKK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  },
+  {
+   "number": 17,
+   "topic": "Oikeudet",
+   "statement": "Eheytyshoidot pitää kieltää lailla.",
+   "voting_id": "2025-32-1",
+   "agree_side": "jaa",
+   "explanation": "Jaa hyväksyi kansalaisaloitteen, joka vaati kieltävän lain valmistelua.",
+   "voted_on": "2025-03-28",
+   "document_ref": "KAA 6/2023 vp",
+   "voting_title": "Kansalaisaloitteen hyväksyminen JAA / hylkääminen EI",
+   "matter": "Rikkomaton - kielletään eheytyshoidot",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/KAA+6/2023",
+   "votes": {
+    "KD": {
+     "jaa": 0,
+     "ei": 5,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 14,
+     "ei": 3,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "KOK": {
+     "jaa": 38,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 9
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 2,
+     "ei": 38,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "RKP": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "SDP": {
+     "jaa": 42,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VAS": {
+     "jaa": 9,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VIHR": {
+     "jaa": 11,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 18,
+   "topic": "Ulkopolitiikka",
+   "statement": "Suomen piti pysyä jalkaväkimiinat kieltävässä Ottawan sopimuksessa.",
+   "voting_id": "2025-70-9",
+   "agree_side": "ei",
+   "explanation": "Jaa hyväksyi sopimuksesta irtautumisen.",
+   "voted_on": "2025-06-19",
+   "document_ref": "HE 56/2025 vp",
+   "voting_title": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle jalkaväkimiinojen käytön, varastoinnin, tuotannon ja siirron kieltämisestä ja niiden hävittämisestä tehdyn yleissopimuksen irtisanomiseksi ja siihen liittyviksi laeiksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+56/2025",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 19,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "KOK": {
+     "jaa": 44,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 41,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "RKP": {
+     "jaa": 6,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 3
+    },
+    "SDP": {
+     "jaa": 34,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 9
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 10,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VIHR": {
+     "jaa": 4,
+     "ei": 7,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  },
+  {
+   "number": 19,
+   "topic": "Ulkopolitiikka",
+   "statement": "Suomen olisi pitänyt hylätä EU:n elpymispaketti ja sen yhteinen velka.",
+   "voting_id": "2021-58-1",
+   "agree_side": "ei",
+   "explanation": "Jaa hyväksyi EU:n omien varojen päätöksen, johon elpymispaketin rahoitus perustui.",
+   "voted_on": "2021-05-18",
+   "document_ref": "HE 260/2020 vp",
+   "voting_title": "Hyväksyminen / hylkääminen",
+   "matter": "Hallituksen esitys eduskunnalle Euroopan unionin omien varojen järjestelmästä annetun neuvoston päätöksen (EU, Euratom) 2020/2053 hyväksymisestä",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+260/2020",
+   "votes": {
+    "KD": {
+     "jaa": 0,
+     "ei": 5,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 27,
+     "ei": 2,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "KOK": {
+     "jaa": 26,
+     "ei": 10,
+     "tyhja": 2,
+     "poissa": 0
+    },
+    "LIIK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 0,
+     "ei": 38,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "RKP": {
+     "jaa": 10,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "SDP": {
+     "jaa": 39,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 1
+    },
+    "VAS": {
+     "jaa": 12,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "VIHR": {
+     "jaa": 20,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "VKK": {
+     "jaa": 0,
+     "ei": 1,
+     "tyhja": 0,
+     "poissa": 0
+    }
+   }
+  },
+  {
+   "number": 20,
+   "topic": "Rahapelit",
+   "statement": "Veikkauksen yksinoikeus pitää purkaa ja osa rahapeleistä avata kilpailulle.",
+   "voting_id": "2025-130-9",
+   "agree_side": "jaa",
+   "explanation": "Jaa avasi vedonlyönnin, verkkokasinopelit ja rahabingon kilpailulle. Lotto-pelit jäivät yksinoikeuteen.",
+   "voted_on": "2025-12-16",
+   "document_ref": "HE 16/2025 vp",
+   "voting_title": "Lakiehdotusten hyväksyminen JAA / hylkääminen EI",
+   "matter": "Hallituksen esitys eduskunnalle uutta rahapelijärjestelmää koskevaksi lainsäädännöksi",
+   "url": "https://www.eduskunta.fi/valtiopaivaasiat/HE+16/2025",
+   "votes": {
+    "KD": {
+     "jaa": 5,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "KESK": {
+     "jaa": 18,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 4
+    },
+    "KOK": {
+     "jaa": 36,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 12
+    },
+    "LIIK": {
+     "jaa": 1,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 0
+    },
+    "PS": {
+     "jaa": 39,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "RKP": {
+     "jaa": 8,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "SDP": {
+     "jaa": 38,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 5
+    },
+    "VAS": {
+     "jaa": 0,
+     "ei": 9,
+     "tyhja": 0,
+     "poissa": 2
+    },
+    "VIHR": {
+     "jaa": 11,
+     "ei": 0,
+     "tyhja": 0,
+     "poissa": 2
+    }
+   }
+  }
+ ]
+}

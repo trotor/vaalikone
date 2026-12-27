@@ -96,7 +96,7 @@ public struct Hakurajaus: Sendable, Hashable {
     }
 }
 
-public struct Aanimaarat: Sendable, Hashable {
+public struct Aanimaarat: Decodable, Sendable, Hashable {
     public let jaa: Int
     public let ei: Int
     public let tyhja: Int

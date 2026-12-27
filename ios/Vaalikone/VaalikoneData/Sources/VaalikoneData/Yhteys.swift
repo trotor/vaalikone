@@ -5,13 +5,11 @@ public enum KantaVirhe: LocalizedError, Equatable {
     case puuttuu
     case vaaraVersio(String)
     case sqlite(String)
-    case aanestysPuuttuu(String)
 
     public var errorDescription: String? {
         switch self {
         case .puuttuu: "Aineistoa ei ole tässä sovelluspaketissa. Ohje on tiedostossa ios/Vaalikone/README.md."
         case .vaaraVersio(let v): "Aineiston rakenne (versio \(v)) ei sovi tähän sovellukseen."
-        case .aanestysPuuttuu(let tunnus): "Kyselyn äänestystä \(tunnus) ei ole aineistossa."
         case .sqlite(let viesti): "Aineiston lukeminen epäonnistui: \(viesti)"
         }
     }
