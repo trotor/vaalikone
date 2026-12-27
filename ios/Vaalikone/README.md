@@ -27,6 +27,18 @@ Ilman tiedostoa sovellus kääntyy, mutta näyttää vain ilmoituksen "Aineisto 
 kannan `schema_version`-arvon: kun `SCHEMA_VERSION` muuttuu tiedostossa `src/vaalikone/export/app_db.py`,
 päivitä myös `Kanta.rakenneversio` ja kyselyt.
 
+### Sama aineisto palvelimelle
+
+Aina kun sovelluksen aineisto päivittyy, sama aineisto viedään julkiseen MCP-palveluun samalla kertaa:
+
+```bash
+VAALIKONE_SSH=kayttaja@palvelin scripts/vie_palvelimelle.sh
+.venv/bin/python scripts/palvelimen_aineisto.py vertaa vaalikone-app.db    # vain vertailu, voi ajaa milloin vain
+```
+
+Vienti ottaa palvelimen vanhasta kannasta kopion, vie vain kannan (ei koodia eikä sivua), käynnistää kontin
+uudelleen ja vertaa lopuksi palvelun aineistoa sovelluksen kantaan. Vertailu palauttaa virheen, jos ne eroavat.
+
 ## Rakenne
 
 - `VaalikoneData/`: Swift-paketti, jossa ovat kysely- ja laskentalogiikka ja testit.

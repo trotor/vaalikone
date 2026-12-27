@@ -90,6 +90,8 @@ vaalikone coverage --online                # onko odotettu aineisto kannassa ja 
 scripts/paivita_sovelluskanta.sh           # molemmat + kopio iOS-projektiin, kun data on päivittynyt
 ```
 
+The public MCP service must always hold the same data as the app: whenever the app DB is released, run `scripts/vie_palvelimelle.sh` too (data only; the target comes from `VAALIKONE_SSH`, never from the repo).
+
 Expected material is in `config/kattavuus.yaml` (party, year, kind, expectation, reason, source). Never derive expectations from the database; add rows from the original source. Budgets carry `year` (published) and `budget_year` in `config/sources.yaml`.
 
 ## Architecture
