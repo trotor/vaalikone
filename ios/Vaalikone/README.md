@@ -9,6 +9,7 @@ riippuvuuksia, kielimallia eikä palvelinta. Sovellus ei anna äänestyssuositus
 | Louhi | Aihe ajassa, ketkä äänestävät samoin, rivit hajosivat |
 | Haku | Dokumenttihaku, rajaus puolueen ja tyypin mukaan, lukunäkymä ja lähdelinkki |
 | Puolueet | Puolueen dokumentit, 2–3 puolueen vertailu aiheesta |
+| Kysely | Luonnos: 20 väitettä, vertailu puolueiden äänestyksiin. Vastauksia ei tallenneta |
 | Äänestykset | Haku otsikoista tai tunnuksella (HE 113/2025), tulos ja ryhmien äänet |
 
 ## Aineisto
@@ -40,11 +41,14 @@ ehto näkyy aina näkymässä.
 ```bash
 swift test --package-path ios/Vaalikone/VaalikoneData
 
-# Kyselyjen kesto oikealla kannalla
+# Kyselyn äänestykset ja tarkistusluvut oikealla kannalla
+VAALIKONE_KANTA=$PWD/vaalikone-app.db swift test --package-path ios/Vaalikone/VaalikoneData --filter KyselynAineisto
+
+# Hakujen kesto oikealla kannalla
 VAALIKONE_KANTA=$PWD/vaalikone-app.db swift test --package-path ios/Vaalikone/VaalikoneData --filter NopeusTests
 ```
 
 Testikanta luodaan ajon aikana `app_db.py`:n skeemasta, joten testit huomaavat rakenteen muutokset.
 
-Kehitysversion voi avata suoraan näkymään: `-valilehti louhi|haku|puolueet|aanestykset`,
-`-louhi aihe|parit|hajonta`, `-kysely ydinvoima`, `-vertaa SDP,KOK`.
+Kehitysversion voi avata suoraan näkymään: `-valilehti louhi|haku|puolueet|aanestykset|kysely`,
+`-louhi aihe|parit|hajonta`, `-kysely ydinvoima`, `-vertaa SDP,KOK`, `-valilehti kysely -vastaa 20`.

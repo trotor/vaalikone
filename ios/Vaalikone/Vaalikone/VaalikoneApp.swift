@@ -42,6 +42,9 @@ struct JuuriNakyma: View {
             AanestyksetNakyma()
                 .tabItem { Label("Äänestykset", systemImage: "checkmark.rectangle.stack") }
                 .tag("aanestykset")
+            KyselyNakyma()
+                .tabItem { Label("Kysely", systemImage: "list.bullet.clipboard") }
+                .tag("kysely")
         }
     }
 }
