@@ -2,6 +2,13 @@
 
 Versiot ovat muotoa major.minor.patch, suluissa buildinumero. Uusin on ylimpänä.
 
+## 0.2.1 (6), 27.12.2026
+
+- Aineisto täydentyi: 20 puuttunutta vaihtoehtobudjettia vuosilta 2020–2026, joten mukana ovat nyt kaikki, jotka oppositiopuolueilta löytyi.
+- Vuoden 2026 äänestyksistä 264 ja ryhmäpuheenvuoroista 25 puuttui, nyt mukana 18.12.2026 asti.
+- Uutta: perussuomalaisten talousohjelma 2026, RKP:n eurovaaliohjelma 2019 ja aluevaaliohjelma 2022.
+- Vääriä tietoja korjattu: puoluelehti oli merkitty budjetiksi, ja teemaohjelmia vaaliohjelmiksi.
+
 ## 0.2.0 (5), 27.12.2026
 
 - Versio ja buildinumero näkyvät Tietoja-näkymässä, ja palautelinkki kertoo version kolmiosaisena.
