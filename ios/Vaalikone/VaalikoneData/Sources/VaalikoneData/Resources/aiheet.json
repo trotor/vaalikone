@@ -31,16 +31,22 @@
     },
     {
       "id": "polttoainevero",
-      "title": "Polttoaineiden verotus",
+      "title": "Polttoaineiden ja autoilun verotus",
       "program_terms": [
         "polttoainever",
         "polttoaineen vero",
         "polttoaineiden vero",
-        "polttoaineveroa"
+        "polttoaineiden hin",
+        "käyttövoimaver",
+        "ajoneuvover",
+        "autover",
+        "autoilun vero"
       ],
       "voting_terms": [
-        "polttoaineiden valmisteverosta",
-        "polttoaineiden valmisteveron"
+        "nestemäisten polttoaineiden valmistevero",
+        "polttoainevero",
+        "ajoneuvoverolai",
+        "autoverolai"
       ]
     },
     {
@@ -120,7 +126,11 @@
         "iäkkäiden hoi",
         "ympärivuorokautisen hoi",
         "ympärivuorokautiseen hoi",
-        "ympärivuorokautista hoi"
+        "ympärivuorokautista hoi",
+        "ikäihmis",
+        "vanhuks",
+        "arvokkaaseen vanhuuteen",
+        "omaishoi"
       ],
       "voting_terms": [
         "ikääntyneen väestön"
@@ -144,7 +154,11 @@
         "maksuton varhaiskasvatu",
         "maksutonta varhaiskasvatu",
         "laadukas varhaiskasvatu",
-        "päivähoitoma"
+        "päivähoitoma",
+        "varhaiskasvatuksesta",
+        "varhaiskasvatuksen työnt",
+        "päiväkod",
+        "päiväkoti"
       ],
       "voting_terms": [
         "varhaiskasvatu"
@@ -169,12 +183,14 @@
     },
     {
       "id": "ulkomaalaislaki",
-      "title": "Turvapaikat ja oleskeluluvat",
+      "title": "Maahanmuutto ja turvapaikat",
       "program_terms": [
         "turvapaik",
         "oleskelulu",
         "kansainvälistä suojelu",
-        "kansainvälisen suojelu"
+        "kansainvälisen suojelu",
+        "maahanmuutto",
+        "maahanmuuton"
       ],
       "voting_terms": [
         "ulkomaalaislain",

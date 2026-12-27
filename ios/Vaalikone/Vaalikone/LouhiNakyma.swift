@@ -431,7 +431,7 @@ struct RintamatNakyma: View {
                             .textCase(nil)
                     }
                     Section {
-                        Laskutapa(teksti: "Rintama rikkoutui, kun saman puolen ryhmistä ainakin yksi äänesti enemmän jaa ja ainakin yksi enemmän ei. Ryhmän sisäiset yksittäiset poikkeamat eivät riitä: ne näkyvät kohdassa Rivit hajosivat. Hallituspuolueet ovat äänestyspäivän hallituksen puolueet: 20.6.2023 alkaen KOK, PS, RKP ja KD, sitä ennen 7.6.2019 alkaen SDP, KESK, VIHR, VAS ja RKP. Aiemmat äänestykset eivät ole mukana. Oppositiopuolueilla ei ole yhteistä ohjelmaa, joten niiden eri kannat ovat tavallisia. Luku ei kerro, miksi ryhmät äänestivät eri tavoin.")
+                        Laskutapa(teksti: "Rintama rikkoutui, kun saman puolen ryhmistä ainakin yksi äänesti enemmän jaa ja ainakin yksi enemmän ei. Ryhmän sisäiset yksittäiset poikkeamat eivät riitä: ne näkyvät kohdassa Rivit hajosivat. Hallituspuolueet ovat äänestyspäivän hallituksen puolueet: 20.6.2023 alkaen KOK, PS, RKP ja KD, sitä ennen 7.6.2019 alkaen SDP, KESK, VIHR, VAS ja RKP. Mukana eivät ole tätä vanhemmat äänestykset eivätkä 4.–10.12.2019 äänestykset, joihin eduskunta ei ole merkinnyt hallitusryhmiä, koska hallitus oli vaihtumassa. Oppositiopuolueilla ei ole yhteistä ohjelmaa, joten niiden eri kannat ovat tavallisia. Luku ei kerro, miksi ryhmät äänestivät eri tavoin.")
                     }
                 }
             }

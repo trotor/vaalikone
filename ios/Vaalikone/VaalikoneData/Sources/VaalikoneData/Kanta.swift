@@ -266,11 +266,11 @@ public actor Kanta {
     public func lupaukset(_ puolue: String, ehto: Hakuehto, kausi: Vaalikausi,
                           muutOhjelmat: Bool = false) throws -> [Ohjelmakohdat] {
         var nahdyt = Set<String>()
-        return try yhteys.rivit("""
+        let kaikki = try yhteys.rivit("""
             SELECT \(Self.dokumenttisarakkeet), d.body FROM documents d
             WHERE d.party = ? AND ((d.type = 'vaaliohjelma' AND d.year = ?)
                 \(muutOhjelmat ? "OR (d.type = 'puolueohjelma' AND d.year < ? AND d.year >= ? - 4)" : ""))
-            ORDER BY d.type DESC, d.year DESC, length(d.body) DESC, d.id
+            ORDER BY d.type DESC, d.year DESC, d.language != 'fi', length(d.body) DESC, d.id
             """, [.teksti(puolue), .luku(kausi.vaalivuosi)]
                 + (muutOhjelmat ? [.luku(kausi.vaalivuosi), .luku(kausi.vaalivuosi)] : [])) {
             (Self.dokumentti($0), $0.teksti(7) ?? "")
@@ -279,6 +279,12 @@ public actor Kanta {
             let otteet = Otteet.etsi(teksti, ehto: ehto).filter { nahdyt.insert($0.map(\.teksti).joined()).inserted }
             return Ohjelmakohdat(ohjelma: dokumentti, otteet: otteet)
         }
+        // Samasta vaaliohjelmasta voi olla kaksi versiota tai käännös: tyhjä näytetään vain,
+        // jos kohtaa ei löytynyt mistään versiosta
+        let vaali = kaikki.filter { $0.ohjelma.tyyppi == Dokumenttityyppi.vaaliohjelma.rawValue }
+        let osuneet = vaali.filter { !$0.otteet.isEmpty }
+        return (osuneet.isEmpty ? Array(vaali.prefix(1)) : osuneet)
+            + kaikki.filter { $0.ohjelma.tyyppi != Dokumenttityyppi.vaaliohjelma.rawValue && !$0.otteet.isEmpty }
     }
 
     /// Aiheen äänestykset ja puolueen ryhmän äänet, uusin ensin. Haku ja rajaus ovat kaikille

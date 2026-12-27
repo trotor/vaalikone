@@ -6,7 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from vaalikone.cli.main import cli
 from vaalikone.db.engine import create_db_engine
-from vaalikone.export.app_db import SCHEMA_VERSION, Row, drop_duplicates, export_app_db
+from vaalikone.export.app_db import SCHEMA_VERSION, Row, _language, drop_duplicates, export_app_db
 from vaalikone.models import Base
 from vaalikone.models.document import ContentType, Document
 from vaalikone.models.party import Party
@@ -109,6 +109,11 @@ async def test_no_result_page_before_a_cancelled_voting(source_db, tmp_path):
         assert db.execute("SELECT voting_id, has_result_page FROM votings").fetchall() == [
             ("2026-1-1", 0)
         ]
+
+
+def test_swedish_text_marked_finnish():
+    assert _language("Vi vill ha skolor och vägar.", "fi") == "sv"
+    assert _language("Haluamme kouluja ja teitä. Yrkeshögskolan Novia och", "fi") == "fi"
 
 
 async def test_export_stops_when_government_list_is_outdated(source_db, tmp_path):

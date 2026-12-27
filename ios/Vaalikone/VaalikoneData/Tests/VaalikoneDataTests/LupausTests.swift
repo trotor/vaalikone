@@ -69,6 +69,17 @@ struct LupausTests {
         #expect(ilman.count == 1 && ilman[0].otteet.isEmpty)
     }
 
+    @Test func toinenVersioIlmanOsumaaJääPois() async throws {
+        let kaksi = try Kanta(url: Testikanta.luo(lisaa: """
+            INSERT INTO documents (title, party, type, year, language, body) VALUES
+                ('Pitkä', 'AAA', 'vaaliohjelma', 2023, 'fi', 'Haluamme lisää ydinvoimaa Suomeen heti ensi vuonna.'),
+                ('Lyhyt', 'AAA', 'vaaliohjelma', 2023, 'fi', 'Pelkkä esittelysivu.');
+            """))
+        #expect(try await kaksi.lupaukset("AAA", ehto: ydinvoima, kausi: .nykyinen).map(\.ohjelma.otsikko) == ["Pitkä"])
+        let muu = Hakuehto(termit: ["alkohol"], kaikki: false)
+        #expect(try await kaksi.lupaukset("AAA", ehto: muu, kausi: .nykyinen).map(\.ohjelma.otsikko) == ["Pitkä"])
+    }
+
     @Test func äänestyksetKaudeltaIlmanBudjettia() async throws {
         let laki = Hakuehto(termit: ["verolaki", "pääluokka"], kaikki: false)
         let nyt = try await kanta.aiheenAanestykset("CCC", ehto: laki, kausi: .nykyinen)

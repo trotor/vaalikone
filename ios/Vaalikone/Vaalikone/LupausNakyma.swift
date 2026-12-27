@@ -49,8 +49,9 @@ struct LupausNakyma: View {
                 valinnat(tulos.puolueet)
                 if let aihe = tulos.aihe, let puolue = tulos.puolue, tulos.puolueet.contains(puolue) {
                     ohjelmat(tulos, aihe, puolue)
+                    muutOhjelmatPuuttuvat(tulos)
                     aanestykset(tulos, aihe, puolue)
-                    selitys
+                    selitys(aihe)
                 } else {
                     ContentUnavailableView(tulos.aihe == nil ? "Kirjoita aihe" : "Valitse puolue", systemImage: "text.quote",
                                            description: Text(tulos.aihe == nil
@@ -105,6 +106,14 @@ struct LupausNakyma: View {
         }
     }
 
+    @ViewBuilder private func muutOhjelmatPuuttuvat(_ tulos: Tulos) -> some View {
+        if muutOhjelmat, !tulos.ohjelmat.contains(where: { $0.ohjelma.tyyppi != Dokumenttityyppi.vaaliohjelma.rawValue }) {
+            Section("Vanhemmat puolueohjelmat") {
+                Text("Haku ei löytänyt kohtaa, tai ohjelmia ei ole aineistossa.").foregroundStyle(.secondary)
+            }
+        }
+    }
+
     // MARK: - Äänestykset
 
     @ViewBuilder private func aanestykset(_ tulos: Tulos, _ aihe: Aihe, _ puolue: String) -> some View {
@@ -112,7 +121,9 @@ struct LupausNakyma: View {
         let muut = tulos.aanestykset.filter { !$0.aanestys.onLopullinen }
         Section {
             if lopulliset.isEmpty {
-                Text("Haku ei löytänyt lopullista äänestystä. Eduskunta hyväksyy esityksen ilman äänestystä, jos kukaan ei ehdota sen hylkäämistä.")
+                Text(muut.isEmpty
+                    ? "Haku ei löytänyt äänestyksiä. Ne haetaan lain tai asian nimestä, joten kokeile sanaa, joka esiintyy lain nimessä, esimerkiksi ydinenergia."
+                    : "Haku ei löytänyt lopullista äänestystä. Eduskunta hyväksyy esityksen ilman äänestystä, jos kukaan ei ehdota sen hylkäämistä.")
                     .foregroundStyle(.secondary)
             }
             ForEach(lopulliset) { rivi($0, puolue) }
@@ -147,9 +158,9 @@ struct LupausNakyma: View {
         Eduskuntalinkki(aanestys: a.aanestys).font(.footnote)
     }
 
-    private var selitys: some View {
+    private func selitys(_ aihe: Aihe) -> some View {
         Section {
-            Laskutapa(otsikko: "Näin kohdat löytyivät", teksti: "Ohjelman kohdat ja äänestykset löytyivät hakusanoilla, samoilla kaikille puolueille. Osuma ei välttämättä koske samaa asiaa, ja haku voi jättää kohtia löytymättä. Otteet ovat sanatarkkoja, mutta rivinvaihdot ja tavuviivat on poistettu. Mukana on viereinen virke, koska ohjelma voi kuvata myös muiden kantoja.")
+            Laskutapa(otsikko: "Näin kohdat löytyivät", teksti: "Ohjelman kohdat ja äänestykset löytyivät hakusanoilla, samoilla kaikille puolueille. Osuma ei välttämättä koske samaa asiaa, ja haku voi jättää kohtia löytymättä. Otteet ovat sanatarkkoja, mutta rivinvaihdot ja tavuviivat on poistettu. Mukana on viereinen virke, koska ohjelma voi kuvata myös muiden kantoja.\n\nOhjelmista haettiin: \(aihe.ohjelmahaku.termit.joined(separator: ", ")).\n\nÄänestysten otsikoista haettiin: \(aihe.aanestyshaku.termit.joined(separator: ", ")).")
             Laskutapa(otsikko: "Mitä näkymä ei kerro", teksti: "Sovellus ei arvioi, pitikö lupaus. Äänestys voi koskea koko lakipakettia, josta puolue kannatti vain osaa, ja hallituspuolueet äänestävät yleensä yhdessä. Ohjelmat ovat äänestyksiä vanhempia: vaaliohjelma kautta edeltäneistä vaaleista, muut ohjelmat vaalivuotta aiemmilta vuosilta. Talousarvion yksittäisiä kohtia koskevat äänestykset eivät ole mukana.")
         }
     }

@@ -28,7 +28,9 @@ SCHEMA_VERSION = 2
 # näitä eduskunnan omiin hallitus–oppositio-lukuihin, joten uusi hallitus pitää lisätä tähän.
 # Pääministerin valinnasta 6.6.2019 eduskunta ei anna jakoa, joten alku on seuraava päivä.
 GOVERNMENTS = (
-    ("2019-06-07", "2023-06-20", ("SDP", "KESK", "VIHR", "VAS", "RKP")),
+    ("2019-06-07", "2019-12-04", ("SDP", "KESK", "VIHR", "VAS", "RKP")),
+    # Hallitus vaihtui: eduskunta ei merkitse 4.–10.12.2019 äänestyksiin hallitusryhmiä
+    ("2019-12-11", "2023-06-20", ("SDP", "KESK", "VIHR", "VAS", "RKP")),
     ("2023-06-20", "9999", ("KOK", "PS", "RKP", "KD")),
 )
 
@@ -169,6 +171,12 @@ def export_app_db(source: Path, target: Path) -> dict[str, int]:
     return counts
 
 
+def _language(body: str, stored: str) -> str:
+    """Lähteissä ruotsinkielisiäkin tekstejä on merkitty suomeksi: verrataan sanoja ja/och."""
+    words = body.lower().split()
+    return "sv" if words.count("och") > words.count("ja") else stored
+
+
 def _check_government(voting_id: str, voted_at: str | None, groups: dict, sides: dict) -> None:
     """Hallitusryhmien äänet laskettuna GOVERNMENTS-listasta = eduskunnan ilmoittama summa."""
     official = sides.get("Hallitusryhmät")
@@ -204,7 +212,7 @@ def _copy(src: sqlite3.Connection, out: sqlite3.Connection) -> dict[str, int]:
     )
     rows, dropped = drop_duplicates([
         Row(title, party, ContentType[kind].value, _year(meta, published, title),
-            published and published[:10], language, public_url(url), body)
+            published and published[:10], _language(body, language), public_url(url), body)
         for title, party, kind, meta, published, language, url, body in documents
     ])
     for row, other in dropped:
