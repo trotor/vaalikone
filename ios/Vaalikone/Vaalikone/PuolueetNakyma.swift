@@ -91,9 +91,6 @@ struct VertailuNakyma: View {
     @State private var kysely = Kaynnistys.arvo("kysely") ?? ""
     @State private var valitut = Kaynnistys.arvo("vertaa")?.split(separator: ",").map(String.init) ?? []
     @State private var aineisto = Aineisto.kaikki
-    @Environment(\.dynamicTypeSize) private var tekstikoko
-    @Environment(\.horizontalSizeClass) private var leveys
-    @State private var alue: CGFloat = 0
 
     var body: some View {
         ScrollView {
@@ -104,28 +101,23 @@ struct VertailuNakyma: View {
                 }
                 .pickerStyle(.segmented)
                 if valitut.count < 2 {
-                    ohje("Valitse 2–3 puoluetta")
+                    Ohje(teksti: "Valitse 2–3 puoluetta")
                 } else if kysely.trimmingCharacters(in: .whitespaces).isEmpty {
-                    ohje("Kirjoita aihe hakukenttään, esimerkiksi ydinvoima")
+                    Ohje(teksti: "Kirjoita aihe hakukenttään, esimerkiksi ydinvoima")
                 } else {
                     Lataus(avain: Avain(kysely: kysely, puolueet: valitut, tyypit: aineisto.tyypit),
                            viive: .milliseconds(250)) {
                         try await $0.vertaa($1.kysely, puolueet: $1.puolueet, tyypit: $1.tyypit)
-                    } sisalto: { tulokset($0) }
+                    } sisalto: { VertailuTulokset(vertailu: $0) }
                 }
             }
             .padding()
         }
-        .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { alue = $0 }
         .navigationTitle("Vertailu")
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $kysely, placement: .navigationBarDrawer(displayMode: .always), prompt: "Aihe")
         .autocorrectionDisabled()
         .textInputAutocapitalization(.never)
-    }
-
-    private func ohje(_ teksti: String) -> some View {
-        Text(teksti).foregroundStyle(.secondary).frame(maxWidth: .infinity).padding(.vertical, 40)
     }
 
     private var puoluevalinta: some View {
@@ -150,35 +142,57 @@ struct VertailuNakyma: View {
             .menuActionDismissBehavior(.disabled)
         }
     }
+}
 
-    @ViewBuilder private func tulokset(_ vertailu: Vertailu) -> some View {
+private struct Ohje: View {
+    let teksti: String
+
+    var body: some View {
+        Text(teksti).foregroundStyle(.secondary).frame(maxWidth: .infinity).padding(.vertical, 40)
+    }
+}
+
+private struct VertailuTulokset: View {
+    let vertailu: Vertailu
+    @State private var alue: CGFloat = 0
+    @Environment(\.dynamicTypeSize) private var tekstikoko
+    @Environment(\.horizontalSizeClass) private var leveys
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) { sisalto }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { alue = $0 }
+    }
+
+    @ViewBuilder private var sisalto: some View {
         if let ehto = vertailu.ehto {
             Text("Haku \(ehto.kuvaus). Enintään viisi parasta osumaa puoluetta kohden. Osumien määrä ei kerro puolueen kannasta.")
                 .font(.footnote).foregroundStyle(.secondary)
             if tekstikoko.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: 24) { sarakkeet(vertailu) }
+                VStack(alignment: .leading, spacing: 24) { sarakkeet() }
             } else if vertailu.sivut.count == 3, leveys == .compact {
                 // Kolme saraketta ei mahdu luettavasti: vierekkäin, vieritys sivulle
                 ScrollView(.horizontal) {
                     HStack(alignment: .top, spacing: 12) {
-                        sarakkeet(vertailu, leveys: alue * 0.46)
+                        sarakkeet(leveys: alue * 0.46)
                     }
                 }
                 .scrollClipDisabled()
             } else {
-                HStack(alignment: .top, spacing: 12) { sarakkeet(vertailu) }
+                HStack(alignment: .top, spacing: 12) { sarakkeet() }
             }
         } else {
-            ohje("Kirjoita vähintään yksi kolmen kirjaimen sana")
+            Ohje(teksti: "Kirjoita vähintään yksi kolmen kirjaimen sana")
         }
     }
 
     /// leveys nil: sarakkeet jakavat tilan tasan.
-    private func sarakkeet(_ vertailu: Vertailu, leveys: CGFloat? = nil) -> some View {
+    private func sarakkeet(leveys: CGFloat? = nil) -> some View {
         ForEach(vertailu.sivut, id: \.puolue) { puolue, sivu in
             sarake(puolue, sivu, termit: vertailu.ehto?.termit ?? [])
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .frame(width: leveys)
+                // Ylhäälle: mitattu korkeus voi olla rivin suurempi kuin piirretty, ja .leading keskittäisi sen
+                .frame(maxWidth: .infinity, alignment: .topLeading)
+                .frame(width: leveys, alignment: .topLeading)
         }
     }
 

@@ -137,7 +137,6 @@ struct AiheNakyma: View {
 struct VuosiKaavio: View {
     let vuodet: [Vuosiosuus]
     @Binding var valittu: Int?
-    @State private var kosketus: String?
     @ScaledMetric private var korkeus = 180.0
 
     var body: some View {
@@ -158,9 +157,12 @@ struct VuosiKaavio: View {
                 }
             }
             .chartXAxis { AxisMarks { AxisValueLabel() } }
-            .chartXSelection(value: $kosketus)
-            .onChange(of: kosketus) { _, uusi in
-                if let uusi, let v = Int(uusi) { valittu = v }
+            // chartXSelection reagoi listassa vain vetoon, ei napautukseen
+            .chartGesture { kaavio in
+                SpatialTapGesture().onEnded { napautus in
+                    guard let v = kaavio.value(atX: napautus.location.x, as: String.self).flatMap(Int.init) else { return }
+                    valittu = valittu == v ? nil : v
+                }
             }
             .frame(height: min(korkeus, 280))
         }
