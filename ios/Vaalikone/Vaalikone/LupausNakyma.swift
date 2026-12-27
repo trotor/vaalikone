@@ -101,6 +101,12 @@ struct LupausNakyma: View {
                     .foregroundStyle(.secondary)
             }
         }
+        if tulos.ohjelmat.contains(where: \.teemaohjelma) {
+            Section("Ohjelmassa") {
+                Text("Aineistossa ei ole puolueen \(puolue) yleistä eduskuntavaaliohjelmaa vuodelta \(String(tulos.kausi.vaalivuosi)). Siksi tässä on kohtia sen vaalien alla julkaisemista teemaohjelmista, enintään kahdesta, joissa aihe esiintyy useimmin.")
+                    .foregroundStyle(.secondary)
+            }
+        }
         ForEach(tulos.ohjelmat) { o in
             Section {
                 OhjelmaKohdat(kohdat: o, termit: aihe.ohjelmahaku.termit)
@@ -111,7 +117,7 @@ struct LupausNakyma: View {
     }
 
     @ViewBuilder private func muutOhjelmatPuuttuvat(_ tulos: Tulos) -> some View {
-        if muutOhjelmat, !tulos.ohjelmat.contains(where: { $0.ohjelma.tyyppi != Dokumenttityyppi.vaaliohjelma.rawValue }) {
+        if muutOhjelmat, !tulos.ohjelmat.contains(where: { !$0.teemaohjelma && $0.ohjelma.tyyppi != Dokumenttityyppi.vaaliohjelma.rawValue }) {
             Section("Vanhemmat puolueohjelmat") {
                 Text("Haku ei löytänyt kohtaa, tai ohjelmia ei ole aineistossa.").foregroundStyle(.secondary)
             }
@@ -179,13 +185,13 @@ private struct OhjelmaKohdat: View {
         VStack(alignment: .leading, spacing: 4) {
             Text(kohdat.ohjelma.otsikko).font(.subheadline.weight(.semibold))
             // Aineistossa vaaliohjelmaksi on merkitty myös vaaleihin tehty muu ohjelma, joten nimi riittää
-            if kohdat.ohjelma.tyyppi != Dokumenttityyppi.vaaliohjelma.rawValue {
-                Text(kohdat.ohjelma.tyypinNimi).font(.caption).foregroundStyle(.secondary)
+            if kohdat.teemaohjelma || kohdat.ohjelma.tyyppi != Dokumenttityyppi.vaaliohjelma.rawValue {
+                Text(kohdat.teemaohjelma ? "Teemaohjelma" : kohdat.ohjelma.tyypinNimi).font(.caption).foregroundStyle(.secondary)
             }
         }
         .accessibilityElement(children: .combine)
         if kohdat.otteet.isEmpty {
-            Text("Haku ei löytänyt ohjelmasta kohtaa tästä aiheesta. Se ei tarkoita, ettei puolueella ole kantaa.")
+            Text("Haku ei löytänyt \(kohdat.teemaohjelma ? "teemaohjelmista" : "ohjelmasta") kohtaa tästä aiheesta. Se ei tarkoita, ettei puolueella ole kantaa.")
                 .foregroundStyle(.secondary)
         }
         ForEach(Array(kohdat.otteet.prefix(kaikki ? .max : 3).enumerated()), id: \.offset) { _, ote in

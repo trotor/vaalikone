@@ -75,6 +75,30 @@ struct LupausTests {
         #expect(ilman.count == 1 && ilman[0].otteet.isEmpty)
     }
 
+    @Test func teemaohjelmatVainIlmanYleistäOhjelmaa() async throws {
+        func rivi(_ nimi: String, _ puolue: String, _ tyyppi: String, _ vuosi: Int, _ url: String = "https://x.fi/a", _ kohtia: Int = 1) -> String {
+            let teksti = (1...kohtia).map { "Haluamme lisää ydinvoimaa Suomeen (\(nimi) \($0)) heti." }.joined(separator: "\n\n")
+            return "('\(nimi)', '\(puolue)', '\(tyyppi)', \(vuosi), 'fi', '\(url)', '\(teksti)')"
+        }
+        let teemat = ["AAA", "BBB"].flatMap { p in [
+            rivi("Talouspoliittinen ohjelma", p, "vaaliohjelma", 2023),
+            rivi("Energia", p, "puolueohjelma", 2023, "https://x.fi/uploads/2023/02/e.pdf", 3),
+            rivi("Myöhempi", p, "puolueohjelma", 2023, "https://x.fi/uploads/2023/09/m.pdf"),
+            rivi("Koulu", p, "puolueohjelma", 2022, "https://x.fi/a", 2), rivi("Vanha", p, "puolueohjelma", 2020),
+        ] }
+        let k = try Kanta(url: Testikanta.luo(lisaa: "INSERT INTO documents (title, party, type, year, language, url, body) VALUES "
+            + (teemat + [rivi("Vaaliohjelma", "BBB", "vaaliohjelma", 2023)]).joined(separator: ",") + ";"))
+        let a = try await k.lupaukset("AAA", ehto: ydinvoima, kausi: .nykyinen)
+        #expect(a.map(\.ohjelma.otsikko) == ["Energia", "Koulu"])  // useimmin aiheen mainitsevat ensin
+        #expect(a.allSatisfy { $0.teemaohjelma })
+        let vanhat = try await k.lupaukset("AAA", ehto: ydinvoima, kausi: .nykyinen, muutOhjelmat: true)
+        #expect(vanhat.filter { !$0.teemaohjelma }.map(\.ohjelma.otsikko) == ["Vanha"])
+        let b = try await k.lupaukset("BBB", ehto: ydinvoima, kausi: .nykyinen)
+        #expect(Set(b.map(\.ohjelma.otsikko)) == ["Talouspoliittinen ohjelma", "Vaaliohjelma"] && !b.contains { $0.teemaohjelma })
+        let tyhja = try await k.lupaukset("AAA", ehto: Hakuehto(termit: ["alkohol"], kaikki: false), kausi: .nykyinen)
+        #expect(tyhja.count == 1 && tyhja[0].teemaohjelma && tyhja[0].otteet.isEmpty)
+    }
+
     @Test func toinenVersioIlmanOsumaaJääPois() async throws {
         let kaksi = try Kanta(url: Testikanta.luo(lisaa: """
             INSERT INTO documents (title, party, type, year, language, body) VALUES

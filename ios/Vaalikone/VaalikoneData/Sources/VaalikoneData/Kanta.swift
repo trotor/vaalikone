@@ -263,28 +263,48 @@ public actor Kanta {
     /// Puolueen ohjelmat, jotka on varmasti julkaistu ennen kauden äänestyksiä. Aineistossa on
     /// ohjelmista vain vuosi, joten muista kuin vaaliohjelmista otetaan vaalivuotta vanhemmat.
     /// Tyhjä lista: aineistossa ei ole ohjelmaa. Ohjelma ilman otteita: haku ei löytänyt kohtaa.
+    ///
+    /// Jos puolueella ei ole yleistä vaaliohjelmaa, mukaan tulevat vaalien alla julkaistut teemaohjelmat:
+    /// vaalivuoden "…poliittinen ohjelma", edellisvuoden puolueohjelmat ja vaalivuoden puolueohjelmat, joiden
+    /// lähdeosoite näyttää julkaisun tammi–maaliskuulle. Sääntö on kaikille puolueille sama.
     public func lupaukset(_ puolue: String, ehto: Hakuehto, kausi: Vaalikausi,
                           muutOhjelmat: Bool = false) throws -> [Ohjelmakohdat] {
         var nahdyt = Set<String>()
-        let kaikki = try yhteys.rivit("""
+        let rivit = try yhteys.rivit("""
             SELECT \(Self.dokumenttisarakkeet), d.body FROM documents d
             WHERE d.party = ? AND ((d.type = 'vaaliohjelma' AND d.year = ?)
-                \(muutOhjelmat ? "OR (d.type = 'puolueohjelma' AND d.year < ? AND d.year >= ? - 4)" : ""))
+                \(muutOhjelmat ? "OR (d.type = 'puolueohjelma' AND d.year < ? AND d.year >= ? - 4)" : "")
+                OR (d.type = 'puolueohjelma' AND (d.year = ? - 1 OR (d.year = ? AND d.url GLOB '*/' || d.year || '/0[1-3]/*'))))
             ORDER BY d.type DESC, d.year DESC, d.language != 'fi', length(d.body) DESC, d.id
             """, [.teksti(puolue), .luku(kausi.vaalivuosi)]
-                + (muutOhjelmat ? [.luku(kausi.vaalivuosi), .luku(kausi.vaalivuosi)] : [])) {
+                + (muutOhjelmat ? [.luku(kausi.vaalivuosi), .luku(kausi.vaalivuosi)] : [])
+                + [.luku(kausi.vaalivuosi), .luku(kausi.vaalivuosi)]) {
             (Self.dokumentti($0), $0.teksti(7) ?? "")
+        }
+        let onYleinen = rivit.contains { $0.0.onVaaliohjelma && !$0.0.onTeemaohjelma }
+        let kaikki = rivit.filter { dokumentti, _ in
+            dokumentti.onVaaliohjelma || !onYleinen || (muutOhjelmat && (dokumentti.vuosi ?? .max) < kausi.vaalivuosi)
         }.map { dokumentti, teksti in
             // Sama virke voi olla ohjelman kahdessa versiossa
             let otteet = Otteet.etsi(teksti, ehto: ehto).filter { nahdyt.insert($0.map(\.teksti).joined()).inserted }
-            return Ohjelmakohdat(ohjelma: dokumentti, otteet: otteet)
+            let teema = !onYleinen && (dokumentti.onVaaliohjelma || (dokumentti.vuosi ?? 0) >= kausi.vaalivuosi - 1)
+            return Ohjelmakohdat(ohjelma: dokumentti, otteet: otteet, teemaohjelma: teema)
+        }
+        guard onYleinen else {
+            // Teemaohjelmia voi olla monta, ja aihe mainitaan useissa ohimennen: näytetään kaksi, joissa se
+            // esiintyy useimmin. Jos kohtaa ei löytynyt, yksi riittää kertomaan sen.
+            let teemat = kaikki.filter(\.teemaohjelma)
+            let osuneet = teemat.filter { !$0.otteet.isEmpty }.enumerated()
+                .sorted { ($1.element.otteet.count, $0.offset) < ($0.element.otteet.count, $1.offset) }.map(\.element)
+            return Array(osuneet.isEmpty ? teemat.prefix(1) : osuneet.prefix(2))
+                + kaikki.filter { !$0.teemaohjelma && !$0.otteet.isEmpty }
         }
         // Samasta vaaliohjelmasta voi olla kaksi versiota tai käännös: tyhjä näytetään vain,
         // jos kohtaa ei löytynyt mistään versiosta
-        let vaali = kaikki.filter { $0.ohjelma.tyyppi == Dokumenttityyppi.vaaliohjelma.rawValue }
+        let vaali = kaikki.filter(\.ohjelma.onVaaliohjelma)
         let osuneet = vaali.filter { !$0.otteet.isEmpty }
         return (osuneet.isEmpty ? Array(vaali.prefix(1)) : osuneet)
-            + kaikki.filter { $0.ohjelma.tyyppi != Dokumenttityyppi.vaaliohjelma.rawValue && !$0.otteet.isEmpty }
+            + kaikki.filter { !$0.ohjelma.onVaaliohjelma && !$0.otteet.isEmpty }
     }
 
     /// Aiheen äänestykset ja puolueen ryhmän äänet, uusin ensin. Haku ja rajaus ovat kaikille
@@ -443,4 +463,11 @@ public actor Kanta {
         }
         return tulos
     }
+}
+
+extension Dokumentti {
+    var onVaaliohjelma: Bool { tyyppi == Dokumenttityyppi.vaaliohjelma.rawValue }
+
+    /// Nimi kertoo yhden aihealueen, esimerkiksi "Talouspoliittinen ohjelma". "Poliittinen ohjelma" on yleinen.
+    var onTeemaohjelma: Bool { otsikko.lowercased().contains(/[a-zåäö]poliittinen ohjelma/) }
 }

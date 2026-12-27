@@ -55,6 +55,8 @@ public struct Ohjelmakohdat: Sendable, Hashable, Identifiable {
     public let ohjelma: Dokumentti
     /// Sanatarkat otteet: ensin ne, joissa osumavirke on muodoltaan tavoite, muuten ohjelman järjestys.
     public let otteet: [[Pala]]
+    /// Yhden aihealueen ohjelma, joka näytetään, koska aineistossa ei ole yleistä vaaliohjelmaa.
+    public var teemaohjelma = false
     public var id: Int { ohjelma.id }
 }
 
