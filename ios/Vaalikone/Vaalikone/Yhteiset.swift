@@ -317,6 +317,9 @@ struct TietojaNakyma: View {
                         LabeledContent("Äänestyksiä", value: t.aanestyksia.ryhmitelty)
                     }
                 }
+                Section("Tarkistettavuus") {
+                    Text("Jokaisesta dokumentista on linkki alkuperäiseen lähteeseen. Äänestyksistä näkyvät päivä ja asiakirjan tunnus, joilla voit etsiä ne eduskunnan sivuilta.")
+                }
                 Section("Rajoitukset") {
                     Text("Aineisto ei ole täydellinen. Kun puolueelta ei löydy osumaa, se ei tarkoita, ettei puolueella ole kantaa.")
                     Text("Haku etsii sanojen alkuja, joten yhdyssanan jälkiosa ei osu: ”voima” ei löydä sanaa ”ydinvoima”. PDF-tiedostoista luetuissa teksteissä tavutetut sanat voivat jäädä löytymättä.")
@@ -328,6 +331,10 @@ struct TietojaNakyma: View {
                     Link(destination: Self.palaute) { Label("Anna palautetta", systemImage: "bubble.left.and.text.bubble.right") }
                 } footer: {
                     Text("Avaa Inetorin palautelomakkeen selaimeen. Osoitteessa on vain sovelluksen nimi ja versio, alusta ja kieli.")
+                }
+                Section {
+                    LabeledContent("Tekijä", value: "Tero Rönkkö")
+                    LabeledContent("Julkaisija", value: "Inetor Oy")
                 }
             }
             .navigationTitle("Tietoja")
