@@ -167,6 +167,7 @@ struct VuosiKaavio: View {
                         .precision(.fractionLength(0)).locale(.suomi))
                 }
             }
+            .chartXAxis { AxisMarks { AxisValueLabel() } }
             .chartXSelection(value: $kosketus)
             .onChange(of: kosketus) { _, uusi in
                 if let uusi, let v = Int(uusi) { valittu = v }

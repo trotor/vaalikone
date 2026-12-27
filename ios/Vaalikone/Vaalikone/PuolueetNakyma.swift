@@ -159,7 +159,8 @@ struct VertailuNakyma: View {
                 // Kolme saraketta ei mahdu luettavasti: vierekkäin, vieritys sivulle
                 ScrollView(.horizontal) {
                     HStack(alignment: .top, spacing: 12) {
-                        sarakkeet(vertailu).containerRelativeFrame(.horizontal) { w, _ in w * 0.46 }
+                        sarakkeet(vertailu)
+                            .containerRelativeFrame(.horizontal, alignment: .topLeading) { w, _ in w * 0.46 }
                     }
                 }
                 .scrollClipDisabled()

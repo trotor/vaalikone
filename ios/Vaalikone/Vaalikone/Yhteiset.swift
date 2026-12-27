@@ -16,7 +16,12 @@ extension Color {
 }
 
 extension Osuus {
-    var prosentti: String { arvo.formatted(.percent.precision(.fractionLength(0)).locale(.suomi)) }
+    /// Kokonaisina prosentteina, mutta 0 % ja 100 % vain kun ne pitävät tarkasti paikkansa.
+    var prosentti: String {
+        let pyoristyyRajalle = osumat > 0 && osumat < kaikki && (arvo < 0.005 || arvo >= 0.995)
+        let rajattu = pyoristyyRajalle ? min(max(arvo, 0.001), 0.999) : arvo
+        return rajattu.formatted(.percent.precision(.fractionLength(pyoristyyRajalle ? 1 : 0)).locale(.suomi))
+    }
     var luvut: String { "\(osumat.ryhmitelty) / \(kaikki.ryhmitelty)" }
 }
 
