@@ -240,7 +240,7 @@ function nayta(i){
  const pvm=v.pvm.split("-").map(Number).reverse().join(".");
  $("#kuva-nimi").textContent=`Äänestystulos ${pvm}: jaa ${v.r[0]}, ei ${v.r[1]}, tyhjää ${v.r[2]}, poissa ${v.r[3]}.`;
  document.querySelectorAll(".tulos dd").forEach((d,k)=>d.textContent=v.r[k]);
- $(".taulu figcaption").innerHTML=`Eduskunta äänesti lain hyväksymisestä ${pvm}, <a href="https://www.eduskunta.fi/FI/vaski/KasittelytiedotValtiopaivaasia/Sivut/${v.ref.replace(" vp","").replace(" ","_").replace("/","+")}.aspx">${v.ref}</a>.`;
+ $(".taulu figcaption").innerHTML=`Eduskunta äänesti lain hyväksymisestä ${pvm}, <a href="https://www.eduskunta.fi/valtiopaivaasiat/${v.ref.replace(" vp","").replace(" ","+")}">${v.ref}</a>.`;
  $(".ryhmat tbody").replaceChildren(...ryhmat.map(r=>{const tr=document.createElement("tr");r.forEach((s,k)=>{const c=document.createElement(k?"td":"th");if(!k)c.scope="row";c.textContent=s;tr.append(c)});return tr}));
 }
 function valinnat(sailio,nimi,tekstit,muutos){tekstit.forEach((t,i)=>{const l=document.createElement("label"),r=document.createElement("input");
