@@ -111,7 +111,7 @@ Query:  Question -> hybrid search (FTS + ILIKE + vector) -> excerpts with URL + 
 
 - **`mcp/`** — `server.py` tools, `main.py` the `vaalikone-mcp` launcher (runs from any folder, overrides a foreign `.env`), `data.py` downloads the published DB (Git LFS) with sha256 check. Base dependencies are only what MCP needs; ingest/API need the `kaikki` extra.
 
-- **`ios/Vaalikone/`** — native SwiftUI trial app on the exported app DB, offline; see its `README.md`. `Hakusanat.swift` mirrors `search_terms` and `Kanta.rakenneversio` mirrors `SCHEMA_VERSION`: change both sides together.
+- **`ios/Vaalikone/`** — native SwiftUI trial app on the exported app DB, offline; see its `README.md`. `Hakusanat.swift` mirrors `search_terms` and `Kanta.rakenneversio` mirrors `SCHEMA_VERSION`: change both sides together. Every test build gets a new major.minor.patch in `Versio.xcconfig` (feature = minor, fix = patch, 1.0.0 = App Store; build number always +1) and an entry in `ios/CHANGELOG.md`.
 
 - **`cli/`** — Click CLI as `vaalikone` entrypoint. Each file is a command registered in `main.py`.
 

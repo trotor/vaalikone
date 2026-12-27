@@ -307,6 +307,12 @@ struct TietojaNakyma: View {
     @Environment(\.kanta) private var kanta
     @Environment(\.dismiss) private var sulje
 
+    /// Numerot tulevat tiedostosta Versio.xcconfig.
+    private static var versio: String {
+        let tiedot = Bundle.main.infoDictionary
+        return "\(tiedot?["CFBundleShortVersionString"] as? String ?? "–") (\(tiedot?["CFBundleVersion"] as? String ?? "–"))"
+    }
+
     /// Inetorin yhteinen palautelomake, sama kuin muissa Inetorin sovelluksissa.
     private static let palaute = URL(string: "https://inetor.fi/feedback/")!.appending(queryItems: [
         URLQueryItem(name: "app", value: "vaalikone"),
@@ -347,6 +353,7 @@ struct TietojaNakyma: View {
                     Text("Avaa Inetorin palautelomakkeen selaimeen. Osoitteessa on vain sovelluksen nimi ja versio, alusta ja kieli.")
                 }
                 Section {
+                    LabeledContent("Versio", value: Self.versio)
                     LabeledContent("Tekijä", value: "Tero Rönkkö")
                     LabeledContent("Julkaisija", value: "Inetor Oy")
                 }

@@ -1,0 +1,23 @@
+# Louhi Vaalikone, muutokset
+
+Versiot ovat muotoa major.minor.patch, suluissa buildinumero. Uusin on ylimpänä.
+
+## 0.2.0 (5), 27.12.2026
+
+- Versio ja buildinumero näkyvät Tietoja-näkymässä, ja palautelinkki kertoo version kolmiosaisena.
+- Muuten sama sisältö kuin versiossa 0.1 (4). Sen uudet näkymät olisivat jo nostaneet numeroksi 0.2.0.
+
+## 0.1 (4), 27.12.2026
+
+- Uusi näkymä Lupaus ja äänestys: ohjelman kohta ja saman aiheen äänestykset vaalikausilta 2023– ja 2019–2023.
+- Jos puolueen yleistä vaaliohjelmaa ei ole aineistossa, näytetään kohtia vaalien alla julkaistuista teemaohjelmista.
+- Uusi näkymä Hallitus ja oppositio.
+- Äänestyksistä on linkki eduskunnan tulossivulle, kun sivu avaa oikean äänestyksen.
+- KD:n ja RKP:n vaaliohjelmat 2019, ja 11 ohjelman otsikot korjattu.
+- Nimi Louhi Vaalikone, Sampo-kuvake, välilehti Tutki sekä tekijä ja julkaisija Tietoja-näkymässä.
+
+Buildit 2 ja 3 jäivät lähettämättä.
+
+## 0.1 (1), 27.12.2026
+
+- Ensimmäinen testiversio: haku, puolueet ja niiden vertailu, äänestykset, aihe ajassa, ketkä äänestävät samoin, rivit hajosivat sekä kysely.

@@ -40,6 +40,16 @@ Mukana tuleva kysely `Resources/puoluekysely.json` on palvelimen kyselytiedosto 
 `vaalikone-mcp-http check-kysely puoluekysely.json --json`. Sitä käytetään, jos palvelinta ei tavoiteta eikä
 välimuistissa ole aiemmin haettua.
 
+## Versiot
+
+Numero on muotoa major.minor.patch, ja sen ainoa lähde on `Versio.xcconfig`. Jokainen testiversio saa uuden numeron:
+
+- uusi ominaisuus nostaa keskimmäistä (0.2.0 → 0.3.0), korjaus viimeistä (0.2.0 → 0.2.1)
+- 1.0.0 on ensimmäinen App Store -julkaisu
+- buildinumero (`CURRENT_PROJECT_VERSION`) kasvaa aina yhdellä eikä nollaudu.
+
+Kirjaa jokainen versio tiedostoon `ios/CHANGELOG.md`. Tietoja-näkymä ja palautelinkki lukevat numeron paketista.
+
 ## Testit
 
 ```bash
