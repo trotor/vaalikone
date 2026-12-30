@@ -325,9 +325,11 @@ struct TietojaNakyma: View {
         NavigationStack {
             List {
                 Section("Mikä tämä on") {
-                    Text("Louhi Vaalikone on kokeiluversio, jolla voit louhia suomalaista poliittista aineistoa: puolueiden ohjelmia, vaihtoehtobudjetteja, ryhmäpuheenvuoroja ja eduskunnan äänestyksiä.")
+                    Text("Louhi Vaalikoneella voit louhia suomalaista poliittista aineistoa: puolueiden ohjelmia, vaihtoehtobudjetteja, ryhmäpuheenvuoroja ja eduskunnan äänestyksiä.")
                     Text("Sovellus ei anna äänestyssuositusta eikä arvioi puolueita. Se näyttää lähteet ja laskelmia niistä. Tulkinta jää sinulle.")
                         .fontWeight(.semibold)
+                    Text("Tämä ei ole eduskunnan, minkään viranomaisen eikä puolueen sovellus. Äänestystiedot ovat eduskunnan avoimesta datasta ja ohjelmat puolueiden julkaisemista asiakirjoista.")
+                    Link("Eduskunnan avoin data", destination: URL(string: "https://avoindata.eduskunta.fi/")!)
                 }
                 if let t = kanta?.tiedot {
                     Section("Aineisto") {
@@ -346,6 +348,7 @@ struct TietojaNakyma: View {
                 }
                 Section("Tietosuoja") {
                     Text("Haut ja laskelmat tehdään puhelimessa. Sovellus hakee kyselyjen väitteet Inetorin palvelimelta, mutta vastauksesi ja tuloksesi eivät lähde puhelimesta. Vastaukset tallennetaan puhelimeen, eivätkä ne tule varmuuskopioon. Lähdelinkit avautuvat selaimeen.")
+                    Link("Tietosuojaseloste", destination: URL(string: "https://inetor.fi/vaalikone/privacy.html")!)
                 }
                 Section {
                     Link(destination: Self.palaute) { Label("Anna palautetta", systemImage: "bubble.left.and.text.bubble.right") }

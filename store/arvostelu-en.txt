@@ -1,0 +1,17 @@
+Louhi Vaalikone is a free, Finnish-language reference app about Finnish politics. No account, purchases, ads or tracking. All features are available immediately.
+
+WHAT IT DOES
+It lets people search and compare public political documents (party programmes, alternative budgets, parliamentary group speeches) and the results of plenary votes in the Finnish Parliament, 2019-2026. "Louhi" is a figure in Finnish mythology and also means "mine / dig" in Finnish. "Vaalikone" is the common Finnish word for a voting-advice style quiz.
+
+HOW TO TRY IT (tabs from left to right)
+1. Tutki (Explore): open "Ketkä äänestävät samoin" to see how often two parties voted the same way. Open "Lupaus ja äänestys", choose a party (Puolue) and a topic (Aihe) to see programme excerpts and votes on the same topic.
+2. Haku (Search): type "ydinvoima" (nuclear power). Open a result to read the document. The arrow icon opens the original source in the browser.
+3. Puolueet (Parties): documents by party, and a side-by-side comparison.
+4. Äänestykset (Votes): open any vote to see the options and the result by group.
+5. Kysely (Quiz): choose a quiz and answer Samaa mieltä (agree) or Eri mieltä (disagree). After at least 8 answers you see how your answers match the parties' actual votes. Open a party to see the vote behind every statement.
+
+NEUTRALITY AND SOURCES
+The app is not affiliated with the Parliament, any authority, party or candidate, and says so in the app (info button, top right) and in the store description. It gives no voting recommendation. Each calculation explains its method and limits. Votes and speeches come from the open data of the Finnish Parliament (avoindata.eduskunta.fi). Programmes are documents published by the parties, shown with their source link.
+
+NETWORK AND PRIVACY
+The database is inside the app, so search and calculations work offline. The only network request made by the app downloads quiz statements from our server (vaalidata.inetor.fi). Quiz answers and results are stored only on the device and are never sent anywhere.

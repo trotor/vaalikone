@@ -54,7 +54,7 @@ struct KyselyTests {
         #expect(kysely.kohdat.map(\.numero) == Array(1...20))
         #expect(kysely.kohdat.filter { $0.samaaMielta == .ei }.count == 7)
         #expect(kysely.kohdat.allSatisfy { $0.lahde != nil })
-        #expect(kysely.luonnos && kysely.vuosilta == "vuosilta 2020–2025")
+        #expect(!kysely.luonnos && kysely.vuosilta == "vuosilta 2020–2025")
         let tulos = try #require(Kysely.tulokset(
             kysely.kohdat, Dictionary(uniqueKeysWithValues: kysely.kohdat.map { ($0.id, Vastaus.samaa) })))
         #expect(Dictionary(uniqueKeysWithValues: tulos.map { ($0.puolue, Int(($0.osuus * 100).rounded())) }) == [
@@ -101,7 +101,7 @@ struct KyselyTests {
         let kyselyt = Kyselylahde.mukanaTulevat()
         #expect(Set(kyselyt.map(\.id)) == ["pikakysely", "puoluekysely", "talous", "tyo", "sote", "ymparisto", "turvallisuus", "tuoreet"])
         for kysely in kyselyt {
-            #expect(kysely.luonnos)
+            #expect(!kysely.luonnos)
             #expect(kysely.kohdat.allSatisfy { $0.lahde != nil })
             for puolue in Kysely.puolueet {
                 var omat: [String: Vastaus] = [:]

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/kuvakkeen_tausta" />
+    <foreground android:drawable="@drawable/kuvake_etuala" />
+    <monochrome android:drawable="@drawable/kuvake_yksivarinen" />
+</adaptive-icon>

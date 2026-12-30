@@ -1,6 +1,18 @@
 # Louhi Vaalikone, muutokset
 
-Versiot ovat muotoa major.minor.patch, suluissa buildinumero. Uusin on ylimpänä.
+Sama loki koskee iOS:ää ja Androidia. Versiot ovat muotoa major.minor.patch, suluissa buildinumero. Uusin on ylimpänä.
+
+## 1.0.0 (10), 30.12.2026
+
+- Kaikki kahdeksan kyselyä on julkaistu (versio 2), joten luonnosmerkintä poistui. Väitteet eivät muuttuneet.
+
+## 1.0.0 (9), 29.12.2026
+
+Ensimmäinen kauppaversio, iOS ja Android. Androidin versionCode on sama kuin buildinumero.
+
+- Uusi Android-sovellus (`android/`), jossa ovat samat näkymät, sama aineisto ja samat laskelmat kuin iOS:ssä.
+- Tietoja-näkymä kertoo, ettei sovellus ole eduskunnan, viranomaisen eikä puolueen, ja linkittää eduskunnan avoimeen dataan ja tietosuojaselosteeseen.
+- Turvallisuuskyselyn kuvaus kertoo RKP:n läheisyyden.
 
 ## 0.3.0 (8), 28.12.2026
 

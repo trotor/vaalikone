@@ -1,11 +1,11 @@
 {
  "schema_version": 1,
  "id": "turvallisuus",
- "version": 1,
+ "version": 2,
  "title": "Turvallisuus ja maahanmuutto",
  "description": "Puolustus, poliisi, rikokset ja maahanmuutto. Kysely ei erota perussuomalaisia ja KD:tä, kokoomusta ja RKP:tä eikä vihreitä ja vasemmistoliittoa, koska ne äänestivät lähes samalla tavalla. RKP jää lähelle myös perussuomalaisia, KD:tä ja keskustaa.",
- "status": "draft",
- "updated_at": "2026-12-28",
+ "status": "published",
+ "updated_at": "2026-12-30",
  "questions": [
   {
    "number": 1,

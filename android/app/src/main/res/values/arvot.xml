@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kotinayton_nimi">Louhi</string>
+    <color name="kuvakkeen_tausta">#2B1C33</color>
+    <style name="Vaalikone" parent="android:style/Theme.Material.Light.NoActionBar" />
+</resources>

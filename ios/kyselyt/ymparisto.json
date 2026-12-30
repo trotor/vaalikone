@@ -1,11 +1,11 @@
 {
  "schema_version": 1,
  "id": "ymparisto",
- "version": 1,
+ "version": 2,
  "title": "Ympäristö ja liikenne",
  "description": "Ilmasto, eläimet ja liikenne. Kysely ei erota kokoomusta ja RKP:tä, perussuomalaisia ja KD:tä eikä vihreitä ja vasemmistoliittoa, koska ne äänestivät lähes samalla tavalla.",
- "status": "draft",
- "updated_at": "2026-12-28",
+ "status": "published",
+ "updated_at": "2026-12-30",
  "questions": [
   {
    "number": 1,

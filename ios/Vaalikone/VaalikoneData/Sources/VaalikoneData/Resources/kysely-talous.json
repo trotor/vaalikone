@@ -1,11 +1,11 @@
 {
  "schema_version": 1,
  "id": "talous",
- "version": 1,
+ "version": 2,
  "title": "Talous ja verot",
  "description": "Verot, velka ja valtion rahankäyttö.",
- "status": "draft",
- "updated_at": "2026-12-28",
+ "status": "published",
+ "updated_at": "2026-12-30",
  "questions": [
   {
    "number": 1,

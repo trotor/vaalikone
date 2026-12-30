@@ -1,0 +1,36 @@
+{
+  "raw": "raw",
+  "out": "kuvat",
+  "devices": {
+    "iphone-6.9": { "width": 1320, "height": 2868, "kind": "iphone" },
+    "android-phone": { "width": 1080, "height": 2160, "kind": "android" }
+  },
+  "theme": {
+    "canvas": "linear-gradient(170deg, #3A2745 0%, #2B1C33 60%, #201426 100%)",
+    "flatten": "#2B1C33",
+    "ink": "#FBEFE6",
+    "tagBg": "#D98E5A",
+    "tagInk": "#24142B",
+    "tagShadow": "rgba(0, 0, 0, 0.28)",
+    "phone": "#120B16",
+    "phoneEdge": "#57405F",
+    "screenBg": "#FCF9F7",
+    "phoneShadow": "rgba(0, 0, 0, 0.45)",
+    "tagRotate": 0,
+    "shapes": [
+      { "type": "rings", "side": "right", "x": -36, "anchor": "top", "y": -32, "size": 76, "count": 6, "gap": 3.4, "border": 0.4, "color": "rgba(217, 142, 90, 0.20)" },
+      { "type": "rings", "side": "left", "x": -48, "anchor": "phone", "y": 50, "size": 80, "count": 6, "gap": 3.4, "border": 0.4, "color": "rgba(217, 142, 90, 0.14)" }
+    ]
+  },
+  "order": ["parit", "lupaus", "haku", "aihe", "aanestykset", "vertailu"],
+  "captions": {
+    "fi": {
+      "parit": { "title": "Ketkä äänestävät samoin?", "tag": "Eduskunnan äänestykset 2019–2026" },
+      "lupaus": { "title": "Lupaus ja äänestys rinnakkain", "tag": "Tulkinta jää sinulle" },
+      "haku": { "title": "Hae ohjelmista ja puheista", "tag": "Toimii ilman verkkoa" },
+      "aihe": { "title": "Milloin aiheesta puhuttiin?", "tag": "Ryhmäpuheenvuorot vuosittain" },
+      "aanestykset": { "title": "Näe, mistä äänestettiin", "tag": "Ryhmien äänet joka kerralla" },
+      "vertailu": { "title": "Vertaa puolueita aiheesta", "tag": "Sanatarkat otteet lähteistä" }
+    }
+  }
+}

@@ -120,6 +120,10 @@ Query:  Question -> hybrid search (FTS + ILIKE + vector) -> excerpts with URL + 
 
 - **`ios/Vaalikone/`** — native SwiftUI trial app on the exported app DB, offline; see its `README.md`. `Hakusanat.swift` mirrors `search_terms` and `Kanta.rakenneversio` mirrors `SCHEMA_VERSION`: change both sides together. Every test build gets a new major.minor.patch in `Versio.xcconfig` (feature = minor, fix = patch, 1.0.0 = App Store; build number always +1) and an entry in `ios/CHANGELOG.md`.
 
+- **`android/`** — native Kotlin/Compose app with the same screens, data and results as iOS; see its `README.md`. `data/` ports the Swift package `VaalikoneData` one to one: change both sides together and run the comparison (`Vertailuajo`). The DB, quizzes and version number are read from the iOS project.
+
+- **`store/`** — store texts, screenshots, privacy/support page and the draft-filling scripts for both stores; see its `README.md` (also the release log).
+
 - **`cli/`** — Click CLI as `vaalikone` entrypoint. Each file is a command registered in `main.py`.
 
 ### Configuration
