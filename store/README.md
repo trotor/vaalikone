@@ -17,20 +17,28 @@ node store/asc.js                 # näytä, sitten --kirjoita
 python3 store/play.py             # tarkista, sitten --kirjoita
 ```
 
-## Ehdotetut ilmoitukset
+## Ilmoitukset
 
-Julkaisija vahvistaa nämä. Niitä ei ole vielä tehty kummassakaan kaupassa.
+Julkaisija hyväksyi nämä 30.12.2026, ja ne on tehty molempiin kauppoihin.
 
 - **App Privacy ja Data safety: tietoja ei kerätä.** Vastaukset ja haut jäävät puhelimeen. Ainoa verkkopyyntö hakee kyselyjen väitteet,
   eikä siinä ole tunnistetta. Palvelin käyttää IP-osoitetta hetkellisesti eikä tallenna sitä onnistuneista pyynnöistä. Epäonnistuneesta TLS-yhteydestä osoite voi jäädä virhelokiin (todettu 30.12.2026). Android-paketin ainoa pyydetty lupa on INTERNET.
-- **Ikäraja: kaikki kohdat "ei".** Poikkeus harkittavaksi: aineistossa on poliittista tekstiä esimerkiksi päihteistä, aseista, sodasta ja
-  väkivallasta. Totuudenmukainen vastaus on harvoin tai lievästi kohtiin päihteet, aseet ja realistinen väkivalta (viittauksia tekstissä).
+- **Ikäraja:** aineistossa on poliittista tekstiä päihteistä, aseista ja väkivallasta. App Store: harvoin tai lievästi kohtiin päihteet, aseet ja
+  realistinen väkivalta (12+). Play (IARC): vain viittauksia väkivaltaan, seksuaaliseen väkivaltaan, huumeisiin, alkoholiin ja tupakkaan (PEGI 3, USK 12).
 - **Sisältöoikeudet: sisältää kolmannen osapuolen sisältöä.** Vastaus vahvistaa samalla, että julkaisijalla on oikeus näyttää se. Eduskunnan
   data on avointa. Puolueiden ohjelmat näytetään kokonaisina, ja niiden käyttöoikeutta ei ole selvitetty puolue kerrallaan.
 - **Play:** ei mainoksia, ei mainostunnusta, ei viranomaisen sovellus, ei talous- eikä terveysominaisuuksia, kaikki käytettävissä ilman
   kirjautumista, kohderyhmä 18+, luokka Books & Reference. Ei uutissovellus.
 
 ## Loki
+
+### 1.0.0 (10), lähetetty arvosteluun 30.12.2026
+
+- Commit 8e31fa7, molemmat paketit siitä. Kyselyt julkaistu (versio 2). Tuki- ja tietosuojasivu viety inetor.fi-palvelimelle.
+- iOS: lähetys 3aa7c0ce-345c-407c-b1dc-7b268d5d2aec, WAITING_FOR_REVIEW, julkaistaan heti hyväksynnän jälkeen.
+- Android: Play-sovellus 4972857026450608252, versionCode 10, 178 maata, 12 muutosta lähetetty. Hallinnoitu julkaiseminen ei ole käytössä, joten sovellus julkaistaan hyväksynnän jälkeen. Sisäisen testin luonnos on julkaisematta.
+- Kokeiltu simulaattorissa ja emulaattorissa, ei oikealla puhelimella.
+- Avoinna: palvelimen omat kyselyt ovat yhä versiota 1 (luonnos). Sovellus käyttää mukana tulevaa versiota 2.
 
 ### 1.0.0 (9), valmisteltu 29.12.2026
 
